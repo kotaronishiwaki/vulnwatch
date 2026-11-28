@@ -1,13 +1,11 @@
 {
- "at": "2026-11-28T21:12:03Z",
+ "at": "2026-11-28T22:12:19Z",
  "events": [
   {
-   "cve": "CVE-2026-134401",
-   "kind": "update",
-   "changes": [
-    "参考情報が 1 件追加されました。"
-   ],
-   "major": false
+   "cve": "CVE-2026-138082",
+   "kind": "new",
+   "changes": [],
+   "major": true
   }
  ]
 }
