@@ -1,13 +1,17 @@
 {
- "at": "2026-11-28T23:12:23Z",
+ "at": "2026-11-29T00:38:07Z",
  "events": [
   {
-   "cve": "CVE-2026-99362",
-   "kind": "update",
-   "changes": [
-    "参考情報が 1 件追加されました。"
-   ],
-   "major": false
+   "cve": "CVE-2026-138090",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-138091",
+   "kind": "new",
+   "changes": [],
+   "major": true
   }
  ]
 }
