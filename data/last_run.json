@@ -1,26 +1,14 @@
 {
- "at": "2026-11-29T18:16:10Z",
+ "at": "2026-11-29T19:11:31Z",
  "events": [
   {
-   "cve": "CVE-2026-138286",
+   "cve": "CVE-2026-138290",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-138287",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-138288",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-138289",
+   "cve": "CVE-2026-138408",
    "kind": "new",
    "changes": [],
    "major": false
