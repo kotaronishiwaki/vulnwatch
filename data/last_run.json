@@ -1,20 +1,44 @@
 {
- "at": "2026-11-29T14:13:42Z",
+ "at": "2026-11-29T15:12:28Z",
  "events": [
   {
-   "cve": "CVE-2026-138223",
+   "cve": "CVE-2026-114066",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138227",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-138225",
+   "cve": "CVE-2026-138274",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-138226",
+   "cve": "CVE-2026-138374",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138376",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138377",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138378",
    "kind": "new",
    "changes": [],
    "major": true
