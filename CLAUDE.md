@@ -13,6 +13,7 @@
 - 外へ出すURLは `store.public_url()` で作る（`.html` を付けない）。サイト内のリンクは `.html` のまま。
 - 公開は2万ファイルまで。ページを増やす変更をするときは `build.keep_pages()` の上限と実行ログの `公開するファイル ○個` を確認する。
 - `functions/` は Cloudflare Pages Functions（公開時に wrangler がリポジトリ直下から読む）。無料枠は1回の処理時間が短いので、`feed-index.txt` を大きくしない（`filters.max_feed`）。
+- スライドと共有用画像の背景は `assets/bg/種類.jpg` があればそれを使い、無ければ `pipeline/thumb.py` が模様を描く（置き方は `assets/bg/README.md`）。画像に文字は入れない。実行のたびに画像生成のAPIを呼ばない。
 - AI要約は `pipeline/summarize.py` の `verify()` で数値照合を通ったものだけ載せる。この照合を弱めない。
 
 ## 手元での確認（ネットワーク不要）

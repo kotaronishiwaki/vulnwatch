@@ -2,10 +2,31 @@
 
 横長（1600x600、パソコン向け）と 16:9（1280x720、スマホ向け）の2種類を作る。
 
-絵は製品の種類ごとの線画をその場で描く。写真や外部の素材、AIの画像生成は使わない。
-文字は事実データの値（深刻度、CVE番号、製品名）だけ。Pillow が無ければ何もしない。
+背景は2通り。
+- assets/bg/ に製品の種類ごとの画像（os.jpg、network-2.jpg など）があれば、それを暗くして敷く。
+  AIで作った画像を置く場所。文字の入っていない絵だけを置く（文字は下の処理で事実データから描く）。
+- 無ければ、種類ごとに色と模様を変えた背景をその場で描き、右側に種類の線画を置く。
+どちらも、同じ種類が並んでも同じ絵にならないよう、CVE番号で絵柄を選ぶ。
+実行のたびに画像生成のAPIを呼ぶことはしない。Pillow が無ければ何もしない。
 """
+import glob
+import math
 import os
+import random
+import zlib
+
+BG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "bg")
+VARIANTS = 3  # 描く背景の、種類ごとの絵柄の数
+# 種類ごとの (模様, 色)
+KIND_STYLE = {
+    "os": ("circuit", (90, 170, 255)), "server": ("circuit", (70, 225, 200)), "nas": ("circuit", (165, 150, 255)),
+    "db": ("circuit", (195, 140, 255)), "ai": ("circuit", (255, 110, 220)),
+    "network": ("nodes", (80, 205, 255)), "cloud": ("nodes", (130, 185, 255)), "web": ("nodes", (80, 235, 225)),
+    "mail": ("nodes", (140, 165, 255)),
+    "security": ("hex", (110, 255, 170)), "auth": ("hex", (255, 205, 110)),
+    "dev": ("code", (140, 255, 120)), "lib": ("code", (175, 160, 255)), "browser": ("code", (105, 220, 255)),
+    "app": ("code", (120, 200, 255)),
+}
 
 SIZES = {"wide": (1600, 600), "tall": (1280, 720)}  # 名前: (幅, 高さ)
 SEV_COL = {"critical": (226, 28, 58), "high": (240, 120, 0), "medium": (200, 150, 0),
@@ -130,7 +151,122 @@ def _wrap(d, text, font_at, max_w, max_h, sizes, max_lines=3):
     return f, lines
 
 
-_BG = {}
+def _dim(col, k):
+    return tuple(int(c * k) for c in col)
+
+
+def _pat_nodes(d, W, H, r, col):
+    """点と、近い点どうしを結ぶ線。"""
+    pts = [(r.uniform(-40, W + 40), r.uniform(-40, H + 40)) for _ in range(W * H // 8000)]
+    for x, y in pts:
+        for q in sorted(pts, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2)[1:4]:
+            if math.dist((x, y), q) < 210:
+                d.line([(x, y), q], fill=_dim(col, 0.42), width=2)
+    for x, y in pts:
+        n = r.choice((3, 3, 4, 4, 7))
+        d.ellipse([x - n, y - n, x + n, y + n], fill=col if n > 3 else _dim(col, 0.8))
+
+
+def _pat_circuit(d, W, H, r, col):
+    """基板の配線。升目に沿って折れ曲がり、端に丸い端子が付く。"""
+    g = 40
+    for _ in range(W * H // 13000):
+        x, y = r.randrange(W // g + 1) * g, r.randrange(H // g + 1) * g
+        pts = [(x, y)]
+        dx, dy = r.choice(((1, 0), (-1, 0), (0, 1), (0, -1)))
+        for _ in range(r.randint(2, 4)):
+            n = r.randint(1, 5) * g
+            x, y = x + dx * n, y + dy * n
+            pts.append((x, y))
+            k = r.choice((1, -1))  # 斜めに1升ずれてから、同じ向きに進む
+            x, y = x + (dx + k * dy) * g, y + (dy + k * dx) * g
+            pts.append((x, y))
+        c = _dim(col, r.choice((0.3, 0.45, 0.45, 0.75)))
+        d.line(pts, fill=c, width=3, joint="curve")
+        (x0, y0), (x1, y1) = pts[0], pts[-1]
+        d.ellipse([x0 - 5, y0 - 5, x0 + 5, y0 + 5], fill=c)
+        d.ellipse([x1 - 8, y1 - 8, x1 + 8, y1 + 8], outline=col, width=3)
+
+
+def _pat_hex(d, W, H, r, col):
+    """六角形の升目。ところどころ塗る。"""
+    s = 46
+    w = s * math.sqrt(3)
+    for row in range(-1, int(H / (1.5 * s)) + 2):
+        for c in range(-1, int(W / w) + 2):
+            cx, cy = c * w + (w / 2 if row % 2 else 0), row * 1.5 * s
+            pts = [(cx + (s - 4) * math.cos(math.radians(60 * k + 30)),
+                    cy + (s - 4) * math.sin(math.radians(60 * k + 30))) for k in range(6)]
+            v = r.random()
+            if v < 0.1:
+                d.polygon(pts, fill=_dim(col, 0.28))
+                d.line(pts + pts[:1], fill=col, width=3)
+            elif v < 0.7:
+                d.line(pts + pts[:1], fill=_dim(col, 0.32), width=2)
+
+
+def _pat_code(d, W, H, r, col):
+    """プログラムの行のように並ぶ棒。"""
+    y, ind = 24, 0
+    while y < H:
+        ind = max(0, min(4, ind + r.choice((-1, 0, 0, 1))))
+        x = 40 + ind * 44
+        for _ in range(r.randint(1, 7)):
+            w = r.randint(2, 9) * 20
+            d.rounded_rectangle([x, y, x + w, y + 12], 6, fill=_dim(col, r.choice((0.2, 0.3, 0.3, 0.45, 0.85))))
+            x += w + 20
+        y += 34 if r.random() < 0.85 else 68
+
+
+_PATTERNS = {"nodes": _pat_nodes, "circuit": _pat_circuit, "hex": _pat_hex, "code": _pat_code}
+_BG, _PAT, _PHOTO, _FILES = {}, {}, {}, {}
+
+
+def _pattern(shape, kind, variant):
+    """種類と絵柄番号で決まる模様（黒地に光る線）。背景に「スクリーン」で重ねて使う。"""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    key = (shape, kind, variant)
+    if key not in _PAT:
+        W, H = SIZES[shape]
+        name, col = KIND_STYLE.get(kind, KIND_STYLE["app"])
+        r = random.Random(f"{kind}-{variant}-{shape}")
+        lay = Image.new("RGB", (W, H))
+        _PATTERNS[name](ImageDraw.Draw(lay), W, H, r, col)
+        lay = ImageChops.add(lay, lay.filter(ImageFilter.GaussianBlur(7)))  # 線をにじませて光らせる
+        # 左は文字が載るので薄く、右へ行くほど濃く
+        fade = Image.linear_gradient("L").rotate(90).resize((W, H)).point(lambda v: 60 + v * 150 // 255)
+        lay = ImageChops.multiply(lay, Image.merge("RGB", (fade,) * 3))
+        haze = Image.new("RGB", (W, H))  # 種類の色のもや。場所は絵柄ごとに変える
+        hx, hy = r.uniform(0.25, 0.6) * W, r.uniform(-0.1, 0.35) * H
+        ImageDraw.Draw(haze).ellipse([hx - 380, hy - 260, hx + 380, hy + 260], fill=_dim(col, 0.3))
+        _PAT[key] = ImageChops.add(lay, haze.filter(ImageFilter.GaussianBlur(120)))
+    return _PAT[key]
+
+
+def _photo(shape, kind, cve):
+    """assets/bg/ にその種類の画像があれば、暗くして大きさを合わせたものを返す。無ければ None。"""
+    from PIL import Image, ImageOps
+    if kind not in _FILES:
+        _FILES[kind] = sorted(f for f in glob.glob(os.path.join(BG_DIR, kind + "*"))
+                              if os.path.splitext(os.path.basename(f))[0].split("-")[0] == kind
+                              and f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
+    files = _FILES[kind]
+    if not files:
+        return None
+    key = (shape, files[zlib.crc32(cve.encode()) % len(files)])
+    if key not in _PHOTO:
+        W, H = SIZES[shape]
+        try:
+            im = ImageOps.fit(Image.open(key[1]).convert("RGB"), (W, H), Image.LANCZOS)
+        except OSError:
+            _PHOTO[key] = None
+            return None
+        im = Image.blend(im, Image.new("RGB", (W, H), (6, 10, 20)), 0.3)
+        # 左は文字が載るので濃紺でほぼ覆い、右へ行くほど絵を見せる
+        scrim = Image.linear_gradient("L").rotate(90).resize((W, H)).point(lambda v: max(0, 215 - v * 300 // 255))
+        im.paste((6, 10, 20), (0, 0), scrim)
+        _PHOTO[key] = im
+    return _PHOTO[key]
 
 
 def hero_image(path, shape, *, sev, kind, cve, badge, exploited, vendor, name, site):
@@ -141,7 +277,7 @@ def hero_image(path, shape, *, sev, kind, cve, badge, exploited, vendor, name, s
     vendor/name: 開発元と製品名（name は必須。製品が不明な件は見出しを渡す）
     """
     try:
-        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+        from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
     except ImportError:
         return False
     fp = _font_path()
@@ -163,29 +299,29 @@ def hero_image(path, shape, *, sev, kind, cve, badge, exploited, vendor, name, s
     oy = (H - pic) // 2
     cx, cy = ox + pic // 2, oy + pic // 2
     col = SEV_COL.get(sev, SEV_COL["none"])
-    # 背景: 濃紺の縦グラデーション + 右側に深刻度の色の光
-    if (shape, sev) not in _BG:
-        bg = Image.new("RGB", (1, 2))
-        bg.putpixel((0, 0), (20, 32, 56))
-        bg.putpixel((0, 1), (6, 10, 20))
-        bg = bg.resize((W, H), Image.BILINEAR)
-        glow = Image.new("RGB", (W, H), (0, 0, 0))
-        gd = ImageDraw.Draw(glow)
-        gd.ellipse([cx - 300, cy - 300, cx + 300, cy + 300], fill=tuple(int(c * 0.75) for c in col))
-        gd.polygon([(0, H), (0, H - 150), (520, H)], fill=tuple(int(c * 0.5) for c in col))
-        glow = glow.filter(ImageFilter.GaussianBlur(110))
-        _BG[(shape, sev)] = Image.composite(glow, bg, glow.convert("L").point(lambda v: min(255, int(v * 1.6))))
-    img = _BG[(shape, sev)].copy()
-    d = ImageDraw.Draw(img, "RGBA")
-    for x in range(0, W, 64):
-        d.line([(x, 0), (x, H)], fill=(255, 255, 255, 12))
-    for y in range(0, H, 64):
-        d.line([(0, y), (W, y)], fill=(255, 255, 255, 12))
+    photo = _photo(shape, kind, cve)
+    if photo:
+        img = photo.copy()
+        d = ImageDraw.Draw(img, "RGBA")
+    else:
+        # 背景: 濃紺の縦グラデーション + 右側に深刻度の色の光 + 種類ごとの模様
+        if (shape, sev) not in _BG:
+            bg = Image.new("RGB", (1, 2))
+            bg.putpixel((0, 0), (20, 32, 56))
+            bg.putpixel((0, 1), (6, 10, 20))
+            bg = bg.resize((W, H), Image.BILINEAR)
+            glow = Image.new("RGB", (W, H), (0, 0, 0))
+            gd = ImageDraw.Draw(glow)
+            gd.ellipse([cx - 300, cy - 300, cx + 300, cy + 300], fill=tuple(int(c * 0.75) for c in col))
+            gd.polygon([(0, H), (0, H - 150), (520, H)], fill=tuple(int(c * 0.5) for c in col))
+            glow = glow.filter(ImageFilter.GaussianBlur(110))
+            _BG[(shape, sev)] = Image.composite(glow, bg, glow.convert("L").point(lambda v: min(255, int(v * 1.6))))
+        img = ImageChops.screen(_BG[(shape, sev)], _pattern(shape, kind, zlib.crc32(cve.encode()) % VARIANTS))
+        d = ImageDraw.Draw(img, "RGBA")
+        # 右側の絵（影つき）
+        _draw_kind(_Pen(d, ox + 6, oy + 8, size, 22, (0, 0, 0, 110)), kind)
+        _draw_kind(_Pen(d, ox, oy, size, 22, (255, 255, 255, 255)), kind)
     d.rectangle([0, 0, W, 14], fill=col + (255,))
-
-    # 右側の絵（影つき）
-    _draw_kind(_Pen(d, ox + 6, oy + 8, size, 22, (0, 0, 0, 110)), kind)
-    _draw_kind(_Pen(d, ox, oy, size, 22, (255, 255, 255, 255)), kind)
 
     # 左上: 深刻度と悪用確認の札
     x, y = 64, (48 if wide else 64)
