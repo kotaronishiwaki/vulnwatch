@@ -1,68 +1,92 @@
 {
- "at": "2026-12-01T01:28:31Z",
+ "at": "2026-12-01T02:27:25Z",
  "events": [
   {
-   "cve": "CVE-2022-4991",
+   "cve": "CVE-2026-102010",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-103657",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2024-2169",
+   "cve": "CVE-2026-108472",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2024-3566",
+   "cve": "CVE-2026-112314",
+   "kind": "update",
+   "changes": [
+    "参考情報が 2 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-120194",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-125712",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138650",
+   "kind": "update",
+   "changes": [
+    "参考情報が 2 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138651",
+   "kind": "update",
+   "changes": [
+    "参考情報が 2 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-140094",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2024-3660",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2024-7344",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2025-9994",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-130398",
+   "cve": "CVE-2026-16118",
    "kind": "update",
    "changes": [
-    "CVSSスコア 5.3（警告）が付与されました。"
+    "参考情報が 1 件追加されました。"
    ],
    "major": false
   },
   {
-   "cve": "CVE-2026-130399",
+   "cve": "CVE-2026-33846",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-84837",
    "kind": "update",
    "changes": [
-    "CVSSスコア 5.3（警告）が付与されました。"
+    "参考情報が 3 件追加されました。"
    ],
    "major": false
   },
   {
-   "cve": "CVE-2026-130400",
-   "kind": "update",
-   "changes": [
-    "CVSSスコア 5.3（警告）が付与されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-8501",
+   "cve": "CVE-2026-8863",
    "kind": "new",
    "changes": [],
    "major": false
