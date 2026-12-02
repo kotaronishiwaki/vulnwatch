@@ -49,7 +49,7 @@ time { font-variant-numeric: tabular-nums; }
 .top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-top: 10px; padding-bottom: 10px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
-.pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--critical); box-shadow: 0 0 0 4px color-mix(in srgb, var(--critical) 25%, transparent); }
+.brand .logo { width: 28px; height: 28px; border-radius: 6px; flex: none; }
 .top nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: .9rem; }
 .top nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
 .top nav a:hover { color: var(--accent); }

@@ -211,6 +211,8 @@ def page(cfg, pre, title, body, desc="", canonical="", og="", jsonld="", extra_h
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc[:150])}">
 <meta property="og:type" content="{og_type}"><meta property="og:url" content="{E(url)}"><meta property="og:site_name" content="{E(name)}">
 {ogimg}
+<link rel="icon" href="{pre}static/icon.svg" type="image/svg+xml"><link rel="icon" href="{pre}static/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{pre}static/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{E(name)}" href="{pre}feed.xml">
 <link rel="alternate" type="text/plain" title="AI向けの案内（llms.txt）" href="{pre}llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,7 +223,7 @@ def page(cfg, pre, title, body, desc="", canonical="", og="", jsonld="", extra_h
 <body>
 {demo}
 <header class="top"><div class="wrap">
-<a class="brand" href="{pre}index.html"><span class="pulse" aria-hidden="true"></span>{E(name)}</a>
+<a class="brand" href="{pre}index.html"><img class="logo" src="{pre}static/icon.svg" alt="" width="28" height="28">{E(name)}</a>
 <nav><a href="{pre}index.html">新着</a><a href="{pre}products.html">製品別</a><a href="{pre}my.html">自分の製品</a><a href="{pre}search.html">検索</a><a href="{pre}insights.html">分析</a><a href="{pre}ai.html">AIで使う</a>{nav_alerts}<a href="{pre}about.html">編集方針</a></nav>
 </div></header>
 <main class="wrap">
@@ -312,7 +314,8 @@ def item_page(cfg, it):
         "datePublished": it["first_seen"], "dateModified": it["updated"], "inLanguage": "ja",
         "mainEntityOfPage": url, "description": s["summary"],
         "author": {"@type": "Organization", "name": cfg["site_name"]},
-        "publisher": {"@type": "Organization", "name": cfg["site_name"]}}
+        "publisher": {"@type": "Organization", "name": cfg["site_name"],
+                      "logo": {"@type": "ImageObject", "url": f'{cfg["site_url"].rstrip("/")}/static/icon-192.png'}}}
     if it["id"] in cfg.get("_og", ()):
         ld["image"] = [f'{cfg["site_url"].rstrip("/")}/og/{it["id"]}.jpg']
     jsonld = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
@@ -579,8 +582,10 @@ def build(root, out, cfg, items, now):
         shutil.rmtree(out)
     for d in ("v", "p", "m", "d", "og", "hero", "static"):
         os.makedirs(os.path.join(out, d))
-    for fn in ("style.css", "app.js"):
+    for fn in ("style.css", "app.js", "icon.svg", "icon-192.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "..", "static", fn), os.path.join(out, "static", fn))
+    # 指定が無くても /favicon.ico を見に来るブラウザや検索エンジンのために、直下にも置く
+    shutil.copy(os.path.join(here, "..", "static", "favicon.ico"), os.path.join(out, "favicon.ico"))
 
     def w(path, text):
         with open(os.path.join(out, path), "w", encoding="utf-8") as f:
