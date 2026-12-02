@@ -39,8 +39,7 @@
     "alert_price": "月額500円（税込）",
     "alert_link": "https://example.com/pay/alert",
     "sponsor_price": "月額10,000円（税込）",
-    "sponsor_link": "https://example.com/pay/sponsor",
-    "donate_link": "https://example.com/pay/donate"
+    "sponsor_link": "https://example.com/pay/sponsor"
   },
   "alerts": {
     "enabled": true

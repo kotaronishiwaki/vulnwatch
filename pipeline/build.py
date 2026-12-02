@@ -221,7 +221,7 @@ def page(cfg, pre, title, body, desc="", canonical="", og="", jsonld="", extra_h
 </main>
 <footer class="foot"><div class="wrap">
 <p>{E(cfg.get("tagline", ""))}</p>
-<p><a href="{pre}about.html">編集方針と出典</a><a href="{pre}support.html">{"支援・スポンサー" if cfg.get("sponsor", {}).get("enabled") else "寄付"}</a><a href="{pre}tokushoho.html">特定商取引法に基づく表記</a><a href="{pre}feed.xml">RSS</a><a href="{pre}llms.txt">llms.txt</a></p>
+<p><a href="{pre}about.html">編集方針と出典</a>{f'<a href="{pre}support.html">スポンサー</a>' if cfg.get("sponsor", {}).get("enabled") else ""}<a href="{pre}feed.xml">RSS</a><a href="{pre}llms.txt">llms.txt</a></p>
 <p class="fine">要約は公開情報をもとに自動生成しています。対応の判断は必ず出典の原文で確認してください。</p>
 </div></footer>
 <script src="{pre}static/app.js" defer></script>
@@ -694,14 +694,11 @@ def build(root, out, cfg, items, now):
 {paybtn("alert_link", "申し込む")}
 <p class="fine">サイトの記事と製品別RSSは、これまでどおり無料で読めます。</p>''',
                           "製品名を登録すると、その製品の脆弱性だけをメールで受け取れます。", "alerts.html"))
-    sp_on = cfg.get("sponsor", {}).get("enabled")
-    sp_title = "支援・スポンサー" if sp_on else "寄付"
-    sp_block = f'''<h2>スポンサー枠</h2><p>トップと全記事の下部に、社名・リンク・一言を掲載します。{E(pay.get("sponsor_price", ""))}。申し込みから掲載まで、やり取りは不要です。</p>
+    if cfg.get("sponsor", {}).get("enabled"):  # スポンサー枠を出すときだけ、申し込みページを作る
+        w("support.html", page(cfg, "", "スポンサー", f'''<h1>スポンサー枠</h1>
+<p>トップと全記事の下部に、社名・リンク・一言を掲載します。{E(pay.get("sponsor_price", ""))}。申し込みから掲載まで、やり取りは不要です。</p>
 {paybtn("sponsor_link", "スポンサー枠を申し込む")}
-<h2>寄付</h2>''' if sp_on else ""
-    w("support.html", page(cfg, "", sp_title, f'''<h1>{sp_title}</h1>
-{sp_block}<p>運営費（AIの利用料とサーバー代）に充てます。</p>
-{paybtn("donate_link", "寄付する")}''', "サイト運営への支援の案内。", "support.html"))
+<p class="fine">掲載料は運営費（AIの利用料とサーバー代）に充てます。</p>''', "スポンサー枠の案内。", "support.html"))
     w("about.html", page(cfg, "", "編集方針と出典", '''<h1>編集方針と出典</h1>
 <h2>情報の出どころ</h2><p>記事は、次の公開情報だけをもとに作っています。他のニュースサイトの記事は材料にしていません。</p>
 <ul class="bullets"><li>NVD（米国立標準技術研究所の脆弱性データベース）</li><li>CISA KEV（米サイバーセキュリティ庁による、悪用が確認された脆弱性の一覧）</li><li>JVN iPedia（IPAとJPCERT/CCが運営する脆弱性対策情報データベース）</li><li>FIRST EPSS（悪用される確率の推定値）</li></ul>
@@ -712,9 +709,6 @@ def build(root, out, cfg, items, now):
 <h2>広告と紹介リンク</h2><p>広告と、紹介料が発生するリンクには「広告」「PR」と表示しています。掲載の有無や記事の内容は、紹介料の影響を受けません。</p>
 <h2>免責</h2><p>内容の正確さには注意していますが、誤りが残ることがあります。対応の判断は、必ず出典の原文と開発元の案内で確認してください。</p>''',
                          "情報源、掲載基準、AIの使い方、追記の方針。", "about.html"))
-    w("tokushoho.html", page(cfg, "", "特定商取引法に基づく表記", '''<h1>特定商取引法に基づく表記</h1>
-<div class="scroll"><table><tr><th>販売事業者</th><td>（記入してください）</td></tr><tr><th>所在地・連絡先</th><td>（記入してください）</td></tr><tr><th>販売価格</th><td>各申し込みページに記載</td></tr><tr><th>支払方法・時期</th><td>クレジットカード。申し込み時、以降は毎月同日に決済</td></tr><tr><th>提供時期</th><td>決済の完了後、すぐに利用できます</td></tr><tr><th>解約</th><td>いつでも解約できます。次回の決済日以降の請求は発生しません</td></tr></table></div>''',
-                             "特定商取引法に基づく表記。", "tokushoho.html"))
 
     w("feed.xml", rss(cfg, ordered, cfg["site_name"], "feed.xml"))
     base = cfg["site_url"].rstrip("/")

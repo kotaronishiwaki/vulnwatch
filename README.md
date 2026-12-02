@@ -55,11 +55,10 @@
 - **有料メール通知**: 初期状態では非表示です。出すときは `alerts.enabled` を `true` にし、
   Stripe の Payment Link を `payments.alert_link` に入れる。
   購読者は `SUBSCRIBERS_JSON` に `[{"email":"…","watch":["wordpress"],"min_cvss":7.0}]` の形で登録。
-- **寄付**: `payments.donate_link`。
 - **スポンサー枠**: 初期状態では非表示です。出すときに `sponsor.enabled` を `true` にし、
   `payments.sponsor_link` を入れます。掲載する社名は `sponsor` に記入。
-- 有料販売を始める前に `tokushoho.html`（特定商取引法に基づく表記）の中身を埋めてください。
-  文面は `pipeline/build.py` にあります。
+- 現在は何も販売していないため、特定商取引法に基づく表記のページはありません。
+  有料メール通知やスポンサー枠を始めるときは、先にこのページを作り、フッターからリンクしてください。
 
 ## メール通知を試す
 
