@@ -48,7 +48,7 @@ jobs:
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
           SMTP_SECURITY: ${{ vars.SMTP_SECURITY }}
           SMTP_PORT: ${{ vars.SMTP_PORT }}
-        run: python run.py
+        run: python run.py --changed-out "$RUNNER_TEMP/changed.txt"
       - name: メール通知の試験送信
         if: ${{ inputs.test_alert_to != '' }}
         env:
@@ -82,3 +82,6 @@ jobs:
           npx --yes wrangler@4 pages project create "$P" --production-branch=main >/dev/null 2>&1 \
             || echo "プロジェクト $P は作成済みです。公開に進みます。"
           npx --yes wrangler@4 pages deploy public --project-name="$P" --branch=main
+      - name: 検索エンジンへ更新を通知（IndexNow）
+        # 公開が済んでから送る。失敗しても更新は成功のままにする
+        run: python indexnow.py --urls "$RUNNER_TEMP/changed.txt"

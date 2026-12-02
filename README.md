@@ -47,6 +47,15 @@
    - 有料通知: `SUBSCRIBERS_JSON`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
 5. Actions タブから `update` を手動で1回実行する。以後は毎時7分に動きます。
 
+## 検索エンジン向けの設定（config.json）
+
+- `description`: トップページの説明文（検索結果に出る文）。無ければ `tagline` を使います。
+- `google_site_verification`: Search Console の所有権確認用の値。
+- `indexnow_key`: IndexNow（Bing などへの更新通知）の鍵。サイト直下に `鍵.txt` として公開され、
+  公開のあとに `indexnow.py` が新着と追記のあったページのURLを送ります。秘密の値ではありません。
+  空にすると送りません。Google は IndexNow に対応していないため、Google 向けはサイトマップです。
+- 記事、日別、月別、製品別のページには、パンくずの構造化データ（`BreadcrumbList`）が入ります。
+
 ## 収益の設定（config.json）
 
 - **広告**: `ads.adsense_client` と各 `slot_*` を入れると一覧と記事下に表示。

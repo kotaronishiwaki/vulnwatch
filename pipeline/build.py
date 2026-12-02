@@ -178,6 +178,14 @@ def alert_cta(cfg, pre, product=None):
 <a class="btn" href="{pre}alerts.html">通知を申し込む</a></aside>'''
 
 
+def crumbs_ld(cfg, trail):
+    """パンくずの構造化データ（検索結果に階層を出す）。trail は (表示名, サイト内のパス) の並びで、画面のパンくずと同じ順にする"""
+    return '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [{"@type": "ListItem", "position": n, "name": name, "item": public_url(cfg, path)}
+                            for n, (name, path) in enumerate(trail, 1)]}, ensure_ascii=False) + "</script>"
+
+
 def page(cfg, pre, title, body, desc="", canonical="", og="", jsonld="", extra_head=""):
     name = cfg["site_name"]
     # トップは検索結果で内容が伝わるよう、サイト名に見出しを添える
@@ -308,6 +316,8 @@ def item_page(cfg, it):
     if it["id"] in cfg.get("_og", ()):
         ld["image"] = [f'{cfg["site_url"].rstrip("/")}/og/{it["id"]}.jpg']
     jsonld = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    seen_day = jst(it["first_seen"], "%Y-%m-%d")
+    jsonld += crumbs_ld(cfg, [("新着", ""), (day_ja(seen_day), f"d/{seen_day}.html"), (it["id"], f'v/{it["id"]}.html')])
     n_upd = sum(1 for t in it["timeline"] if t["kind"] == "update")
     body = f'''<article class="detail s-{sev_class(it)}">
 <p class="crumbs"><a href="{pre}index.html">新着</a> / <a href="{pre}d/{jst(it["first_seen"], "%Y-%m-%d")}.html">{day_ja(jst(it["first_seen"], "%Y-%m-%d"))}</a> / <span class="id">{it["id"]}</span></p>
@@ -608,10 +618,11 @@ def build(root, out, cfg, items, now):
     months = sorted({d[:7] for d in dkeys}, reverse=True)
     dlinks = "".join(f'<a class="tag" href="d/{d}.html">{int(d[5:7])}月{int(d[8:])}日 <b>{len(days[d])}</b></a>' for d in dkeys[:14])
     mlinks = "".join(f'<a class="tag" href="m/{m}.html">{m[:4]}年{int(m[5:])}月</a>' for m in months[:12])
+    site_desc = cfg.get("description") or cfg.get("tagline", "")  # 検索結果に出る説明文。画面の紹介文（tagline）とは別に書ける
     site_ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "WebSite", "name": cfg["site_name"],
         "url": cfg["site_url"].rstrip("/") + "/", "inLanguage": "ja",
-        "description": cfg.get("tagline", "")}, ensure_ascii=False) + "</script>"
+        "description": site_desc}, ensure_ascii=False) + "</script>"
     head = f'''<section class="hero">
 <h1>{E(cfg.get("headline", cfg["site_name"]))}</h1>
 <p>{E(cfg.get("tagline", ""))}</p>
@@ -628,7 +639,7 @@ def build(root, out, cfg, items, now):
                          head + list_block(ordered[:100], "", cfg) + alert_cta(cfg, "") +
                          f'<section><h2>日別の一覧</h2><div class="tags">{dlinks}</div></section>'
                          f'<section><h2>月別の一覧</h2><div class="tags">{mlinks}</div></section>',
-                         cfg.get("tagline", ""), "", jsonld=site_ld))
+                         site_desc, "", jsonld=site_ld))
 
     # 日別（その日に掲載した件の一覧。トップから外れた記事への入口にもなる）
     for n, d in enumerate(dkeys):
@@ -643,7 +654,8 @@ def build(root, out, cfg, items, now):
 <p class="daynav">{newer}{older}</p>
 {hot_list(days[d], "../")}''' + list_block(days[d], "../", cfg)
         w(f"d/{d}.html", page(cfg, "../", f"{day_ja(d)}の脆弱性", body,
-                              f"{day_ja(d)}に掲載した脆弱性 {total}件の一覧。緊急 {crit}件、悪用確認 {kev}件。", f"d/{d}.html"))
+                              f"{day_ja(d)}に掲載した脆弱性 {total}件の一覧。緊急 {crit}件、悪用確認 {kev}件。", f"d/{d}.html",
+                              jsonld=crumbs_ld(cfg, [("新着", ""), (f"{m[:4]}年{int(m[5:])}月", f"m/{m}.html"), (day_ja(d), f"d/{d}.html")])))
 
     # 月別（日ごとの件数の表。記事そのものは日別ページに並べる）
     for m in months:
@@ -658,7 +670,8 @@ def build(root, out, cfg, items, now):
 <p>日付を選ぶと、その日に掲載した件の一覧を開きます。この月の掲載は {tot[0]}件（うち緊急 {tot[1]}件、悪用確認 {tot[2]}件）です。</p>
 <div class="scroll"><table class="days"><tr><th>掲載日</th><td>掲載</td><td>緊急</td><td>悪用確認</td></tr>{"".join(rows)}</table></div>'''
         w(f"m/{m}.html", page(cfg, "../", f"{title}の脆弱性", body,
-                              f"{title}に掲載した脆弱性 {tot[0]}件を、日ごとの件数でまとめた一覧。", f"m/{m}.html"))
+                              f"{title}に掲載した脆弱性 {tot[0]}件を、日ごとの件数でまとめた一覧。", f"m/{m}.html",
+                              jsonld=crumbs_ld(cfg, [("新着", ""), (title, f"m/{m}.html")])))
 
     # 製品別（検索からの入口になるページ。製品ごとのRSSも出す）
     for sl, v in prod.items():
@@ -669,7 +682,8 @@ def build(root, out, cfg, items, now):
 <p><button type="button" class="watchbtn" data-watch="{E(name.lower())}" hidden>「自分の製品」に登録する</button></p>
 {alert_cta(cfg, "../", name)}''' + list_block(v["items"], "../", cfg, False)
         w(f"p/{sl}.html", page(cfg, "../", f"{name} の脆弱性", body,
-                               f"{name} の脆弱性情報の新着と追記。", f"p/{sl}.html"))
+                               f"{name} の脆弱性情報の新着と追記。", f"p/{sl}.html",
+                               jsonld=crumbs_ld(cfg, [("製品別", "products.html"), (name, f"p/{sl}.html")])))
         w(f"p/{sl}.xml", rss(cfg, v["items"], f'{name} の脆弱性 | {cfg["site_name"]}', f"p/{sl}.xml"))
     plist = "".join(
         f'<li>{prod_icon(v["p"])}<a href="p/{sl}.html">{E(v["p"]["product"])}</a><span>{E(v["p"]["vendor"])}</span><b>{len(v["items"])}</b></li>'
@@ -757,6 +771,8 @@ def build(root, out, cfg, items, now):
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       "".join(f"<url><loc>{E(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
+    if cfg.get("indexnow_key"):  # IndexNow（Bing などへの更新通知）の鍵。サイトの持ち主であることの確認に使われる
+        w(f'{cfg["indexnow_key"]}.txt', cfg["indexnow_key"])
 
     # 無いページを開いたときの案内。どの階層のURLでも出るので、リンクは / から書く
     w("404.html", page(cfg, "/", "ページが見つかりません", '''<h1>ページが見つかりません</h1>

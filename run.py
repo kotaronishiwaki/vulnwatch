@@ -15,6 +15,7 @@ ap.add_argument("--config", default="config.json")
 ap.add_argument("--data", default="data")
 ap.add_argument("--out", default="public")
 ap.add_argument("--no-notify", action="store_true")
+ap.add_argument("--changed-out", help="新着と追記のあったページのURLを書き出す先（indexnow.py が公開後に読む）")
 a = ap.parse_args()
 
 with open(a.config, encoding="utf-8") as f:
@@ -31,6 +32,13 @@ summarize.run(items, cfg, lambda it: store.save(a.data, it))
 n_items, n_prod = build.build(a.data, a.out, cfg, items, now)
 new = sum(1 for e in events if e["kind"] == "new")
 print(f"[done] 取得 {len(collected)}件 / 新着 {new}件 / 追記 {len(events) - new}件 / 掲載 {n_items}件（基準外で非掲載 {len(stored) - len(items)}件） / 製品ページ {n_prod}")
+if a.changed_out:
+    # 掲載中の件だけ。1件でも変われば、トップと製品別の一覧も変わっている
+    changed = list(dict.fromkeys(store.public_url(cfg, f'v/{e["cve"]}.html') for e in events if e["cve"] in items))
+    if changed:
+        changed = [store.public_url(cfg), store.public_url(cfg, "products.html")] + changed
+    with open(a.changed_out, "w", encoding="utf-8", newline="\n") as f:
+        f.write("".join(u + "\n" for u in changed))
 if not a.no_notify:
     notify.social(a.data, cfg, items, events)
     if cfg.get("alerts", {}).get("enabled"):
