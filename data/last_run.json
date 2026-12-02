@@ -1,4 +1,19 @@
 {
- "at": "2026-12-02T06:31:53Z",
- "events": []
+ "at": "2026-12-02T07:25:23Z",
+ "events": [
+  {
+   "cve": "CVE-2026-107203",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59415",
+   "kind": "update",
+   "changes": [
+    "CVSSスコアが 10.0 から 8.1（重要）に変更されました。"
+   ],
+   "major": false
+  }
+ ]
 }
