@@ -1,17 +1,739 @@
 {
- "at": "2026-12-02T07:25:23Z",
+ "at": "2026-12-02T08:25:29Z",
  "events": [
   {
-   "cve": "CVE-2026-107203",
+   "cve": "CVE-2026-113757",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-59415",
+   "cve": "CVE-2026-113758",
    "kind": "update",
    "changes": [
-    "CVSSスコアが 10.0 から 8.1（重要）に変更されました。"
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045868）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113760",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045867）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113761",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045866）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113762",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045865）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113763",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113764",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113765",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045862）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113772",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113773",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113814",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045859）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-113819",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045858）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-114170",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045857）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-114371",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045856）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-116706",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045855）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-116707",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045854）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-116710",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045853）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-116714",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045852）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-116928",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045851）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118116",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045850）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118117",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045849）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118118",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045848）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118119",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045847）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118149",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045846）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118150",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045845）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118151",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045844）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118152",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118153",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045842）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118154",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045841）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118157",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045840）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118207",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045839）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118208",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045838）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118478",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118479",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118480",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118481",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-118482",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-119017",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045832）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-119018",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-119884",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-119885",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-119886",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045828）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-119887",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-119888",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045826）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121349",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045825）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121350",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045824）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121351",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045823）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121352",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045822）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121353",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045821）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121354",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045820）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121355",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045819）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121356",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045818）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121887",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045817）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121889",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045816）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121890",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045815）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121892",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045814）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121894",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045813）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121896",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045812）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121898",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045811）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121900",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045810）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121902",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045809）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121904",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045808）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121906",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045807）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121908",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045806）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121910",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121912",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-121913",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045803）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-123255",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-123256",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045801）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045669）。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-129346",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-131584",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-131652",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-136331",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-136332",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-136347",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-136348",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-136351",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-136356",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-136666",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-59330",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59331",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59333",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59338",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59339",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59344",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59345",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59361",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59367",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-59369",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59374",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59378",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59381",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59383",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59411",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-59414",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-59416",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59417",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-59425",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59426",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59427",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59433",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59435",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-59444",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-61500",
+   "kind": "update",
+   "changes": [
+    "JVNが日本語の情報を公開しました（JVNDB-2026-045770）。"
    ],
    "major": false
   }
