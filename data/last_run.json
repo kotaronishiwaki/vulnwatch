@@ -1,29 +1,4 @@
 {
- "at": "2026-12-02T05:20:48Z",
- "events": [
-  {
-   "cve": "CVE-2026-75939",
-   "kind": "update",
-   "changes": [
-    "参考情報が 1 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-82976",
-   "kind": "update",
-   "changes": [
-    "参考情報が 2 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-96541",
-   "kind": "update",
-   "changes": [
-    "参考情報が 1 件追加されました。"
-   ],
-   "major": false
-  }
- ]
+ "at": "2026-12-02T06:31:53Z",
+ "events": []
 }
