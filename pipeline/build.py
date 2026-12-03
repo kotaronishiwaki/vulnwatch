@@ -775,6 +775,9 @@ def build(root, out, cfg, items, now):
     urls += [(f"{base}/m/{m}", "") for m in months]
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       "".join(f"<url><loc>{E(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
+    # 同じURLのテキスト版（1行に1URL）。Search Console がXML版を読み込めないときの切り分け用
+    with open(os.path.join(out, "sitemap.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(u for u, _ in urls) + "\n")
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     if cfg.get("indexnow_key"):  # IndexNow（Bing などへの更新通知）の鍵。サイトの持ち主であることの確認に使われる
         w(f'{cfg["indexnow_key"]}.txt', cfg["indexnow_key"])
