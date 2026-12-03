@@ -1,77 +1,101 @@
 {
- "at": "2026-12-03T01:29:40Z",
+ "at": "2026-12-03T02:27:46Z",
  "events": [
   {
-   "cve": "CVE-2026-142475",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-142691",
+   "cve": "CVE-2025-15660",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-142692",
+   "cve": "CVE-2026-118955",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-142693",
+   "cve": "CVE-2026-119106",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-121834",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-47710",
+   "cve": "CVE-2026-121835",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-126923",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-47711",
+   "cve": "CVE-2026-126924",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-49341",
+   "cve": "CVE-2026-126931",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-52786",
+   "cve": "CVE-2026-127176",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-52787",
+   "cve": "CVE-2026-129270",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-52789",
+   "cve": "CVE-2026-13136",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-131585",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-52790",
+   "cve": "CVE-2026-138178",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-58265",
+   "cve": "CVE-2026-138179",
    "kind": "new",
    "changes": [],
    "major": false
+  },
+  {
+   "cve": "CVE-2026-142780",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-75119",
+   "kind": "new",
+   "changes": [],
+   "major": true
   }
  ]
 }
