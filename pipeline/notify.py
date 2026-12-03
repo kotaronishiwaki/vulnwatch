@@ -1,5 +1,7 @@
 """拡散（SNS自動投稿）と集金（有料メール通知）。
 
+SNSへは、1日1回の前日のまとめと、悪用が確認された件だけを投稿する。
+
 どちらも、認証情報が環境変数に無いときは送信せず、送る予定の内容を表示するだけ。
 """
 import base64
@@ -12,8 +14,10 @@ import smtplib
 import time
 import urllib.parse
 import urllib.request
+from datetime import timedelta
 from email.mime.text import MIMEText
 
+from .build import JST, day_counts, jst
 from .store import public_url, sev_ja
 
 
@@ -74,37 +78,69 @@ def post_x(body, url, tags):
     _json_post(api, {"text": f"{body}\n{url} {tags}".strip()}, {"authorization": auth})
 
 
-def social(root, cfg, items, events):
-    """重大な新着・追記だけを投稿する。同じ出来事を二度投稿しないよう記録を残す。"""
+def daily_text(cfg, items, now):
+    """前日（日本時間）に掲載した件のまとめ。件数は保存データから数える。返り値: (記録用のキー, 本文, URL, タグ)
+
+    前日の掲載が無い日は None（日別のページが無いので紹介しない）。
+    """
+    day = (now.astimezone(JST) - timedelta(days=1)).strftime("%Y-%m-%d")
+    sub = [it for it in items.values() if jst(it["first_seen"], "%Y-%m-%d") == day]
+    if not sub:
+        return None
+    total, crit, kev = day_counts(sub)
+    body = f"【{int(day[5:7])}/{int(day[8:])}の脆弱性まとめ】\n掲載 {total}件 / 緊急 {crit}件 / 悪用確認 {kev}件"
+    tags = " ".join("#" + t for t in cfg.get("social", {}).get("hashtags", []))
+    return f"daily#{day}", body, public_url(cfg, f"d/{day}.html"), tags
+
+
+def _send(key, body, url, tags):
+    """登録済みの投稿先へ送る。返り値: 記録してよいか（どこかに送れた、または投稿先が未登録）"""
+    sent = tried = False
+    for name, fn, need in (("Bluesky", post_bluesky, "BSKY_APP_PASSWORD"), ("X", post_x, "X_ACCESS_SECRET")):
+        if not os.environ.get(need):
+            continue
+        tried = True
+        try:
+            fn(body, url, tags)
+            sent = True
+            print(f"[social] {name} に投稿: {key}")
+        except Exception as e:
+            print(f"[warn] {name} への投稿に失敗: {key}: {e}")
+    if not tried:
+        print(f"[social:予定] {body} {url} {tags}".replace("\n", " / "))
+    return sent or not tried
+
+
+def social(root, cfg, items, events, now):
+    """1日1回、前日のまとめを投稿する。個別の投稿は、悪用が確認された件の新着と追記だけ。
+
+    同じものを二度投稿しないよう記録を残す。送信に失敗したまとめは、次の実行でもう一度試す。
+    """
     logp = os.path.join(root, "social_posted.json")
     posted = json.load(open(logp, encoding="utf-8")) if os.path.exists(logp) else []
-    cap = cfg.get("social", {}).get("max_posts_per_run", 4)
+    soc = cfg.get("social", {})
+    n = 0
+    if now.astimezone(JST).hour >= soc.get("daily_hour_jst", 8):
+        d = daily_text(cfg, items, now)
+        if d and d[0] not in posted and _send(*d):
+            posted.append(d[0])
+            n += 1
     queue = []
     for ev in events:
         it = items.get(ev["cve"])
-        if not it or not ev.get("major"):
+        if not it or not ev.get("major") or not it["facts"].get("kev"):
             continue
         key = f'{ev["cve"]}#{len(it["timeline"])}'
         if key in posted:
             continue
         queue.append((key, post_text(cfg, it, ev)))
-    for key, (body, url, tags) in queue[:cap]:
-        sent = False
-        for name, fn, need in (("Bluesky", post_bluesky, "BSKY_APP_PASSWORD"), ("X", post_x, "X_ACCESS_SECRET")):
-            if not os.environ.get(need):
-                continue
-            try:
-                fn(body, url, tags)
-                sent = True
-                print(f"[social] {name} に投稿: {key}")
-            except Exception as e:
-                print(f"[warn] {name} への投稿に失敗: {e}")
-        if not sent:
-            print(f"[social:予定] {body} {url} {tags}".replace("\n", " / "))
-        posted.append(key)
+    for key, (body, url, tags) in queue[:soc.get("max_posts_per_run", 4)]:
+        _send(key, body, url, tags)
+        posted.append(key)  # 出来事は次の実行に持ち越さないので、失敗しても記録する
+        n += 1
     with open(logp, "w", encoding="utf-8") as f:
         json.dump(posted[-2000:], f)
-    return len(queue[:cap])
+    return n
 
 
 # ---------- 有料メール通知 ----------

@@ -58,6 +58,7 @@
       "脆弱性",
       "セキュリティ"
     ],
-    "max_posts_per_run": 4
+    "max_posts_per_run": 4,
+    "daily_hour_jst": 8
   }
 }

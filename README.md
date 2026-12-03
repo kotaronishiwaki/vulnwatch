@@ -19,7 +19,7 @@
 | `pipeline/summarize.py` | AI要約と事実照合、定型文への切り替え |
 | `pipeline/build.py` | サイト生成（記事、製品別、日別、月別、検索、「自分の製品」、RSS、サイトマップ、共有画像） |
 | `pipeline/aifeed.py` | AIに読ませる出力（`llms.txt`、`api/vulns.jsonl`、`api/recent.md`）。使い方の案内は `ai.html` |
-| `pipeline/notify.py` | Bluesky / X への投稿、購読者へのメール |
+| `pipeline/notify.py` | Bluesky / X への投稿（1日1回の前日のまとめと、悪用確認済みの件）、購読者へのメール |
 | `static/app.js` | 一覧の絞り込み、サイト全体の検索（`search.json` を読む）、「自分の製品」（登録はブラウザ内に保存） |
 | `functions/feed.js` | 自分専用のRSS（`/feed?watch=製品名,…`）。Cloudflare Pages Functions で動き、`feed-index.txt` を読んで絞り込む |
 | `config.json` | サイト名、掲載基準、広告、紹介リンク、決済リンク |
