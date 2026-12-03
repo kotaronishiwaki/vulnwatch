@@ -1,101 +1,95 @@
 {
- "at": "2026-12-03T02:27:46Z",
+ "at": "2026-12-03T03:24:04Z",
  "events": [
   {
-   "cve": "CVE-2025-15660",
+   "cve": "CVE-2026-115549",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-115550",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-118955",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-119106",
+   "cve": "CVE-2026-115555",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-121834",
+   "cve": "CVE-2026-119355",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-121835",
+   "cve": "CVE-2026-119356",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-126923",
+   "cve": "CVE-2026-120068",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-126924",
+   "cve": "CVE-2026-120069",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-126931",
+   "cve": "CVE-2026-120078",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-127176",
+   "cve": "CVE-2026-120601",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-129270",
+   "cve": "CVE-2026-122088",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-13136",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-131585",
+   "cve": "CVE-2026-127065",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-138178",
+   "cve": "CVE-2026-127067",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-138179",
+   "cve": "CVE-2026-128867",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-142780",
+   "cve": "CVE-2026-128876",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-75119",
+   "cve": "CVE-2026-128877",
    "kind": "new",
    "changes": [],
-   "major": true
+   "major": false
   }
  ]
 }
