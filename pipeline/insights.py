@@ -7,6 +7,8 @@ import html
 from collections import Counter
 from datetime import timedelta, timezone, datetime
 
+from . import names
+
 E = html.escape
 JST = timezone(timedelta(hours=9))
 
@@ -124,7 +126,7 @@ def body(items, now, icon_kind, icons):
         ps = it["facts"]["products"]
         for v in {p["vendor"] for p in ps}:
             vendor[v] += 1
-        for k in {icon_kind(f'{p["vendor"]} {p["product"]}') for p in ps}:
+        for k in {icon_kind(names.raw_text(p)) for p in ps}:
             kind[k] += 1
     kind_rows = [(f'<svg class="pico" viewBox="0 0 24 24" aria-hidden="true">{icons[k][1]}</svg>{E(icons[k][0])}', v)
                  for k, v in kind.most_common()]

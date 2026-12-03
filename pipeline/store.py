@@ -7,6 +7,8 @@
 import json
 import os
 
+from . import names
+
 SEV_JA = {"CRITICAL": "緊急", "HIGH": "重要", "MEDIUM": "警告", "LOW": "注意"}
 
 
@@ -38,6 +40,9 @@ def load_all(root):
         if fn.endswith(".json"):
             with open(os.path.join(d, fn), encoding="utf-8") as f:
                 it = json.load(f)
+                # 製品名の表記は読むたびに作り直す（names.py の表を直せば、保存済みの件にも反映される）
+                if it["facts"].get("products"):
+                    it["facts"]["products"] = [names.normalize(p) for p in it["facts"]["products"]]
                 out[it["id"]] = it
     return out
 

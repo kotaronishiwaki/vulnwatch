@@ -49,7 +49,7 @@ def _facts_for_ai(it):
         "description_en": f.get("desc_en", ""),
         "cvss": f.get("cvss"),
         "cwe": f.get("cwe"),
-        "products": f.get("products"),
+        "products": [{"vendor": p["vendor"], "product": p["product"]} for p in f.get("products") or []] or None,
         "exploited_in_the_wild": f.get("kev"),
         "jvn_title_ja": (f.get("jvn") or {}).get("title"),
         "jvn_description_ja": (f.get("jvn") or {}).get("desc_ja"),
@@ -143,6 +143,13 @@ def run(items, cfg, save):
         # 一度試して不採用になった件（ai_tried）は、事実が変わるまで繰り返さない。
         elif use_ai and s and not s.get("ai") and not s.get("ai_tried"):
             it["needs_summary"] = True
+        # 定型文は事実データから機械的に作る文なので、作り直して違っていれば差し替える
+        # （製品名の表記を直したときに、保存済みの定型文にも反映される）
+        if s and not s.get("ai") and not it.get("needs_summary"):
+            fresh = template_summary(it)
+            if any(s.get(k) != v for k, v in fresh.items()):
+                it["summary"] = dict(s, **fresh)
+                save(it)
     for it in items.values():
         if not it.get("needs_summary"):
             continue

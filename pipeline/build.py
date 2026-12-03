@@ -7,7 +7,7 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
-from . import aifeed, insights, thumb
+from . import aifeed, insights, names, thumb
 from .store import public_url, sev_ja
 
 JST = timezone(timedelta(hours=9))
@@ -23,7 +23,7 @@ def jst(s, fmt="%Y-%m-%d %H:%M"):
 
 
 def slug(p):
-    s = re.sub(r"[^a-z0-9]+", "-", f"{p['vendor']} {p['product']}".lower()).strip("-")
+    s = re.sub(r"[^a-z0-9]+", "-", names.raw_text(p)).strip("-")
     return s or "other"
 
 
@@ -72,7 +72,7 @@ def icon_kind(text):
 
 def prod_icon(p):
     """製品の種類を表すアイコン（インラインSVG）。どの規則にも合わなければ箱の絵にする。"""
-    label, body = ICONS[icon_kind(f"{p['vendor']} {p['product']}")]
+    label, body = ICONS[icon_kind(names.raw_text(p))]
     return f'<svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><title>{label}</title>{body}</svg>'
 
 
@@ -104,7 +104,7 @@ def chips(it):
 
 def card(it, pre):
     f, s = it["facts"], it["summary"]
-    prods = " ".join(p["product"] for p in f.get("products") or [])
+    prods = " ".join(names.search_text(p) for p in f.get("products") or [])
     flags = " ".join(filter(None, [
         sev_class(it), "kev" if f.get("kev") else "",
         "upd" if len(it["timeline"]) > 1 else ""]))
@@ -150,7 +150,7 @@ def sponsor(cfg, pre):
 
 def affiliate(cfg, it):
     text = (it["summary"]["title"] + " " + " ".join(
-        f'{p["vendor"]} {p["product"]}' for p in it["facts"].get("products") or [])).lower()
+        names.search_text(p) for p in it["facts"].get("products") or [])).lower()
     hits = [a for a in cfg.get("affiliate", [])
             if a.get("url") and any(k.lower() in text for k in a.get("match", []))]
     if not hits:
@@ -398,7 +398,9 @@ def thumb_args(cfg, it):
     c, kev = f.get("cvss"), f.get("kev") or {}
     # 何の製品か分からない件は、CVE番号を大きく出す（「対象製品 の脆弱性」とは書かない）
     vendor, name = slide_name(it) or ("", it["id"])
-    return dict(sev=sev_class(it), kind=icon_kind(f"{vendor} {name}"), cve=it["id"],
+    ps = f.get("products") or []
+    kind = icon_kind(names.raw_text(ps[0]) if ps else f"{vendor} {name}")
+    return dict(sev=sev_class(it), kind=kind, cve=it["id"],
                 badge=f'{sev_ja(c["severity"])} {c["score"]}' if c else "",
                 exploited=bool(kev), vendor=vendor, name=name, site=cfg["site_name"])
 
@@ -519,7 +521,7 @@ def feed_index(ordered, cfg):
         c = f.get("cvss")
         last = it["timeline"][-1]
         update = " ".join(last["changes"]) if last["kind"] == "update" else ""
-        prods = " ".join(f'{p["vendor"]} {p["product"]}' for p in (f.get("products") or [])[:8])
+        prods = " ".join(names.search_text(p) for p in (f.get("products") or [])[:8])
         hay = " ".join([it["id"], s["title"], prods, s["summary"], (f.get("desc_en") or "")[:300]]).lower()
         lines.append("\t".join(clean(x) for x in (
             it["id"], it["updated"], c["score"] if c else "", f'{sev_ja(c["severity"])} {c["score"]}' if c else "",

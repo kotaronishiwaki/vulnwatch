@@ -17,6 +17,7 @@ import urllib.request
 from datetime import timedelta
 from email.mime.text import MIMEText
 
+from . import names
 from .build import JST, day_counts, jst
 from .store import public_url, sev_ja
 
@@ -148,7 +149,7 @@ def social(root, cfg, items, events, now):
 def _match(sub, it):
     f = it["facts"]
     hay = (it["summary"]["title"] + " " + " ".join(
-        f'{p["vendor"]} {p["product"]}' for p in f.get("products") or []) + " " +
+        names.search_text(p) for p in f.get("products") or []) + " " +
         (f.get("kev") or {}).get("product", "")).lower()
     if not any(w.lower() in hay for w in sub.get("watch", [])):
         return False

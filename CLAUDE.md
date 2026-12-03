@@ -15,6 +15,7 @@
 - `functions/` は Cloudflare Pages Functions（公開時に wrangler がリポジトリ直下から読む）。無料枠は1回の処理時間が短いので、`feed-index.txt` を大きくしない（`filters.max_feed`）。
 - スライドと共有用画像の背景は `assets/bg/種類.jpg` があればそれを使い、無ければ `pipeline/thumb.py` が模様を描く（置き方は `assets/bg/README.md`）。画像に文字は入れない。実行のたびに画像生成のAPIを呼ばない。
 - AI要約は `pipeline/summarize.py` の `verify()` で数値照合を通ったものだけ載せる。この照合を弱めない。
+- 開発元と製品名の表記は `pipeline/names.py` の表で直す（CPEの識別子 `apple:macos` → `Apple macOS`）。表記がおかしい製品を見つけたら表に足す。保存済みの件にも次の実行で反映される。製品ページのURL、アイコンの種類は識別子（`cpe_vendor` / `cpe_product`）から作るので、表記を直してもURLは変わらない。
 
 ## 手元での確認（ネットワーク不要）
 
@@ -43,5 +44,4 @@
 3. メール通知を `alert_test.py` で試す（SMTPの設定が必要）
 4. 決済（Stripe）から購読者一覧への自動反映を作る（現状は `SUBSCRIBERS_JSON` を手で更新）
 5. 有料の販売（メール通知、スポンサー枠）を始めるときは、先に特定商取引法に基づく表記のページを作る（何も販売していないため 2026-12-02 に削除した）
-6. 製品名の大文字小文字を直す（CPE由来で `Vpn` `Ffmpeg` のようになる）
-7. 独自ドメイン、広告、紹介リンクの設定
+6. 独自ドメイン、広告、紹介リンクの設定

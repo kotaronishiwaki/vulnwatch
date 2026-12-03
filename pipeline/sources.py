@@ -17,6 +17,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
+from . import names
+
 UA = "vulnwatch/0.1 (+static site generator)"
 NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -86,8 +88,7 @@ def _products(cve):
                 if key in seen or product in ("*", "-"):
                     continue
                 seen.add(key)
-                out.append({"vendor": vendor.replace("_", " ").title(),
-                            "product": product.replace("_", " ").title()})
+                out.append(names.normalize({"cpe_vendor": vendor, "cpe_product": product}))
     return out[:8]
 
 
