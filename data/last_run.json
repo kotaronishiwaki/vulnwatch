@@ -1,65 +1,91 @@
 {
- "at": "2026-12-04T15:14:21Z",
+ "at": "2026-12-04T16:17:53Z",
  "events": [
   {
-   "cve": "CVE-2025-41016",
+   "cve": "CVE-2026-130609",
+   "kind": "update",
+   "changes": [
+    "CVSSスコアが 9.8 から 10.0（緊急）に変更されました。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-132798",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-113969",
+   "cve": "CVE-2026-142072",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-113970",
+   "cve": "CVE-2026-144743",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-118227",
+   "cve": "CVE-2026-144951",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-118228",
+   "cve": "CVE-2026-144956",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-144962",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-118229",
+   "cve": "CVE-2026-144963",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-118232",
+   "cve": "CVE-2026-144965",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-137408",
+   "cve": "CVE-2026-144969",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-139828",
+   "cve": "CVE-2026-144971",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-144944",
+   "cve": "CVE-2026-42533",
    "kind": "new",
    "changes": [],
-   "major": false
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-65320",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-82504",
+   "kind": "new",
+   "changes": [],
+   "major": true
   }
  ]
 }
