@@ -1,7 +1,7 @@
 # vulnwatch（脆弱性ウォッチ）作業メモ
 
 公的データベースの脆弱性情報を毎時取得し、AIで日本語に要約して、続報は同じページに追記する静的サイト。
-公開先: https://vulnwatch.pages.dev/ （GitHub Actions → Cloudflare Pages）。仕組みと設定は README.md を参照。
+公開先: https://zeijaku.com/ （GitHub Actions → Cloudflare Pages。独自ドメインは 2026-12-04 に設定。以前のURLは https://vulnwatch.pages.dev/ で、Pages のプロジェクト名は `vulnwatch` のまま）。仕組みと設定は README.md を参照。
 
 ## 作業時の決まり
 

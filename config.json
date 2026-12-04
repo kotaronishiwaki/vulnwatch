@@ -3,7 +3,7 @@
   "headline": "本当に危ない脆弱性だけを、毎時チェック。",
   "tagline": "公的データベースの情報だけを要約。続報は同じページに追記します。",
   "description": "NVD・CISA KEV・JVN iPediaの脆弱性情報（CVE）を毎時取得し、日本語で要約。CVSS 7.0以上の脆弱性と、攻撃での悪用が確認された脆弱性を、続報の追記つきで掲載します。",
-  "site_url": "https://vulnwatch.pages.dev",
+  "site_url": "https://zeijaku.com",
   "indexnow_key": "af01bc4d54c323965b27c5979b85abb6",
   "demo": false,
   "google_site_verification": "tgb1heirq3qwZ5OUSjraeNyLkPkH2JB8l8-9vhmFBno",
