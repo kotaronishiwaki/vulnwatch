@@ -1,23 +1,4 @@
 {
- "at": "2026-12-04T06:23:35Z",
- "events": [
-  {
-   "cve": "CVE-2020-17141",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2020-17144",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-136988",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  }
- ]
+ "at": "2026-12-04T07:16:22Z",
+ "events": []
 }
