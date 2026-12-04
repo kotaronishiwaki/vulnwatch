@@ -18,7 +18,7 @@ from datetime import timedelta
 from email.mime.text import MIMEText
 
 from . import names
-from .build import JST, day_counts, jst
+from .build import JST, day_counts, day_desc, day_ja, jst, kev_by_day, og_image
 from .store import public_url, sev_ja
 
 
@@ -50,7 +50,16 @@ def _json_post(url, data, headers=None):
         return json.loads(r.read() or b"{}")
 
 
-def post_bluesky(body, url, tags):
+BSKY_BLOB_MAX = 950_000  # Bluesky が受け取る画像は1MBまで
+
+
+def _card(out, name, title, desc):
+    """リンクカードの材料（題、説明、画像のパス）。画像は生成済みの共有用画像を使い、無ければ画像なし。"""
+    p = os.path.join(out, "og", name) if out else ""
+    return {"title": title, "desc": desc, "image": p if p and os.path.exists(p) else None}
+
+
+def post_bluesky(body, url, tags, card=None):
     ses = _json_post("https://bsky.social/xrpc/com.atproto.server.createSession",
                      {"identifier": os.environ["BSKY_HANDLE"], "password": os.environ["BSKY_APP_PASSWORD"]})
     text = f"{body}\n{url}"
@@ -59,6 +68,21 @@ def post_bluesky(body, url, tags):
            "createdAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "facets": [{"index": {"byteStart": start, "byteEnd": start + len(url.encode())},
                        "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]}]}
+    if card:
+        # Bluesky はリンク先の画像を自分では取りに行かないので、カードの中身をこちらから渡す
+        ext = {"uri": url, "title": card["title"], "description": card["desc"]}
+        img = card["image"]
+        if img and os.path.getsize(img) <= BSKY_BLOB_MAX:
+            try:
+                with open(img, "rb") as f:
+                    req = urllib.request.Request(
+                        "https://bsky.social/xrpc/com.atproto.repo.uploadBlob", data=f.read(),
+                        headers={"content-type": "image/jpeg", "authorization": "Bearer " + ses["accessJwt"]})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    ext["thumb"] = json.loads(r.read())["blob"]
+            except Exception as e:  # 画像を送れなくても、投稿そのものは出す
+                print(f"[warn] Bluesky への画像の送信に失敗: {e}")
+        rec["embed"] = {"$type": "app.bsky.embed.external", "external": ext}
     _json_post("https://bsky.social/xrpc/com.atproto.repo.createRecord",
                {"repo": ses["did"], "collection": "app.bsky.feed.post", "record": rec},
                {"authorization": "Bearer " + ses["accessJwt"]})
@@ -66,7 +90,8 @@ def post_bluesky(body, url, tags):
 
 # ---------- X (OAuth 1.0a) ----------
 
-def post_x(body, url, tags):
+def post_x(body, url, tags, card=None):
+    # X はリンク先のページの og:image を自分で読んでカードを作るので、card は使わない
     api = "https://api.twitter.com/2/tweets"
     q = lambda s: urllib.parse.quote(str(s), safe="")
     o = {"oauth_consumer_key": os.environ["X_API_KEY"], "oauth_nonce": secrets.token_hex(16),
@@ -79,8 +104,8 @@ def post_x(body, url, tags):
     _json_post(api, {"text": f"{body}\n{url} {tags}".strip()}, {"authorization": auth})
 
 
-def daily_text(cfg, items, now):
-    """前日（日本時間）に掲載した件のまとめ。件数は保存データから数える。返り値: (記録用のキー, 本文, URL, タグ)
+def daily_text(cfg, items, now, out=None):
+    """前日（日本時間）に掲載した件のまとめ。件数は保存データから数える。返り値: (記録用のキー, 本文, URL, タグ, カード)
 
     前日の掲載が無い日は None（日別のページが無いので紹介しない）。
     """
@@ -88,13 +113,14 @@ def daily_text(cfg, items, now):
     sub = [it for it in items.values() if jst(it["first_seen"], "%Y-%m-%d") == day]
     if not sub:
         return None
-    total, crit, kev = day_counts(sub)
+    total, crit, kev = day_counts(sub, kev_by_day(items.values()).get(day, []))  # 悪用確認は、その日に確認された件
     body = f"【{int(day[5:7])}/{int(day[8:])}の脆弱性まとめ】\n掲載 {total}件 / 緊急 {crit}件 / 悪用確認 {kev}件"
     tags = " ".join("#" + t for t in cfg.get("social", {}).get("hashtags", []))
-    return f"daily#{day}", body, public_url(cfg, f"d/{day}.html"), tags
+    card = _card(out, f"d-{day}.jpg", f"{day_ja(day)}の脆弱性", day_desc(day, total, crit, kev))
+    return f"daily#{day}", body, public_url(cfg, f"d/{day}.html"), tags, card
 
 
-def _send(key, body, url, tags):
+def _send(key, body, url, tags, card=None):
     """登録済みの投稿先へ送る。返り値: 記録してよいか（どこかに送れた、または投稿先が未登録）"""
     sent = tried = False
     for name, fn, need in (("Bluesky", post_bluesky, "BSKY_APP_PASSWORD"), ("X", post_x, "X_ACCESS_SECRET")):
@@ -102,19 +128,21 @@ def _send(key, body, url, tags):
             continue
         tried = True
         try:
-            fn(body, url, tags)
+            fn(body, url, tags, card)
             sent = True
             print(f"[social] {name} に投稿: {key}")
         except Exception as e:
             print(f"[warn] {name} への投稿に失敗: {key}: {e}")
     if not tried:
-        print(f"[social:予定] {body} {url} {tags}".replace("\n", " / "))
+        pic = "（画像つき）" if card and card["image"] else ""
+        print(f"[social:予定] {body} {url} {tags}{pic}".replace("\n", " / "))
     return sent or not tried
 
 
-def social(root, cfg, items, events, now):
+def social(root, cfg, items, events, now, out=None):
     """1日1回、前日のまとめを投稿する。個別の投稿は、悪用が確認された件の新着と追記だけ。
 
+    out（生成したサイトの場所）を渡すと、そこの共有用画像をリンクカードに付ける。
     同じものを二度投稿しないよう記録を残す。送信に失敗したまとめは、次の実行でもう一度試す。
     """
     logp = os.path.join(root, "social_posted.json")
@@ -122,7 +150,7 @@ def social(root, cfg, items, events, now):
     soc = cfg.get("social", {})
     n = 0
     if now.astimezone(JST).hour >= soc.get("daily_hour_jst", 8):
-        d = daily_text(cfg, items, now)
+        d = daily_text(cfg, items, now, out)
         if d and d[0] not in posted and _send(*d):
             posted.append(d[0])
             n += 1
@@ -134,9 +162,12 @@ def social(root, cfg, items, events, now):
         key = f'{ev["cve"]}#{len(it["timeline"])}'
         if key in posted:
             continue
-        queue.append((key, post_text(cfg, it, ev)))
-    for key, (body, url, tags) in queue[:soc.get("max_posts_per_run", 4)]:
-        _send(key, body, url, tags)
+        queue.append((key, it, post_text(cfg, it, ev)))
+    for key, it, (body, url, tags) in queue[:soc.get("max_posts_per_run", 4)]:
+        name = f'{it["id"]}.jpg'
+        if out and not os.path.exists(os.path.join(out, "og", name)):
+            og_image(cfg, out, it)  # 共有用画像は新しい300件ぶんしか作っていないので、無ければここで作る
+        _send(key, body, url, tags, _card(out, name, f'{it["summary"]["title"]}（{it["id"]}）', it["summary"]["summary"]))
         posted.append(key)  # 出来事は次の実行に持ち越さないので、失敗しても記録する
         n += 1
     with open(logp, "w", encoding="utf-8") as f:

@@ -40,6 +40,6 @@ if a.changed_out:
     with open(a.changed_out, "w", encoding="utf-8", newline="\n") as f:
         f.write("".join(u + "\n" for u in changed))
 if not a.no_notify:
-    notify.social(a.data, cfg, items, events, now)
+    notify.social(a.data, cfg, items, events, now, a.out)
     if cfg.get("alerts", {}).get("enabled"):
         notify.alerts(cfg, items, events)

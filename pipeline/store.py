@@ -69,6 +69,21 @@ def _merge_facts(old, new):
     return out
 
 
+KEV_NOTE = "CISAが実際の攻撃での悪用を確認しました"  # 悪用確認の追記の書き出し。kev_at() がこの文で探す
+
+
+def kev_at(it):
+    """この件が悪用確認済みになったのを、このサイトが記録した日時。悪用確認済みでなければ None。
+
+    後から悪用確認になった件はその追記の日時、初回掲載の時点で悪用確認済みだった件は掲載の日時。"""
+    if not it["facts"].get("kev"):
+        return None
+    for t in it["timeline"]:
+        if t["kind"] == "update" and any(c.startswith(KEV_NOTE) for c in t["changes"]):
+            return t["at"]
+    return it["first_seen"]
+
+
 def diff(old, new):
     """事実の差分を、追記用の日本語の文にする。返り値: (文のリスト, 重大な変化か)"""
     ch, major = [], False
@@ -82,7 +97,7 @@ def diff(old, new):
     ok, nk = old.get("kev"), new.get("kev")
     if nk and not ok:
         due = f"米政府機関の対応期限は {nk['due']} です。" if nk.get("due") else ""
-        ch.append(f"CISAが実際の攻撃での悪用を確認しました（{nk['added']} にKEVへ追加）。{due}")
+        ch.append(f"{KEV_NOTE}（{nk['added']} にKEVへ追加）。{due}")
         major = True
     if nk and nk.get("ransomware") and not (ok or {}).get("ransomware"):
         ch.append("ランサムウェア攻撃での悪用が確認されています。")

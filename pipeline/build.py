@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
 from . import aifeed, insights, names, thumb
-from .store import public_url, sev_ja
+from .store import kev_at, public_url, sev_ja
 
 JST = timezone(timedelta(hours=9))
 E = html.escape
@@ -549,10 +549,29 @@ def day_ja(d):
     return f"{y}年{int(m)}月{int(dd)}日"
 
 
-def day_counts(sub):
-    """その日の (掲載件数, 緊急の件数, 悪用確認の件数)。"""
-    return (len(sub), sum(1 for i in sub if sev_class(i) == "critical"),
-            sum(1 for i in sub if i["facts"].get("kev")))
+DAY_IMAGES = 31  # 日別ページの共有用の画像を作る日数（新しい順）
+
+
+def day_desc(d, total, crit, kev):
+    """日別ページの説明文。SNSのリンクカードにも同じ文を出す。"""
+    return f"{day_ja(d)}に掲載した脆弱性 {total}件の一覧。うち緊急 {crit}件。この日に悪用が確認された件は {kev}件。"
+
+
+def kev_by_day(items):
+    """悪用確認済みになった日（日本時間）ごとの件。その日より前に掲載した件も、悪用確認になった日に入る。"""
+    out = {}
+    for i in items:
+        at = kev_at(i)
+        if at:
+            out.setdefault(jst(at, "%Y-%m-%d"), []).append(i)
+    return out
+
+
+def day_counts(sub, kev):
+    """その日の (掲載件数, 緊急の件数, 悪用確認の件数)。
+
+    sub: その日に掲載した件  kev: その日に悪用確認になった件（kev_by_day の1日ぶん）"""
+    return len(sub), sum(1 for i in sub if sev_class(i) == "critical"), len(kev)
 
 
 def keep_pages(ordered, cfg):
@@ -622,6 +641,7 @@ def build(root, out, cfg, items, now):
     for i in ordered:
         days.setdefault(jst(i["first_seen"], "%Y-%m-%d"), []).append(i)
     dkeys = sorted(days, reverse=True)
+    kdays = kev_by_day(ordered)
     months = sorted({d[:7] for d in dkeys}, reverse=True)
     dlinks = "".join(f'<a class="tag" href="d/{d}.html">{int(d[5:7])}月{int(d[8:])}日 <b>{len(days[d])}</b></a>' for d in dkeys[:14])
     mlinks = "".join(f'<a class="tag" href="m/{m}.html">{m[:4]}年{int(m[5:])}月</a>' for m in months[:12])
@@ -651,30 +671,38 @@ def build(root, out, cfg, items, now):
     # 日別（その日に掲載した件の一覧。トップから外れた記事への入口にもなる）
     for n, d in enumerate(dkeys):
         days[d].sort(key=danger_key)
-        total, crit, kev = day_counts(days[d])
+        kev_d = kdays.get(d, [])
+        total, crit, kev = day_counts(days[d], kev_d)
+        # 「要注意」には、前から載っていてこの日に悪用確認になった件も入れる
+        seen = {i["id"] for i in days[d]}
+        watch = sorted([i for i in kev_d if i["id"] not in seen] + days[d], key=danger_key)
         m = d[:7]
         newer = f'<a href="{dkeys[n - 1]}.html">← {day_ja(dkeys[n - 1])}</a>' if n > 0 else ""
         older = f'<a href="{dkeys[n + 1]}.html">{day_ja(dkeys[n + 1])} →</a>' if n + 1 < len(dkeys) else ""
         body = f'''<p class="crumbs"><a href="../index.html">新着</a> / <a href="../m/{m}.html">{m[:4]}年{int(m[5:])}月</a> / {day_ja(d)}</p>
 <h1>{day_ja(d)}に掲載した脆弱性</h1>
-<p>この日に掲載した {total}件（うち緊急 {crit}件、悪用確認 {kev}件）を、危ない順（悪用確認済み、深刻度の高い順）に載せています。日付は日本時間です。</p>
+<p>この日に掲載した {total}件（うち緊急 {crit}件）を、危ない順（悪用確認済み、深刻度の高い順）に載せています。この日に悪用が確認された件は {kev}件です（前から載っていた件を含みます）。日付は日本時間です。</p>
 <p class="daynav">{newer}{older}</p>
-{hot_list(days[d], "../")}''' + list_block(days[d], "../", cfg)
+{hot_list(watch, "../")}''' + list_block(days[d], "../", cfg)
+        # 共有用の画像は新しい日だけ（SNSで紹介するのは前日のページ。ファイルを増やしすぎない）
+        og = f"og/d-{d}.jpg" if n < DAY_IMAGES and thumb.daily_image(
+            os.path.join(out, "og", f"d-{d}.jpg"), title=f"{int(d[5:7])}月{int(d[8:])}日の脆弱性",
+            counts=(total, crit, kev), site=cfg["site_name"], seed=d) else ""
         w(f"d/{d}.html", page(cfg, "../", f"{day_ja(d)}の脆弱性", body,
-                              f"{day_ja(d)}に掲載した脆弱性 {total}件の一覧。緊急 {crit}件、悪用確認 {kev}件。", f"d/{d}.html",
+                              day_desc(d, total, crit, kev), f"d/{d}.html", og,
                               jsonld=crumbs_ld(cfg, [("新着", ""), (f"{m[:4]}年{int(m[5:])}月", f"m/{m}.html"), (day_ja(d), f"d/{d}.html")])))
 
     # 月別（日ごとの件数の表。記事そのものは日別ページに並べる）
     for m in months:
         rows, tot = [], [0, 0, 0]
         for d in (x for x in dkeys if x[:7] == m):
-            c = day_counts(days[d])
+            c = day_counts(days[d], kdays.get(d, []))
             tot = [a + b for a, b in zip(tot, c)]
             rows.append(f'<tr><th><a href="../d/{d}.html">{day_ja(d)}</a></th><td>{c[0]}</td><td>{c[1]}</td><td>{c[2]}</td></tr>')
         title = f"{m[:4]}年{int(m[5:])}月"
         body = f'''<p class="crumbs"><a href="../index.html">新着</a> / {title}</p>
 <h1>{title}に掲載した脆弱性</h1>
-<p>日付を選ぶと、その日に掲載した件の一覧を開きます。この月の掲載は {tot[0]}件（うち緊急 {tot[1]}件、悪用確認 {tot[2]}件）です。</p>
+<p>日付を選ぶと、その日に掲載した件の一覧を開きます。この月の掲載は {tot[0]}件（うち緊急 {tot[1]}件）、悪用が確認された件は {tot[2]}件です。悪用確認は、確認された日に数えています。</p>
 <div class="scroll"><table class="days"><tr><th>掲載日</th><td>掲載</td><td>緊急</td><td>悪用確認</td></tr>{"".join(rows)}</table></div>'''
         w(f"m/{m}.html", page(cfg, "../", f"{title}の脆弱性", body,
                               f"{title}に掲載した脆弱性 {tot[0]}件を、日ごとの件数でまとめた一覧。", f"m/{m}.html",

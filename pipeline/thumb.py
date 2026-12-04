@@ -361,3 +361,61 @@ def hero_image(path, shape, *, sev, kind, cve, badge, exploited, vendor, name, s
     d.text((W - 48, H - 44), site, font=font_at(30), fill=(190, 202, 224), anchor="rs")
     img.save(path, "JPEG", quality=86, optimize=True)
     return True
+
+
+def daily_image(path, *, title, counts, site, seed):
+    """日別ページの共有用の画像（16:9）。その日の件数を大きく出す。作れたら True。
+
+    title: 「12月3日の脆弱性」など  counts: (掲載, 緊急, 悪用確認) の件数  seed: 絵柄を選ぶ文字列（日付）
+    """
+    try:
+        from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+    except ImportError:
+        return False
+    fp = _font_path()
+    if not fp:
+        return False
+    W, H = SIZES["tall"]
+    total, crit, kev = counts
+    col = SEV_COL["critical" if crit or kev else "high"]
+    bg = Image.new("RGB", (1, 2))
+    bg.putpixel((0, 0), (20, 32, 56))
+    bg.putpixel((0, 1), (6, 10, 20))
+    bg = bg.resize((W, H), Image.BILINEAR)
+    glow = Image.new("RGB", (W, H), (0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([W - 520, -260, W + 160, 300], fill=_dim(col, 0.7))
+    gd.polygon([(0, H), (0, H - 150), (520, H)], fill=_dim(col, 0.5))
+    glow = glow.filter(ImageFilter.GaussianBlur(110))
+    img = Image.composite(glow, bg, glow.convert("L").point(lambda v: min(255, int(v * 1.6))))
+    img = ImageChops.screen(img, _pattern("tall", "security", zlib.crc32(seed.encode()) % VARIANTS))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle([0, 0, W, 14], fill=col + (255,))
+
+    d.text((64, 64), title, font=ImageFont.truetype(fp, 84), fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
+    # 3つの数字を横に並べる。札（何の数か）の下に、件数を大きく
+    fl, fu = ImageFont.truetype(fp, 46), ImageFont.truetype(fp, 54)
+    cells = (("掲載", total, (58, 84, 130), (255, 255, 255)),
+             ("緊急", crit, SEV_COL["critical"], (255, 255, 255)),
+             ("悪用確認", kev, YELLOW, (16, 16, 16)))
+    cw = (W - 128) // 3
+    # 数字の大きさは3つで揃え、いちばん桁の多い数が升に収まる大きさにする
+    unit = d.textlength("件", font=fu) + 14
+    longest = max((f"{c[1]:,}" for c in cells), key=len)
+    for size in (190, 170, 150, 130, 112, 96):
+        fn = ImageFont.truetype(fp, size)
+        if d.textlength(longest, font=fn) + unit <= cw - 36:
+            break
+    for n, (label, num, back, ink) in enumerate(cells):
+        x = 64 + n * cw
+        w = d.textlength(label, font=fl)
+        d.rounded_rectangle([x, 232, x + w + 48, 232 + 76], 12, fill=back + (255,))
+        d.text((x + 24, 232 + 38), label, font=fl, fill=ink, anchor="lm")
+        s = f"{num:,}"
+        hot = num > 0 and label != "掲載"
+        d.text((x, 560), s, font=fn, fill=(back if hot else (255, 255, 255)), stroke_width=7, stroke_fill=(0, 0, 0), anchor="ls")
+        d.text((x + d.textlength(s, font=fn) + 14, 560), "件", font=fu, fill=(200, 212, 232),
+               stroke_width=4, stroke_fill=(0, 0, 0), anchor="ls")
+    d.text((W - 48, H - 44), site, font=ImageFont.truetype(fp, 30), fill=(190, 202, 224), anchor="rs")
+    img.save(path, "JPEG", quality=86, optimize=True)
+    return True
