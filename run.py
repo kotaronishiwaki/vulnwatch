@@ -29,6 +29,9 @@ events = store.merge(a.data, collected, now)
 stored = store.load_all(a.data)
 items = {k: it for k, it in stored.items() if store.visible(it, cfg)}  # 基準外は保存だけして載せない
 summarize.run(items, cfg, lambda it: store.save(a.data, it))
+cfg["_jvn_up"] = sources.jvn_pages_up(items.values())
+if not cfg["_jvn_up"]:
+    print("[info] JVN iPedia の記事ページが開けないため、出典のJVNはリンクにしません")
 n_items, n_prod = build.build(a.data, a.out, cfg, items, now)
 new = sum(1 for e in events if e["kind"] == "new")
 print(f"[done] 取得 {len(collected)}件 / 新着 {new}件 / 追記 {len(events) - new}件 / 掲載 {n_items}件（基準外で非掲載 {len(stored) - len(items)}件） / 製品ページ {n_prod}")

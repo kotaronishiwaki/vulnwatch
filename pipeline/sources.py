@@ -12,6 +12,7 @@
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -228,6 +229,29 @@ def fetch_jvn():
         for cve in rec["cves"]:
             out[cve] = {k: rec[k] for k in ("id", "title", "url", "desc_ja")}
     return out
+
+
+def jvn_pages_up(items):
+    """JVN iPedia の記事ページが開けるか。開けないと確かめられたとき（404 / 410）だけ False。
+
+    JVN iPedia はサービス全体を止めることがあり、その間もRSSだけは配信されるので、
+    記事のURLは手に入るのに開くと Not Found になる。その間は出典をリンクにしないために使う。
+    いちばん新しい件のページを1回だけ見に行く。通信の失敗など、どちらとも言えないときは True。
+    """
+    if os.environ.get("FIXTURES"):
+        return True
+    urls = [it["facts"]["jvn"]["url"] for it in sorted(items, key=lambda i: i["updated"], reverse=True)[:2000]
+            if (it["facts"].get("jvn") or {}).get("url")]
+    if not urls:
+        return True
+    try:
+        req = urllib.request.Request(urls[0], headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=20):
+            return True
+    except urllib.error.HTTPError as e:
+        return e.code not in (404, 410)
+    except Exception:
+        return True
 
 
 # ---------- EPSS ----------

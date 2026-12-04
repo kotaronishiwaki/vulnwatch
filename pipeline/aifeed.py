@@ -41,7 +41,7 @@ def record(cfg, it):
         "first_seen": it["first_seen"],
         "updated": it["updated"],
         "updates": [{"at": t["at"], "changes": t["changes"]} for t in it["timeline"] if t["kind"] == "update"],
-        "sources": [f'https://nvd.nist.gov/vuln/detail/{it["id"]}'] + ([jv["url"]] if jv and jv.get("url") else []),
+        "sources": [f'https://nvd.nist.gov/vuln/detail/{it["id"]}'] + ([jv["url"]] if jv and jv.get("url") and cfg.get("_jvn_up", True) else []),
         "refs": (f.get("refs") or [])[:5],
     }
 

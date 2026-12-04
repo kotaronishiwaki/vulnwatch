@@ -293,7 +293,10 @@ def item_page(cfg, it):
         for p in f.get("products") or [])
     srcs = [f'<li><a href="https://nvd.nist.gov/vuln/detail/{it["id"]}" rel="noopener">NVD: {it["id"]}</a></li>']
     if jv:
-        srcs.append(f'<li><a href="{E(jv["url"])}" rel="noopener">JVN iPedia: {E(jv["id"])}</a></li>')
+        if cfg.get("_jvn_up", True):
+            srcs.append(f'<li><a href="{E(jv["url"])}" rel="noopener">JVN iPedia: {E(jv["id"])}</a></li>')
+        else:  # JVN iPedia が止まっている間は、開けないページへのリンクにしない
+            srcs.append(f'<li>JVN iPedia: {E(jv["id"])}（JVN iPedia がサービス停止中のため、いまはページを開けません）</li>')
     if kev:
         srcs.append('<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA 悪用が確認された脆弱性の一覧（KEV）</a></li>')
     for u in (f.get("refs") or [])[:8]:
