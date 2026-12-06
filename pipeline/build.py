@@ -649,8 +649,10 @@ def build(root, out, cfg, items, now):
     dlinks = "".join(f'<a class="tag" href="d/{d}.html">{int(d[5:7])}月{int(d[8:])}日 <b>{len(days[d])}</b></a>' for d in dkeys[:14])
     mlinks = "".join(f'<a class="tag" href="m/{m}.html">{m[:4]}年{int(m[5:])}月</a>' for m in months[:12])
     site_desc = cfg.get("description") or cfg.get("tagline", "")  # 検索結果に出る説明文。画面の紹介文（tagline）とは別に書ける
+    host = cfg["site_url"].split("//")[-1].split("/")[0]  # zeijaku.com
     site_ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "WebSite", "name": cfg["site_name"],
+        "alternateName": [host.split(".")[0], host],  # ドメイン名での検索に備えた別名
         "url": cfg["site_url"].rstrip("/") + "/", "inLanguage": "ja",
         "description": site_desc}, ensure_ascii=False) + "</script>"
     head = f'''<section class="hero">
