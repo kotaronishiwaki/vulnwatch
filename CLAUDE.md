@@ -37,6 +37,7 @@
 - 検索エンジン向け: トップの説明文（`description`）、パンくずの構造化データ、IndexNow の通知（`indexnow.py`、公開の後に実行）を 2026-12-02 に追加。本番での送信も確認済み（2026-12-04 の実行ログで `[info] IndexNow: 88件のURLを通知（応答 200）`。新ドメインでの初回は 202）
 - Search Console でサイトマップが「読み込めませんでした」のまま（2026-12-03 時点）。XML版、`?v=2` 付き、テキスト版（切り分け用に一時的に公開し、削除済み）のどれも同じ結果。クロールの統計情報では 11/25 に18件、11/28 に1件の取得があっただけで、Google がほとんど見に来ていない。ファイルは正常に配信され、URL検査の「公開URLをテスト」も成功するので、形式やサイト側の不備ではなく Google 側の処理待ちと判断。送り直しはせず、「クロールの統計情報」と「ページ」レポートで様子を見る
 - 独自ドメイン: `zeijaku.com`（お名前.com で取得、DNS は Cloudflare）。2026-12-04 に切り替え、正規URL・サイトマップ・RSS が新ドメインになったことを確認済み。旧URL `vulnwatch.pages.dev` は Cloudflare の一括リダイレクトで同じパスへ 301 転送（確認済み。確認用の `xxxx.vulnwatch.pages.dev` は転送しない）。Search Console には `zeijaku.com` をドメインの種類で登録（サイトマップは `https://zeijaku.com/sitemap.xml` と全部書いて送る。2026-12-04 に送信済み、読み込みの結果は未確認）
+- アクセス解析: Cloudflare Web Analytics。計測用のタグは Cloudflare Pages が公開時に自動で入れる（リポジトリには無い）。`zeijaku.com` の閲覧は、ダッシュボードの「vulnwatch.pages.dev +1」の枠に数えられる（設定されたホスト名が `vulnwatch.pages.dev, zeijaku.com`。2026-12-06 に確認）。別にある「zeijaku.com」（自動セットアップ）の枠は使われず 0 のままで、異常ではない
 - JVN iPedia: サービス全体が停止中で、記事ページがすべて Not Found（2026-12-04 に確認。JVN の告知では再開は12月中旬の見込み。RSSだけ暫定で配信されているので取得は続いている）。開けない間は、出典のJVNをリンクにせず注記を出す（`sources.jvn_pages_up()` が毎回1ページだけ見に行って判定。再開すれば自動でリンクに戻る。実行ログに `[info] JVN iPedia の記事ページが開けないため…` が出る）
 - スポンサー枠: 非表示（`config.json` の `sponsor.enabled`）
 
