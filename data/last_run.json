@@ -1,23 +1,4 @@
 {
- "at": "2026-12-07T00:36:35Z",
- "events": [
-  {
-   "cve": "CVE-2026-144700",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-145767",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-145768",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  }
- ]
+ "at": "2026-12-07T01:16:25Z",
+ "events": []
 }
