@@ -225,6 +225,24 @@
     mark();
     start();
   }
+  // 日別ページの「関係する製品」: 「自分の製品」に登録した名前に当たる製品を目立たせ、先頭に寄せる
+  var ptags = document.querySelectorAll('.ptag');
+  if (ptags.length) {
+    var pw = getWatch().map(norm).filter(Boolean), nhit = 0;
+    if (pw.length) ptags.forEach(function (t) {
+      if (!pw.some(function (k) { return hasWord(t.dataset.text, k); })) return;
+      t.classList.add('mine');
+      t.parentNode.insertBefore(t, t.parentNode.firstChild);
+      nhit++;
+    });
+    var myhit = document.getElementById('myhit');
+    if (myhit) {
+      myhit.textContent = !pw.length ? '' : nhit ? '「自分の製品」に登録した名前に当たる製品が ' + nhit + '件あります（色付きの名前）。'
+                                                 : '「自分の製品」に登録した名前に当たる製品は、この日はありません。';
+      myhit.classList.toggle('on', nhit > 0);
+      myhit.hidden = !pw.length;
+    }
+  }
   // 共有ボタンの「リンクをコピー」（data-url のURLを写す。記事、分析の各グラフ、日別の要注意）
   document.querySelectorAll('.share button[data-url]').forEach(function (copy) {
     copy.addEventListener('click', function () {

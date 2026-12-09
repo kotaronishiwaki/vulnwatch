@@ -553,6 +553,54 @@ def hot_list(sub, pre, d="", url=""):
     return f'<section class="hot" id="hot"><h2>この日の要注意</h2><ol class="hotlist">{"".join(rows)}</ol>{share}</section>'
 
 
+DAY_PRODUCTS = 60  # 日別ページの「関係する製品」に並べる製品の上限
+
+
+def day_products(sub, pre, cfg):
+    """日別ページの冒頭に出す、悪用確認済み・緊急の件に関係する製品名の一覧。
+
+    自分の仕事に関係があるかを、記事を開かずに見分けるためのもの。悪用確認済みの件の製品を先に、
+    残りを緊急の件の製品として並べる（両方に当たる製品は悪用確認の側にだけ出す）。
+    「自分の製品」に登録した名前に当たる製品は、app.js が data-text を見て目立たせる。"""
+    hot = [i for i in sub if i["facts"].get("kev") or sev_class(i) == "critical"]
+    if not hot:
+        return ""
+    found, unknown = {}, 0
+    for it in hot:
+        ps = {slug(p): p for p in it["facts"].get("products") or []}
+        if not ps:
+            unknown += 1
+        for sl, p in ps.items():
+            r = found.setdefault(sl, {"p": p, "kev": False, "n": 0})
+            r["n"] += 1
+            r["kev"] = r["kev"] or bool(it["facts"].get("kev"))
+    if not found:
+        return ""
+    has_page = cfg.get("_prod")
+
+    def label(p):  # 製品名が開発元の名前で始まるときは、開発元を重ねて書かない
+        v, name = p["vendor"], p["product"]
+        return name if name.lower().startswith(v.lower()) else f"{v} {name}"
+
+    order = sorted(found.items(), key=lambda kv: (not kv[1]["kev"], -kv[1]["n"], label(kv[1]["p"]).lower()))
+    rest = len(order) - DAY_PRODUCTS
+    groups = {True: [], False: []}
+    for sl, r in order[:DAY_PRODUCTS]:
+        inner = f'{prod_icon(r["p"])}{E(label(r["p"]))}' + (f'<b>{r["n"]}件</b>' if r["n"] > 1 else "")
+        attrs = f'class="tag ptag{" kev" if r["kev"] else ""}" data-text="{E(names.search_text(r["p"]).lower())}"'
+        groups[r["kev"]].append(f'<a {attrs} href="{pre}p/{sl}.html">{inner}</a>'
+                                if has_page is None or sl in has_page else f'<span {attrs}>{inner}</span>')
+    rows = "".join(f'<div class="prow"><h3>{name}</h3><div class="tags">{"".join(groups[k])}</div></div>'
+                   for k, name in ((True, "悪用が確認された件の製品"), (False, "緊急の件の製品")) if groups[k])
+    notes = "".join(filter(None, [
+        f"ほかに {rest}製品あります。" if rest > 0 else "",
+        f"製品情報がまだ付いていない件が {unknown}件あります。" if unknown else ""]))
+    return f'''<section class="dprod" id="prods"><h2>関係する製品（悪用確認・緊急）</h2>
+<p class="fine">この日の悪用確認済み・緊急の {len(hot)}件が対象とする製品です。名前を選ぶと、その製品の一覧を開きます。{notes}</p>
+<p class="myhit" id="myhit" hidden></p>
+{rows}</section>'''
+
+
 def day_ja(d):
     """2026-11-26 → 2026年11月26日"""
     y, m, dd = d.split("-")
@@ -695,6 +743,7 @@ def build(root, out, cfg, items, now):
 <h1>{day_ja(d)}に掲載した脆弱性</h1>
 <p>この日に掲載した {total}件（うち緊急 {crit}件）を、危ない順（悪用確認済み、深刻度の高い順）に載せています。この日に悪用が確認された件は {kev}件です（前から載っていた件を含みます）。日付は日本時間です。</p>
 <p class="daynav">{newer}{older}</p>
+{day_products(watch, "../", cfg)}
 {hot_list(watch, "../", d, public_url(cfg, f"d/{d}.html"))}''' + list_block(days[d], "../", cfg)
         # 共有用の画像は新しい日だけ（SNSで紹介するのは前日のページ。ファイルを増やしすぎない）
         og = f"og/d-{d}.jpg" if n < DAY_IMAGES and thumb.daily_image(
