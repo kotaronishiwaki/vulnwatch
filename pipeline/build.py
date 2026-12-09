@@ -7,7 +7,7 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
-from . import aifeed, insights, names, thumb
+from . import aifeed, insights, names, sharebar, thumb
 from .store import kev_at, public_url, sev_ja
 
 JST = timezone(timedelta(hours=9))
@@ -532,18 +532,25 @@ def feed_index(ordered, cfg):
     return "\n".join(lines) + "\n"
 
 
-def hot_list(sub, pre):
-    """日別ページの冒頭に出す「要注意」。悪用確認済みか緊急の件を、危ない順に5件まで1行ずつ。"""
+def hot_list(sub, pre, d="", url=""):
+    """日別ページの冒頭に出す「要注意」。悪用確認済みか緊急の件を、危ない順に5件まで1行ずつ。
+
+    d と url（その日のページの公開URL）を渡すと、この部分だけを共有するボタンを付ける。"""
     hot = [i for i in sub if i["facts"].get("kev") or sev_class(i) == "critical"][:5]
     if not hot:
         return ""
-    rows = []
+    rows, parts = [], []
     for it in hot:
         ps = it["facts"].get("products") or []
+        c = it["facts"].get("cvss")
+        mark = "悪用確認" if it["facts"].get("kev") else f'緊急 {c["score"]}'
+        parts.append((f'{ps[0]["vendor"]} {ps[0]["product"]}' if ps else it["id"]) + f"（{mark}）")
         prod = f'<span class="hp">{E(ps[0]["vendor"])} {E(ps[0]["product"])}</span>' if ps else ""
         rows.append(f'<li class="s-{sev_class(it)}"><a href="{pre}v/{it["id"]}.html">{E(it["summary"]["title"])}</a>'
                     f'{prod}<span class="chips">{chips(it)}</span></li>')
-    return f'<section class="hot"><h2>この日の要注意</h2><ol class="hotlist">{"".join(rows)}</ol></section>'
+    share = sharebar.row(sharebar.fit(f"{day_ja(d)}の要注意の脆弱性: ", parts, more=True),
+                         f"{url}#hot", "この日の要注意") if url else ""
+    return f'<section class="hot" id="hot"><h2>この日の要注意</h2><ol class="hotlist">{"".join(rows)}</ol>{share}</section>'
 
 
 def day_ja(d):
@@ -688,7 +695,7 @@ def build(root, out, cfg, items, now):
 <h1>{day_ja(d)}に掲載した脆弱性</h1>
 <p>この日に掲載した {total}件（うち緊急 {crit}件）を、危ない順（悪用確認済み、深刻度の高い順）に載せています。この日に悪用が確認された件は {kev}件です（前から載っていた件を含みます）。日付は日本時間です。</p>
 <p class="daynav">{newer}{older}</p>
-{hot_list(watch, "../")}''' + list_block(days[d], "../", cfg)
+{hot_list(watch, "../", d, public_url(cfg, f"d/{d}.html"))}''' + list_block(days[d], "../", cfg)
         # 共有用の画像は新しい日だけ（SNSで紹介するのは前日のページ。ファイルを増やしすぎない）
         og = f"og/d-{d}.jpg" if n < DAY_IMAGES and thumb.daily_image(
             os.path.join(out, "og", f"d-{d}.jpg"), title=f"{int(d[5:7])}月{int(d[8:])}日の脆弱性",
@@ -733,7 +740,7 @@ def build(root, out, cfg, items, now):
                             "製品ごとの脆弱性一覧。", "products.html"))
 
     # 分析（掲載中の件を項目ごとに数えたページ）
-    w("insights.html", page(cfg, "", "数字で見る脆弱性", insights.body(ordered, now, icon_kind, ICONS),
+    w("insights.html", page(cfg, "", "数字で見る脆弱性", insights.body(ordered, now, icon_kind, ICONS, public_url(cfg, "insights.html")),
                             "掲載中の脆弱性を、種類、攻撃の条件、開発元などで数えた集計。", "insights.html"))
 
     # 固定ページ

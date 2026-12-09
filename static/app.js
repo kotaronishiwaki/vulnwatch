@@ -225,11 +225,13 @@
     mark();
     start();
   }
-  var copy = document.getElementById('copy');
-  if (copy) copy.addEventListener('click', function () {
-    var done = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = 'リンクをコピー'; }, 1800); };
-    try { navigator.clipboard.writeText(copy.dataset.url).then(function () { done('コピーしました'); }, function () { done('コピーできませんでした'); }); }
-    catch (e) { done('コピーできませんでした'); }
+  // 共有ボタンの「リンクをコピー」（data-url のURLを写す。記事、分析の各グラフ、日別の要注意）
+  document.querySelectorAll('.share button[data-url]').forEach(function (copy) {
+    copy.addEventListener('click', function () {
+      var done = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = 'リンクをコピー'; }, 1800); };
+      try { navigator.clipboard.writeText(copy.dataset.url).then(function () { done('コピーしました'); }, function () { done('コピーできませんでした'); }); }
+      catch (e) { done('コピーできませんでした'); }
+    });
   });
   // 404ページ: 記事のURLだったときは、そのCVEの一次情報（NVD）へ案内する
   var gone = document.getElementById('gone'), m = location.pathname.match(/\/v\/(CVE-\d{4}-\d+)/i);
