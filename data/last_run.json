@@ -1,92 +1,48 @@
 {
- "at": "2026-12-10T14:18:46Z",
+ "at": "2026-12-10T15:17:05Z",
  "events": [
   {
-   "cve": "CVE-2025-59404",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-114653",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-131297",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-141126",
-   "kind": "new",
-   "changes": [],
+   "cve": "CVE-2026-0342",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-10 にKEVへ追加）。米政府機関の対応期限は 2026-12-24 です。"
+   ],
    "major": true
   },
   {
-   "cve": "CVE-2026-142340",
+   "cve": "CVE-2026-114652",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-143855",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-147640",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-147654",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-147664",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-147668",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-149134",
+   "cve": "CVE-2026-136858",
    "kind": "update",
    "changes": [
-    "公式の説明文が更新されました。"
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-10 にKEVへ追加）。米政府機関の対応期限は 2026-12-13 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-142748",
+   "kind": "update",
+   "changes": [
+    "悪用される確率の推定（EPSS）が 9% から 99% に上がりました。"
    ],
    "major": false
   },
   {
-   "cve": "CVE-2026-21708",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-93643",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-93644",
+   "cve": "CVE-2026-147577",
    "kind": "update",
    "changes": [
-    "CVSSスコアが 8.6 から 5.3（警告）に変更されました。"
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-10 にKEVへ追加）。米政府機関の対応期限は 2026-12-13 です。"
    ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-148084",
+   "kind": "new",
+   "changes": [],
    "major": false
   }
  ]
