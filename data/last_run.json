@@ -1,106 +1,118 @@
 {
- "at": "2026-12-11T19:14:43Z",
+ "at": "2026-12-11T20:16:49Z",
  "events": [
   {
-   "cve": "CVE-2026-124275",
+   "cve": "CVE-2026-102262",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-125936",
+   "cve": "CVE-2026-13160",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-141258",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-141765",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-141766",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-125937",
+   "cve": "CVE-2026-141768",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-141772",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-141774",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-141782",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-125938",
+   "cve": "CVE-2026-141783",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-126533",
+   "cve": "CVE-2026-141786",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-126927",
+   "cve": "CVE-2026-141794",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-126928",
+   "cve": "CVE-2026-141797",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-126929",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-126930",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-136494",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-136498",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-144168",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-146431",
+   "cve": "CVE-2026-142748",
    "kind": "update",
    "changes": [
-    "参考情報が 1 件追加されました。"
+    "対象製品に Desigo Cc、Sipass、Siport、Siveillance Video が追加されました。"
    ],
    "major": false
   },
   {
-   "cve": "CVE-2026-148128",
+   "cve": "CVE-2026-144747",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-19095",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-148129",
+   "cve": "CVE-2026-19096",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-81874",
+   "cve": "CVE-2026-72002",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-85735",
+   "cve": "CVE-2026-7478",
    "kind": "new",
    "changes": [],
    "major": false
