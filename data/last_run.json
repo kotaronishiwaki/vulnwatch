@@ -1,4 +1,25 @@
 {
- "at": "2026-12-13T19:13:42Z",
- "events": []
+ "at": "2026-12-13T20:16:35Z",
+ "events": [
+  {
+   "cve": "CVE-2026-146431",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-151096",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-151097",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  }
+ ]
 }
