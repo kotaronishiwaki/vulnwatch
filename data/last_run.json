@@ -1,89 +1,41 @@
 {
- "at": "2026-12-13T17:14:15Z",
+ "at": "2026-12-13T18:18:35Z",
  "events": [
   {
-   "cve": "CVE-2026-144105",
+   "cve": "CVE-2026-112367",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-148781",
+   "cve": "CVE-2026-114465",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-150723",
+   "cve": "CVE-2026-126603",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-150724",
+   "cve": "CVE-2026-148787",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-151059",
+   "cve": "CVE-2026-150725",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-151060",
+   "cve": "CVE-2026-150737",
    "kind": "new",
    "changes": [],
    "major": false
-  },
-  {
-   "cve": "CVE-2026-151061",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151062",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151063",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151064",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-151066",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151067",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151068",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151073",
-   "kind": "new",
-   "changes": [],
-   "major": true
   }
  ]
 }
