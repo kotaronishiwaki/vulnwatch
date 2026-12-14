@@ -1,4 +1,17 @@
 {
- "at": "2026-12-14T04:21:39Z",
- "events": []
+ "at": "2026-12-14T05:19:44Z",
+ "events": [
+  {
+   "cve": "CVE-2026-145195",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-150795",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  }
+ ]
 }
