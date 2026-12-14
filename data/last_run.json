@@ -1,17 +1,27 @@
 {
- "at": "2026-12-14T05:19:44Z",
+ "at": "2026-12-14T06:37:58Z",
  "events": [
   {
-   "cve": "CVE-2026-145195",
+   "cve": "CVE-2026-19198",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-150795",
-   "kind": "new",
-   "changes": [],
-   "major": true
+   "cve": "CVE-2026-95519",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-95521",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
   }
  ]
 }
