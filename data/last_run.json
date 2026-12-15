@@ -1,20 +1,8 @@
 {
- "at": "2026-12-15T01:20:39Z",
+ "at": "2026-12-15T02:23:56Z",
  "events": [
   {
-   "cve": "CVE-2026-71540",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-74033",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-74034",
+   "cve": "CVE-2026-152067",
    "kind": "new",
    "changes": [],
    "major": false
