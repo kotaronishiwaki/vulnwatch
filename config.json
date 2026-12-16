@@ -62,7 +62,7 @@
     "daily_hour_jst": 8
   },
   "x402": {
-    "enabled": true,
+    "enabled": false,
     "pay_to": "0x0AC54421740927bFE6d0722c1fa1b703E5dfDfB4",
     "price": "0.01",
     "network": "eip155:84532",

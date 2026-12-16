@@ -40,7 +40,7 @@
 - 独自ドメイン: `zeijaku.com`（お名前.com で取得、DNS は Cloudflare）。2026-12-04 に切り替え、正規URL・サイトマップ・RSS が新ドメインになったことを確認済み。旧URL `vulnwatch.pages.dev` は Cloudflare の一括リダイレクトで同じパスへ 301 転送（確認済み。確認用の `xxxx.vulnwatch.pages.dev` は転送しない）。Search Console には `zeijaku.com` をドメインの種類で登録（サイトマップは `https://zeijaku.com/sitemap.xml` と全部書いて送る。2026-12-04 に送信済み、読み込みの結果は未確認）
 - アクセス解析: Cloudflare Web Analytics。計測用のタグは Cloudflare Pages が公開時に自動で入れる（リポジトリには無い）。`zeijaku.com` の閲覧は、ダッシュボードの「vulnwatch.pages.dev +1」の枠に数えられる（設定されたホスト名が `vulnwatch.pages.dev, zeijaku.com`。2026-12-06 に確認）。別にある「zeijaku.com」（自動セットアップ）の枠は使われず 0 のままで、異常ではない
 - JVN iPedia: サービス全体が停止中で、記事ページがすべて Not Found（2026-12-04 に確認。JVN の告知では再開は12月中旬の見込み。RSSだけ暫定で配信されているので取得は続いている）。開けない間は、出典のJVNをリンクにせず注記を出す（`sources.jvn_pages_up()` が毎回1ページだけ見に行って判定。再開すれば自動でリンクに戻る。実行ログに `[info] JVN iPedia の記事ページが開けないため…` が出る）
-- AIエージェント向けの有料API（x402 v2）: 2026-12-16 に実装。本番では無効（`config.json` の `x402.enabled` が false、`pay_to` が空）。設定値は Base Sepolia（テストネット）のまま。手元の `wrangler pages dev` と模擬の facilitator で、402 → 支払い → 200 の流れ、検証・確定の失敗、データを直接取れないことを確認済み。本物の `x402.org/facilitator` の `/verify` は、残高の無い鍵で署名した支払いに `invalid_exact_evm_insufficient_balance` を返した（条件と署名の形は合っている）。実際に送金が確定する流れと、Cloudflare に公開した状態は未確認。本番のチェーン（Base）用の facilitator は未設定（CDP はAPIキーの認証が要り、未対応）
+- AIエージェント向けの有料API（x402 v2）: 2026-12-16 に実装。本番では無効（`config.json` の `x402.enabled` が false。受け取り先 `pay_to` は MetaMask で作った専用のアドレスで設定済み、ほかの値は Base Sepolia のまま）。同じ日にテストネットで一時的に有効にして試した結果: 本番の `https://zeijaku.com/api/v1/search` で、試験用の買い手から 0.01 USDC（テスト用）の支払いが確定し、データが返ることを確認済み（402 → 署名 → 200、受け取り先の残高が 0 → 0.01）。同じ支払いの使い回しは `invalid_exact_evm_nonce_already_used` で拒否される。`/api/v1/index.txt` などのデータは外から取れない（404）。本番のチェーン（Base）には未切り替えで、本番用の facilitator は未設定（CDP はAPIキーの認証が要り、未対応）
 - スポンサー枠: 非表示（`config.json` の `sponsor.enabled`）
 
 ## 残っている作業
@@ -51,4 +51,4 @@
 4. 決済（Stripe）から購読者一覧への自動反映を作る（現状は `SUBSCRIBERS_JSON` を手で更新）
 5. 有料の販売（メール通知、スポンサー枠）を始めるときは、先に特定商取引法に基づく表記のページを作る（何も販売していないため 2026-12-02 に削除した）
 6. 広告、紹介リンクの設定
-7. 有料API（x402）を始める: 受け取り用のウォレットを決めて `x402.pay_to` に入れ、テストネットで実際の支払いを1回通す → 本番用の facilitator を決める（CDP を使うなら認証の実装が要る）→ 特定商取引法に基づく表記のページを作る（5 と同じ）→ `network` と `asset` を Base に切り替える
+7. 有料API（x402）を本番のチェーンで始める（テストネットでの支払いは 2026-12-16 に確認済み）: 本番用の facilitator を決める（CDP を使うなら認証の実装が要る）→ 特定商取引法に基づく表記のページを作る（5 と同じ）→ `network` と `asset` を Base に切り替える
