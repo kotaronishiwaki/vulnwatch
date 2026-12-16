@@ -154,16 +154,48 @@ function describe(meta, origin) {
   };
 }
 
-async function facilitator(meta, path, payload, requirements) {
+const b64url = (bytes) => {
+  let s = '';
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+
+// Coinbase（CDP）の facilitator に付ける認証のトークン（JWT、EdDSA、2分間有効）。
+// keySecret は CDP が発行する base64 の64バイト（前半32バイトが秘密鍵の種、後半32バイトが公開鍵）。
+// uri は「POST api.cdp.coinbase.com/platform/v2/x402/verify」の形で、呼ぶ先ごとに作る。
+export async function cdpToken(keyId, keySecret, method, target, now = Math.floor(Date.now() / 1000)) {
+  const raw = Uint8Array.from(atob(String(keySecret).trim()), (c) => c.charCodeAt(0));
+  if (raw.length !== 64) throw new Error('CDP key secret must be an Ed25519 key');
+  const key = await crypto.subtle.importKey('jwk',
+    { kty: 'OKP', crv: 'Ed25519', d: b64url(raw.slice(0, 32)), x: b64url(raw.slice(32)) },
+    { name: 'Ed25519' }, false, ['sign']);
+  const enc = (o) => b64url(new TextEncoder().encode(JSON.stringify(o)));
+  const nonce = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const head = enc({ alg: 'EdDSA', typ: 'JWT', kid: keyId, nonce });
+  const body = enc({ sub: keyId, iss: 'cdp', aud: ['cdp_service'], nbf: now, exp: now + 120, uri: method + ' ' + target.host + target.pathname });
+  const sig = new Uint8Array(await crypto.subtle.sign({ name: 'Ed25519' }, key, new TextEncoder().encode(head + '.' + body)));
+  return head + '.' + body + '.' + b64url(sig);
+}
+
+async function facilitator(meta, env, path, payload, requirements) {
   try {
-    const res = await fetch(meta.facilitator + path, {
+    const target = new URL(meta.facilitator + path);
+    const headers = { 'Content-Type': 'application/json' };
+    if (target.host === 'api.cdp.coinbase.com') {  // CDP はAPIキーでの認証が要る（キーは Cloudflare のシークレットに置く）
+      if (!env.CDP_API_KEY_ID || !env.CDP_API_KEY_SECRET) return { error: 'facilitator is not configured' };
+      headers.Authorization = 'Bearer ' + await cdpToken(env.CDP_API_KEY_ID, env.CDP_API_KEY_SECRET, 'POST', target);
+    }
+    const res = await fetch(target, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ x402Version: 2, paymentPayload: payload, paymentRequirements: requirements }),
       signal: AbortSignal.timeout(25000),
     });
     const body = await res.json().catch(() => null);
-    return body && typeof body === 'object' ? body : { error: 'facilitator returned ' + res.status };
+    if (body && typeof body === 'object' && ('isValid' in body || 'success' in body)) return body;
+    // 認証の失敗など、検証・確定の結果ではない応答。原因が分かるよう、相手の説明を短く添える
+    const why = body && typeof body === 'object' ? String(body.errorMessage || body.message || body.error || body.errorType || '').slice(0, 200) : '';
+    return { error: 'facilitator returned ' + res.status + (why ? ': ' + why : '') };
   } catch (e) {
     return { error: 'facilitator is unreachable' };
   }
@@ -233,14 +265,14 @@ export async function onRequest({ request, env }) {
     String(a.payTo).toLowerCase() === requirements.payTo.toLowerCase();
   if (!same) return required('payment does not match the current requirements');
 
-  const v = await facilitator(meta, '/verify', payload, requirements);
-  if (v.error) return json(500, { error: v.error });
+  const v = await facilitator(meta, env, '/verify', payload, requirements);
+  if (v.error) return json(v.error.includes('not configured') ? 503 : 500, { error: v.error });
   if (!v.isValid) return required(v.invalidReason || 'payment verification failed');
 
   const items = await records(read, picks);
   if (cve && !items.length) return json(503, { error: 'data is unavailable' }, { 'Retry-After': '600' });  // 確定の前なので課金されない
 
-  const s = await facilitator(meta, '/settle', payload, requirements);
+  const s = await facilitator(meta, env, '/settle', payload, requirements);
   if (s.error) return json(500, { error: s.error });
   if (!s.success) return required(s.errorReason || 'payment settlement failed', { 'PAYMENT-RESPONSE': b64(s) });
 

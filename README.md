@@ -99,10 +99,20 @@ AIエージェントが、登録もAPIキーも無しに、1回ごとに USDC �
 - `facilitator`: 検証と確定を任せる先。既定の `https://x402.org/facilitator` は**テストネット専用**
 - `max_items`: 検索の対象にする件数（悪用確認済みの件と、更新の新しい件）。無料枠の処理時間に収めるため 5,000 件
 
-本番のチェーン（Base）で受け取るには、`network` を `eip155:8453`、`asset` を Base の USDC のコントラクト、
-`asset_name` をそのコントラクトの EIP-712 の名前に変え、本番に対応した facilitator を指定します。
-Coinbase（CDP）の facilitator はAPIキーでの認証が要り、この実装はまだ対応していません（認証の要らない
-facilitator ならURLの変更だけで動きます）。値は公式の資料で確かめてから入れてください。
+本番のチェーン（Base）で受け取るときの値（USDC の名前と版は、チェーン上のコントラクトで確認済み）:
+
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "asset_name": "USD Coin",
+    "asset_version": "2",
+    "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402"
+
+Coinbase（CDP）の facilitator はAPIキーでの認証が要ります。CDP のポータルで Secret API Key（署名方式は
+Ed25519、権限はすべて None）を作り、Cloudflare Pages のプロジェクトの「変数とシークレット」に
+`CDP_API_KEY_ID` と `CDP_API_KEY_SECRET` をシークレットとして登録します（リポジトリには入れない）。
+関数は、facilitator が `api.cdp.coinbase.com` のときだけ、このキーで2分間有効のトークンを作って付けます。
+CDP は Base Sepolia にも対応しているので、テストネットのまま認証だけ先に確かめられます。
+料金は毎月1,000件まで無料、以降は1件 $0.001。認証の要らない facilitator ならURLの変更だけで動きます。
 有料で提供を始める前に、`legal` に事業者の情報を入れてください（上の「収益の設定」を参照）。
 
 手元で試す: `npx wrangler@4 pages dev public`（リポジトリ直下で実行）で `/api/v1` が動きます。

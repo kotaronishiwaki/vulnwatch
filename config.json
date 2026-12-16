@@ -62,7 +62,7 @@
     "daily_hour_jst": 8
   },
   "x402": {
-    "enabled": false,
+    "enabled": true,
     "pay_to": "0x0AC54421740927bFE6d0722c1fa1b703E5dfDfB4",
     "price": "0.01",
     "network": "eip155:84532",
@@ -70,7 +70,7 @@
     "asset_name": "USDC",
     "asset_version": "2",
     "asset_decimals": 6,
-    "facilitator": "https://x402.org/facilitator",
+    "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402",
     "max_items": 5000
   },
   "legal": {
