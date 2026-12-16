@@ -69,5 +69,12 @@
     "asset_decimals": 6,
     "facilitator": "https://x402.org/facilitator",
     "max_items": 5000
+  },
+  "legal": {
+    "seller": "（例）サンプル商店",
+    "manager": "（例）山田 太郎",
+    "address": "",
+    "phone": "",
+    "email": "contact@example.com"
   }
 }

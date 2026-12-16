@@ -168,6 +168,57 @@ def alerts_on(cfg):
     return bool(cfg.get("alerts", {}).get("enabled"))
 
 
+def selling(cfg):
+    """有料のもの（メール通知、スポンサー枠、有料API）を1つでも出しているか。
+    出しているあいだは、特定商取引法に基づく表記のページを作り、フッターからリンクする。"""
+    return alerts_on(cfg) or bool(cfg.get("sponsor", {}).get("enabled")) or paidapi.enabled(cfg)
+
+
+def legal_page(cfg):
+    """特定商取引法に基づく表記。事業者の情報は config の legal、価格などは出しているものから作る。
+    所在地と電話番号は、空なら「請求があれば遅滞なく開示します」と書く（同法11条ただし書による省略）。"""
+    lg, pay = cfg.get("legal") or {}, cfg.get("payments") or {}
+    ask = "請求をいただければ、遅滞なく開示します。下のメールアドレスへご連絡ください。"
+    price, method, when, deliver, cancel, env = [], [], [], [], [], []
+    if paidapi.enabled(cfg):
+        t = paidapi.terms(cfg)
+        price.append(f'検索API: 1回の取得につき {t["price"]} {t["currency"]}')
+        method.append(f'検索API: {t["currency"]}（ステーブルコイン）。x402 の手順で、取得のたびに支払います')
+        when.append("検索API: 取得のたびに、その場で支払いが確定します")
+        deliver.append("検索API: 支払いの確定後、ただちに応答としてデータを返します")
+        cancel.append("検索API: データという性質上、提供後の返金やキャンセルはできません。誤った指定や掲載していない番号への要求には、支払いを求めません。"
+                      "支払いが確定したのにデータを受け取れなかった場合は、取引の記録（トランザクションの番号）を添えて下のメールアドレスへご連絡ください。確認のうえ返金します")
+        env.append("検索API: x402（バージョン2）に対応したプログラムと、支払いに使うウォレットが必要です")
+    if alerts_on(cfg):
+        price.append(f'メール通知: {pay.get("alert_price", "")}')
+        method.append("メール通知: クレジットカード")
+        when.append("メール通知: 申し込み時。以降は毎月同じ日に決済します")
+        deliver.append("メール通知: 決済の完了後、すぐに利用できます")
+        cancel.append("メール通知: いつでも解約できます。解約後は、次回の決済日以降の請求は発生しません。支払い済みの料金は返金しません")
+    if cfg.get("sponsor", {}).get("enabled"):
+        price.append(f'スポンサー枠: {pay.get("sponsor_price", "")}')
+        method.append("スポンサー枠: クレジットカード")
+        when.append("スポンサー枠: 申し込み時。以降は毎月同じ日に決済します")
+        deliver.append("スポンサー枠: 決済の完了後、次の更新（1時間以内）から掲載します")
+        cancel.append("スポンサー枠: いつでも解約できます。解約後は、次回の決済日以降の請求は発生しません。支払い済みの料金は返金しません")
+
+    def cell(xs):
+        return "<br>".join(E(x) for x in xs)
+    rows = [("販売事業者", E(lg.get("seller", ""))),
+            ("運営責任者", E(lg.get("manager") or lg.get("seller", ""))),
+            ("所在地", E(lg.get("address") or ask)),
+            ("電話番号", E(lg.get("phone") or ask)),
+            ("メールアドレス", E(lg.get("email", ""))),
+            ("販売価格", cell(price)),
+            ("代金以外に必要な費用", "インターネットの通信にかかる費用は、お客様の負担です。"),
+            ("支払方法", cell(method)), ("支払時期", cell(when)), ("提供時期", cell(deliver)),
+            ("返金・キャンセル", cell(cancel))]
+    if env:
+        rows.append(("動作環境", cell(env)))
+    return ('<h1>特定商取引法に基づく表記</h1>\n<div class="scroll"><table>'
+            + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</table></div>")
+
+
 def alert_cta(cfg, pre, product=None):
     if not alerts_on(cfg):
         return ""
@@ -231,7 +282,7 @@ def page(cfg, pre, title, body, desc="", canonical="", og="", jsonld="", extra_h
 </main>
 <footer class="foot"><div class="wrap">
 <p>{E(cfg.get("tagline", ""))}</p>
-<p><a href="{pre}about.html">編集方針と出典</a>{f'<a href="{pre}support.html">スポンサー</a>' if cfg.get("sponsor", {}).get("enabled") else ""}<a href="{pre}feed.xml">RSS</a><a href="{pre}llms.txt">llms.txt</a></p>
+<p><a href="{pre}about.html">編集方針と出典</a>{f'<a href="{pre}support.html">スポンサー</a>' if cfg.get("sponsor", {}).get("enabled") else ""}{f'<a href="{pre}tokushoho.html">特定商取引法に基づく表記</a>' if selling(cfg) else ""}<a href="{pre}feed.xml">RSS</a><a href="{pre}llms.txt">llms.txt</a></p>
 <p class="fine">要約は公開情報をもとに自動生成しています。対応の判断は必ず出典の原文で確認してください。</p>
 </div></footer>
 <script src="{pre}static/app.js" defer></script>
@@ -455,7 +506,7 @@ def ai_page(base, cfg):
 <li><code>{base}/api/v1/search?q=nginx,postgresql</code> … 名前のどれかに関係しそうな件。<code>&amp;min=9</code>、<code>&amp;only=kev</code>、<code>&amp;limit=10</code> で絞れます</li>
 <li><code>{base}/api/v1/cve/CVE番号</code> … 1件の記録</li>
 </ul>
-<p class="fine">支払いが確定したときだけデータを返します。掲載していない番号や誤った指定には、支払いを求めずにエラーを返します。支払ったあとの返金はできません。</p>'''
+<p class="fine">支払いが確定したときだけデータを返します。掲載していない番号や誤った指定には、支払いを求めずにエラーを返します。提供後の返金はできません（<a href="tokushoho.html">特定商取引法に基づく表記</a>）。</p>'''
     ask = (f"{base}/llms.txt を読み、そこに書かれた手順に従って、このプロジェクトに関係する脆弱性があるか調べてください。"
            "依存関係のファイル、Dockerfile、使っているミドルウェアを対象にします。"
            "該当しそうな件は、CVE番号、深刻度、悪用確認の有無、該当すると考えた根拠、取るべき対応を表にまとめてください。"
@@ -821,6 +872,12 @@ def build(root, out, cfg, items, now):
 <p>トップと全記事の下部に、社名・リンク・一言を掲載します。{E(pay.get("sponsor_price", ""))}。申し込みから掲載まで、やり取りは不要です。</p>
 {paybtn("sponsor_link", "スポンサー枠を申し込む")}
 <p class="fine">掲載料は運営費（AIの利用料とサーバー代）に充てます。</p>''', "スポンサー枠の案内。", "support.html"))
+    if selling(cfg):  # 有料のものを出しているあいだだけ作る
+        lg = cfg.get("legal") or {}
+        if not (lg.get("seller") and lg.get("email")):
+            print("[warn] 有料のものを出していますが、特定商取引法に基づく表記の事業者名かメールアドレスが空です（config の legal）")
+        w("tokushoho.html", page(cfg, "", "特定商取引法に基づく表記", legal_page(cfg),
+                                 "特定商取引法に基づく表記。", "tokushoho.html"))
     w("about.html", page(cfg, "", "編集方針と出典", '''<h1>編集方針と出典</h1>
 <h2>情報の出どころ</h2><p>記事は、次の公開情報だけをもとに作っています。他のニュースサイトの記事は材料にしていません。</p>
 <ul class="bullets"><li>NVD（米国立標準技術研究所の脆弱性データベース）</li><li>CISA KEV（米サイバーセキュリティ庁による、悪用が確認された脆弱性の一覧）</li><li>JVN iPedia（IPAとJPCERT/CCが運営する脆弱性対策情報データベース）</li><li>FIRST EPSS（悪用される確率の推定値）</li></ul>

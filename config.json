@@ -72,5 +72,12 @@
     "asset_decimals": 6,
     "facilitator": "https://x402.org/facilitator",
     "max_items": 5000
+  },
+  "legal": {
+    "seller": "",
+    "manager": "",
+    "address": "",
+    "phone": "",
+    "email": ""
   }
 }
