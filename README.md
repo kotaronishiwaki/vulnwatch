@@ -22,6 +22,8 @@
 | `pipeline/notify.py` | Bluesky / X への投稿（1日1回の前日のまとめと、悪用確認済みの件）、購読者へのメール |
 | `static/app.js` | 一覧の絞り込み、サイト全体の検索（`search.json` を読む）、「自分の製品」（登録はブラウザ内に保存） |
 | `functions/feed.js` | 自分専用のRSS（`/feed?watch=製品名,…`）。Cloudflare Pages Functions で動き、`feed-index.txt` を読んで絞り込む |
+| `pipeline/paidapi.py` | AIエージェント向けの有料API（x402）が読むデータ（`api/v1/meta.json`、`index.txt`、`d/番号.jsonl`） |
+| `functions/api/v1/[[path]].js` | 有料API（`/api/v1/search`、`/api/v1/cve/CVE番号`）。x402 v2 で支払いを受けてからJSONを返す |
 | `config.json` | サイト名、掲載基準、広告、紹介リンク、決済リンク |
 | `.github/workflows/update.yml` | 毎時の自動実行と公開 |
 
@@ -68,6 +70,40 @@
   `payments.sponsor_link` を入れます。掲載する社名は `sponsor` に記入。
 - 現在は何も販売していないため、特定商取引法に基づく表記のページはありません。
   有料メール通知やスポンサー枠を始めるときは、先にこのページを作り、フッターからリンクしてください。
+
+## AIエージェント向けの有料API（x402）
+
+AIエージェントが、登録もAPIキーも無しに、1回ごとに USDC で支払ってデータを取れるAPIです。
+初期状態では無効で、`config.json` の `x402.enabled` を `true` にし、`x402.pay_to` に受け取り用の
+ウォレットのアドレスを入れると、次の実行から有効になります。無料のデータ（`llms.txt`、`api/vulns.jsonl`、
+`api/recent.md`）はそのままです。
+
+| URL | 内容 |
+|---|---|
+| `/api/v1` | 使い方と支払いの条件（無料） |
+| `/api/v1/search?q=nginx,redis` | 名前のどれかに関係しそうな件。`&min=9`、`&only=kev`、`&limit=10`（最大25）。`q` を省くと新しい順 |
+| `/api/v1/cve/CVE番号` | 1件の記録 |
+
+流れ（x402 v2）: 支払いの無い要求には 402 と `PAYMENT-REQUIRED` ヘッダーを返す → 相手が署名して
+`PAYMENT-SIGNATURE` ヘッダーを付けて取り直す → facilitator（`x402.facilitator`）の `/verify` で確かめ、
+`/settle` で送金を確定させてから、データと `PAYMENT-RESPONSE` ヘッダーを返す。
+誤った指定（400）や掲載していない番号（404）には、支払いを求めません。こちらは秘密鍵を持たず、何も保存しません。
+
+`x402` の設定:
+
+- `price`: 1回の料金（USDC）。`network`: チェーン（CAIP-2 の形。`eip155:84532` は Base Sepolia、`eip155:8453` は Base）
+- `asset`, `asset_name`, `asset_version`, `asset_decimals`: 受け取る通貨のコントラクトと、署名に使う名前・版・小数の桁数
+- `facilitator`: 検証と確定を任せる先。既定の `https://x402.org/facilitator` は**テストネット専用**
+- `max_items`: 検索の対象にする件数（悪用確認済みの件と、更新の新しい件）。無料枠の処理時間に収めるため 5,000 件
+
+本番のチェーン（Base）で受け取るには、`network` を `eip155:8453`、`asset` を Base の USDC のコントラクト、
+`asset_name` をそのコントラクトの EIP-712 の名前に変え、本番に対応した facilitator を指定します。
+Coinbase（CDP）の facilitator はAPIキーでの認証が要り、この実装はまだ対応していません（認証の要らない
+facilitator ならURLの変更だけで動きます）。値は公式の資料で確かめてから入れてください。
+有料で提供を始める前に、特定商取引法に基づく表記のページを作ってください。
+
+手元で試す: `npx wrangler@4 pages dev public`（リポジトリ直下で実行）で `/api/v1` が動きます。
+試したあとは、できた `.wrangler/` を消してください。
 
 ## メール通知を試す
 

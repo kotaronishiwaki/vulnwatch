@@ -7,7 +7,7 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
-from . import aifeed, insights, names, sharebar, thumb
+from . import aifeed, insights, names, paidapi, sharebar, thumb
 from .store import kev_at, public_url, sev_ja
 
 JST = timezone(timedelta(hours=9))
@@ -442,8 +442,20 @@ def slides(cfg, out, ordered):
 </section>'''
 
 
-def ai_page(base):
+def ai_page(base, cfg):
     """「AIで使う」ページ。利用者がAIに渡す依頼文と、データの場所を案内する。"""
+    paid = ""
+    if paidapi.enabled(cfg):  # 有料API（x402）を出しているときだけ案内する
+        t = paidapi.terms(cfg)
+        paid = f'''
+<h2>エージェント向けの検索API（有料、x402）</h2>
+<p>ファイルを丸ごと取らずに、名前で絞り込んだ結果だけをJSONで受け取れるAPIです。支払いは <a href="https://www.x402.org/" rel="noopener">x402</a>（HTTP 402 を使う、AIエージェント向けの支払いの仕組み）で、1回の取得につき {E(t["price"])} {E(t["currency"])}。登録もAPIキーも要りません。上の無料のデータは、これまでどおり使えます。</p>
+<ul class="bullets">
+<li><code>{base}/api/v1</code> … 使い方と支払いの条件（無料）</li>
+<li><code>{base}/api/v1/search?q=nginx,postgresql</code> … 名前のどれかに関係しそうな件。<code>&amp;min=9</code>、<code>&amp;only=kev</code>、<code>&amp;limit=10</code> で絞れます</li>
+<li><code>{base}/api/v1/cve/CVE番号</code> … 1件の記録</li>
+</ul>
+<p class="fine">支払いが確定したときだけデータを返します。掲載していない番号や誤った指定には、支払いを求めずにエラーを返します。支払ったあとの返金はできません。</p>'''
     ask = (f"{base}/llms.txt を読み、そこに書かれた手順に従って、このプロジェクトに関係する脆弱性があるか調べてください。"
            "依存関係のファイル、Dockerfile、使っているミドルウェアを対象にします。"
            "該当しそうな件は、CVE番号、深刻度、悪用確認の有無、該当すると考えた根拠、取るべき対応を表にまとめてください。"
@@ -474,7 +486,7 @@ def ai_page(base):
 <li><a href="api/recent.md">api/recent.md</a> … 悪用確認済みの件と新しい{aifeed.RECENT}件の、1件1行の一覧</li>
 <li><a href="feed.xml">RSS</a> … 新着と追記。製品ごとのRSSは<a href="products.html">製品別の一覧</a>から</li>
 </ul>
-<p>データは1時間ごとに更新します。登録なしで、個人・業務を問わず読み込んで使えます。</p>
+<p>データは1時間ごとに更新します。登録なしで、個人・業務を問わず読み込んで使えます。</p>{paid}
 <h2>知っておいてほしいこと</h2>
 <ul class="bullets">
 <li>載っているのは、深刻度が高い件（CVSS 7.0以上）と、実際に悪用が確認された件だけです。「該当なし」は「安全」を意味しません。</li>
@@ -823,6 +835,9 @@ def build(root, out, cfg, items, now):
     w("feed.xml", rss(cfg, ordered, cfg["site_name"], "feed.xml"))
     base = cfg["site_url"].rstrip("/")
     aifeed.write(out, cfg, ordered, now)
+    n_paid = paidapi.write(out, cfg, ordered, now)
+    if n_paid:
+        print(f"[info] 有料API（x402）: {n_paid}件を索引に入れました（{cfg['x402'].get('network')}）")
     w("search.json", search_index(ordered, cfg))
     with open(os.path.join(out, "feed-index.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(feed_index(ordered, cfg))  # 改行を \n に固定する（functions/feed.js が行の区切りに使う）
@@ -854,7 +869,7 @@ def build(root, out, cfg, items, now):
 <p class="fine">登録した名前は、このブラウザの中だけに保存されます。ほかの端末とは共有されず、ブラウザのデータを消すと登録も消えます。RSSを使う場合は、製品名がURLに含まれてサーバーに届きますが、こちらでは保存しません。名前が部分的に一致した記事を出すので、関係のない件が混ざることがあります。</p>
 <noscript><p>この機能にはJavaScriptが必要です。</p></noscript>''',
                       "使っている製品を登録して、関係する脆弱性だけを見る。登録はブラウザ内に保存。", "my.html"))
-    w("ai.html", page(cfg, "", "AIで使う", ai_page(base),
+    w("ai.html", page(cfg, "", "AIで使う", ai_page(base, cfg),
                       "このサイトをAIに読ませて、自分のプロジェクトに関係する脆弱性を調べる方法。Claude Code や Cursor に渡す依頼文つき。", "ai.html"))
 
     # サイトマップ。更新日時を付けて、検索エンジンが変わったページから見に来られるようにする

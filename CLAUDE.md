@@ -14,6 +14,7 @@
 - 外へ出すURLは `store.public_url()` で作る（`.html` を付けない）。サイト内のリンクは `.html` のまま。
 - 公開は2万ファイルまで。ページを増やす変更をするときは `build.keep_pages()` の上限と実行ログの `公開するファイル ○個` を確認する。
 - `functions/` は Cloudflare Pages Functions（公開時に wrangler がリポジトリ直下から読む）。無料枠は1回の処理時間が短いので、`feed-index.txt` を大きくしない（`filters.max_feed`）。
+- 有料API（x402、`functions/api/v1/[[path]].js`）のデータは `pipeline/paidapi.py` が `api/v1/` に作る。`/api/v1/` 以下は Functions が先に受けるので外から直接は取れないが、関数の公開に失敗すると丸見えになるので、公開後に `/api/v1/index.txt` が 404 になることを確かめる。索引（`index.txt`）を大きくしない（`x402.max_items`）。支払いの検証と確定は facilitator に任せ、確定（`/settle`）が成功する前にデータを返さない。
 - スライドと共有用画像の背景は `assets/bg/種類.jpg` があればそれを使い、無ければ `pipeline/thumb.py` が模様を描く（置き方は `assets/bg/README.md`）。画像に文字は入れない。実行のたびに画像生成のAPIを呼ばない。
 - AI要約は `pipeline/summarize.py` の `verify()` で数値照合を通ったものだけ載せる。この照合を弱めない。
 - 開発元と製品名の表記は `pipeline/names.py` の表で直す（CPEの識別子 `apple:macos` → `Apple macOS`）。表記がおかしい製品を見つけたら表に足す。保存済みの件にも次の実行で反映される。製品ページのURL、アイコンの種類は識別子（`cpe_vendor` / `cpe_product`）から作るので、表記を直してもURLは変わらない。
@@ -39,6 +40,7 @@
 - 独自ドメイン: `zeijaku.com`（お名前.com で取得、DNS は Cloudflare）。2026-12-04 に切り替え、正規URL・サイトマップ・RSS が新ドメインになったことを確認済み。旧URL `vulnwatch.pages.dev` は Cloudflare の一括リダイレクトで同じパスへ 301 転送（確認済み。確認用の `xxxx.vulnwatch.pages.dev` は転送しない）。Search Console には `zeijaku.com` をドメインの種類で登録（サイトマップは `https://zeijaku.com/sitemap.xml` と全部書いて送る。2026-12-04 に送信済み、読み込みの結果は未確認）
 - アクセス解析: Cloudflare Web Analytics。計測用のタグは Cloudflare Pages が公開時に自動で入れる（リポジトリには無い）。`zeijaku.com` の閲覧は、ダッシュボードの「vulnwatch.pages.dev +1」の枠に数えられる（設定されたホスト名が `vulnwatch.pages.dev, zeijaku.com`。2026-12-06 に確認）。別にある「zeijaku.com」（自動セットアップ）の枠は使われず 0 のままで、異常ではない
 - JVN iPedia: サービス全体が停止中で、記事ページがすべて Not Found（2026-12-04 に確認。JVN の告知では再開は12月中旬の見込み。RSSだけ暫定で配信されているので取得は続いている）。開けない間は、出典のJVNをリンクにせず注記を出す（`sources.jvn_pages_up()` が毎回1ページだけ見に行って判定。再開すれば自動でリンクに戻る。実行ログに `[info] JVN iPedia の記事ページが開けないため…` が出る）
+- AIエージェント向けの有料API（x402 v2）: 2026-12-16 に実装。本番では無効（`config.json` の `x402.enabled` が false、`pay_to` が空）。設定値は Base Sepolia（テストネット）のまま。手元の `wrangler pages dev` と模擬の facilitator で、402 → 支払い → 200 の流れ、検証・確定の失敗、データを直接取れないことを確認済み。本物の `x402.org/facilitator` の `/verify` は、残高の無い鍵で署名した支払いに `invalid_exact_evm_insufficient_balance` を返した（条件と署名の形は合っている）。実際に送金が確定する流れと、Cloudflare に公開した状態は未確認。本番のチェーン（Base）用の facilitator は未設定（CDP はAPIキーの認証が要り、未対応）
 - スポンサー枠: 非表示（`config.json` の `sponsor.enabled`）
 
 ## 残っている作業
@@ -49,3 +51,4 @@
 4. 決済（Stripe）から購読者一覧への自動反映を作る（現状は `SUBSCRIBERS_JSON` を手で更新）
 5. 有料の販売（メール通知、スポンサー枠）を始めるときは、先に特定商取引法に基づく表記のページを作る（何も販売していないため 2026-12-02 に削除した）
 6. 広告、紹介リンクの設定
+7. 有料API（x402）を始める: 受け取り用のウォレットを決めて `x402.pay_to` に入れ、テストネットで実際の支払いを1回通す → 本番用の facilitator を決める（CDP を使うなら認証の実装が要る）→ 特定商取引法に基づく表記のページを作る（5 と同じ）→ `network` と `asset` を Base に切り替える
