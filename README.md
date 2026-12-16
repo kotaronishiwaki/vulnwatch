@@ -22,8 +22,9 @@
 | `pipeline/notify.py` | Bluesky / X への投稿（1日1回の前日のまとめと、悪用確認済みの件）、購読者へのメール |
 | `static/app.js` | 一覧の絞り込み、サイト全体の検索（`search.json` を読む）、「自分の製品」（登録はブラウザ内に保存） |
 | `functions/feed.js` | 自分専用のRSS（`/feed?watch=製品名,…`）。Cloudflare Pages Functions で動き、`feed-index.txt` を読んで絞り込む |
-| `pipeline/paidapi.py` | AIエージェント向けの有料API（x402）が読むデータ（`api/v1/meta.json`、`index.txt`、`d/番号.jsonl`） |
-| `functions/api/v1/[[path]].js` | 有料API（`/api/v1/search`、`/api/v1/cve/CVE番号`）。x402 v2 で支払いを受けてからJSONを返す |
+| `pipeline/affected.py` | 保存済みの件に、影響するバージョンの範囲（NVD）を少しずつ足す |
+| `pipeline/paidapi.py` | AIエージェント向けの有料API（x402）が読むデータ（`api/v1/meta.json`、`index.txt`、`affected.txt`、`d/番号.jsonl`） |
+| `functions/api/v1/[[path]].js` | 有料API（バージョン照合、変化の取得、検索、1件の記録）。x402 v2 で支払いを受けてからJSONを返す |
 | `config.json` | サイト名、掲載基準、広告、紹介リンク、決済リンク |
 | `.github/workflows/update.yml` | 毎時の自動実行と公開 |
 
@@ -84,8 +85,22 @@ AIエージェントが、登録もAPIキーも無しに、1回ごとに USDC �
 | URL | 内容 |
 |---|---|
 | `/api/v1` | 使い方と支払いの条件（無料） |
+| `/api/v1/check?pkg=nginx@1.24.0,openssl@3.0.1` | バージョン照合。その版が影響を受けるかを判定する。1回で20組まで |
+| `/api/v1/changes?since=日時` | その日時より後に追加・変更された件。`&only=kev`、`&limit`（最大50）、`&offset`。変化が無ければ無料 |
 | `/api/v1/search?q=nginx,redis` | 名前のどれかに関係しそうな件。`&min=9`、`&only=kev`、`&limit=10`（最大25）。`q` を省くと新しい順 |
 | `/api/v1/cve/CVE番号` | 1件の記録 |
+
+有料だけの価値は、影響するバージョンの範囲です（NVD のCPEの照合条件。無料のデータには入れない）。
+
+- **バージョン照合**: 名前は製品の識別子（CPEの形。`nginx`、`log4j`、`http_server`）か `開発元:製品`。空白やハイフンは
+  `_` に直しても探す。答えは `affected`（該当。当たった範囲と、修正された版 `fixed_in` を付ける）、`not_affected`
+  （載せている件には該当なし）、`undetermined`（範囲がまだ無い、または版を比べられない）、`unknown_product`。
+  どの名前も製品に当たらなければ、支払いを求めずに 404 を返す。
+- 版の比較は、数字と英字のかたまりごと（`1.10 > 1.9`、`1.0-rc1 < 1.0`、`1.1.1a > 1.1.1`）。関数の `vcmp()`。
+- 範囲は取得のたびに保存する（`facts.affected`）。保存を始める前の件には無いので、`pipeline/affected.py` が
+  1回の実行で250件ずつ（`filters.affected_backfill`）NVD から取り直す。追記も更新日時も変えない。
+  行き渡るまでは、範囲の無い件が `undetermined` になる。進み具合は実行ログの `バージョンの範囲: …（残り ○件）` と、
+  `/api/v1` の `items_with_version_ranges` で分かる。
 
 流れ（x402 v2）: 支払いの無い要求には 402 と `PAYMENT-REQUIRED` ヘッダーを返す → 相手が署名して
 `PAYMENT-SIGNATURE` ヘッダーを付けて取り直す → facilitator（`x402.facilitator`）の `/verify` で確かめ、
@@ -117,7 +132,7 @@ CDP は Base Sepolia にも対応しているので、テストネットのま�
 
 x402 の一覧（Bazaar。支払えるエージェントがAPIを探す場所）に載せるための説明も、402 の応答に付けています
 （`extensions.bazaar`。呼び方、応答の見本、サービス名、タグ、アイコン）。載るのは、CDP の facilitator 経由で
-実際の支払いが1回確定したあとで、道筋（`/api/v1/search` と `/api/v1/cve/:id`）ごとに1回ずつ要ります。
+実際の支払いが1回確定したあとで、道筋（`/api/v1/check`、`/api/v1/changes`、`/api/v1/search`、`/api/v1/cve/:id`）ごとに1回ずつ要ります。
 30日間支払いが無いと一覧から外れます。応答の形は、CDP の検査の窓口で確かめられます（APIキー不要）:
 
     curl -X POST https://api.cdp.coinbase.com/platform/v2/x402/validate -H "Content-Type: application/json" \

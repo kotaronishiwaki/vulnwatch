@@ -145,6 +145,8 @@ def merge(root, collected, now):
             merged = _merge_facts(it["facts"], facts)
             changes, major = diff(it["facts"], merged)
             it["facts"] = merged
+            if "affected" in facts:  # NVDの記録を見た（範囲が空でも、見たことを残す。affected.py が取り直さないように）
+                it["affected_at"] = stamp
             if changes:
                 it["timeline"].append({"at": stamp, "kind": "update", "changes": changes})
                 it["updated"] = stamp
@@ -157,6 +159,8 @@ def merge(root, collected, now):
             it = {"id": cve, "facts": facts, "first_seen": stamp, "updated": stamp,
                   "timeline": [{"at": stamp, "kind": "new", "changes": ["初回掲載。"]}],
                   "summary": None, "needs_summary": True}
+            if "affected" in facts:
+                it["affected_at"] = stamp
             save(root, it)
             events.append({"cve": cve, "kind": "new", "changes": [], "major": is_major_new(facts)})
     with open(os.path.join(root, "last_run.json"), "w", encoding="utf-8") as f:

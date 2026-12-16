@@ -93,6 +93,38 @@ def _products(cve):
     return out[:8]
 
 
+MAX_AFFECTED = 300  # 1件に保存する範囲の数の上限（版を1つずつ並べた件は数千になることがある）
+
+
+def _affected(cve):
+    """影響するバージョンの範囲（NVDのCPEの照合条件）。返り値: (範囲のリスト, 上限で切ったか)
+
+    1つの範囲は {"v": 開発元, "p": 製品, …} で、識別子はCPEのまま。条件は次のどれか:
+      eq 版がちょうどこれ / si これ以上 / se これより後 / ei これ以下 / ee これより前
+    条件が無いものは、その製品のすべての版が対象。対象外（vulnerable が false）の行は入れない。"""
+    out, seen = [], set()
+    for conf in cve.get("configurations") or []:
+        for node in conf.get("nodes") or []:
+            for m in node.get("cpeMatch") or []:
+                if not m.get("vulnerable", True):
+                    continue
+                parts = m.get("criteria", "").split(":")
+                if len(parts) < 6 or parts[4] in ("*", "-"):
+                    continue
+                r = {"v": parts[3].replace("\\", ""), "p": parts[4].replace("\\", "")}
+                if parts[5] not in ("*", "-", ""):
+                    r["eq"] = parts[5].replace("\\", "")
+                for key, name in (("si", "versionStartIncluding"), ("se", "versionStartExcluding"),
+                                  ("ei", "versionEndIncluding"), ("ee", "versionEndExcluding")):
+                    if m.get(name):
+                        r[key] = str(m[name])
+                k = tuple(sorted(r.items()))
+                if k not in seen:
+                    seen.add(k)
+                    out.append(r)
+    return out[:MAX_AFFECTED], len(out) > MAX_AFFECTED
+
+
 def norm_nvd(v):
     c = v.get("cve", {})
     if c.get("vulnStatus") == "Rejected":
@@ -109,6 +141,7 @@ def norm_nvd(v):
         u = r.get("url")
         if u and u not in refs:
             refs.append(u)
+    affected, more = _affected(c)
     return {
         "cve": c.get("id"),
         "published": c.get("published"),
@@ -117,6 +150,8 @@ def norm_nvd(v):
         "cvss": _pick_cvss(c.get("metrics") or {}),
         "cwe": cwes[:3],
         "products": _products(c),
+        "affected": affected,      # 影響するバージョンの範囲（有料APIのバージョン照合に使う）
+        "affected_more": more,     # 上限で切ったか（切った件は「該当なし」と言い切れない）
         "refs": refs[:15],
     }
 

@@ -6,6 +6,10 @@
 //         &only=kev                  悪用確認済みだけ
 //         &limit=10                  返す件数（1〜25、既定 10）
 //   GET /api/v1/cve/CVE-2026-0001    1件の記録（有料）
+//   GET /api/v1/check?pkg=nginx@1.24.0,openssl@3.0.1
+//                                    その版が影響を受けるかの判定（有料）。NVD の範囲と照合する。20組まで
+//   GET /api/v1/changes?since=2026-12-01T00:00:00Z
+//                                    その時刻より後に変わった件（有料。変化が無ければ無料）。&only=kev、&limit、&offset
 //
 // 支払いの流れ（x402 v2）:
 //   1. PAYMENT-SIGNATURE ヘッダーの無い要求には 402 と PAYMENT-REQUIRED ヘッダー（条件のJSONをbase64にしたもの）を返す
@@ -13,13 +17,15 @@
 //   3. facilitator の /verify で署名を確かめ、/settle で送金を確定させてから、データと PAYMENT-RESPONSE を返す
 // 署名の検証もチェーンへの送信も facilitator が行う。こちらは秘密鍵を持たず、何も保存しない。
 //
-// データは、サイト生成のときに作る api/v1/meta.json, index.txt, d/番号.jsonl（pipeline/paidapi.py）。
+// データは、サイト生成のときに作る api/v1/meta.json, index.txt, affected.txt, d/番号.jsonl（pipeline/paidapi.py）。
 // /api/v1/ 以下はこの関数が先に受けるので、それらのファイルは外から直接は取れない。
 // 無料枠は1回の処理時間が短いので、索引は文字列の検索だけで照合し、JSONに直すのは返す件だけにする。
 
 import { parseWords } from '../../feed.js';
 
-const MAX_LIMIT = 25;
+const MAX_LIMIT = 25;    // 1回の応答に付ける記録の数
+const MAX_CHANGES = 50;  // 変化の取得で、1回に返す件数
+const MAX_PKGS = 20;     // バージョン照合で、1回に調べる「名前@版」の数
 const ALNUM = /[a-z0-9]/;
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -50,7 +56,7 @@ function json(status, body, headers) {
 }
 
 // 索引から、条件に合う件を新しい順に limit 件まで選ぶ。返り値は [CVE番号, 分割ファイルの番号] の配列。
-// 行の形: CVE番号 \t 分割ファイルの番号 \t スコア \t 悪用確認(0/1) \t 照合用の文（小文字）
+// 行の形: CVE番号 \t 分割ファイルの番号 \t スコア \t 悪用確認(0/1) \t 更新日時 \t 照合用の文（小文字）
 export function search(index, words, min, onlyKev, limit) {
   const pass = (f) => {
     const kev = f[3] === '1';
@@ -125,39 +131,228 @@ async function records(read, picks) {
   return out;
 }
 
-// x402 の一覧（Bazaar）に載せるための説明。402 の応答に付け、相手が支払いに写して facilitator へ届ける。
-// info は呼び方と応答の見本、schema は info の形（JSON Schema）。
+// ---------- バージョンの比較と照合 ----------
+
+const PRE = new Set(['alpha', 'beta', 'rc', 'pre', 'preview', 'dev', 'snapshot', 'milestone', 'a', 'b', 'm', 'cr']);
+
+// 版の文字列を、数字と英字のかたまりに分ける。数字が1つも無ければ null（比べられない）。
+export function vtokens(v) {
+  const t = String(v).toLowerCase().replace(/^v(?=\d)/, '').match(/\d+|[a-z]+/g);
+  return t && /\d/.test(t.join('')) ? t : null;
+}
+
+// a と b の前後。-1 / 0 / 1。比べられなければ null。
+// 数字どうしは数として、英字どうしは文字として比べる。数字と英字なら数字が後（1.0.1 > 1.0.rc）。
+// 片方が長いとき、余りが 0 だけなら同じ、数字なら長いほうが後、rc や beta などなら長いほうが前（1.0-rc1 < 1.0）、
+// 末尾の英字1文字なら長いほうが後（1.1.1a > 1.1.1）。
+export function vcmp(a, b) {
+  const x = vtokens(a);
+  const y = vtokens(b);
+  if (!x || !y) return null;
+  const num = (s) => /^\d/.test(s);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const p = x[i];
+    const q = y[i];
+    if (p === undefined || q === undefined) {
+      const rest = p === undefined ? y.slice(i) : x.slice(i);
+      const sign = p === undefined ? -1 : 1;  // 余りのあるほうが後なら、a から見てこの向き
+      for (let k = 0; k < rest.length; k++) {
+        const r = rest[k];
+        if (num(r)) { if (/[1-9]/.test(r)) return sign; continue; }
+        // 1文字（a、b、m）は、後ろに数字が続くときだけ正式版より前とみなす（1.0a1 < 1.0）。続かなければ修正版の印（1.1.1a > 1.1.1）
+        const pre = PRE.has(r) && (r.length > 1 || (rest[k + 1] !== undefined && num(rest[k + 1])));
+        return pre ? -sign : sign;
+      }
+      return 0;
+    }
+    if (num(p) && num(q)) {
+      const m = p.replace(/^0+(?=\d)/, '');
+      const n = q.replace(/^0+(?=\d)/, '');
+      if (m.length !== n.length) return m.length < n.length ? -1 : 1;
+      if (m !== n) return m < n ? -1 : 1;
+    } else if (num(p) !== num(q)) {
+      return num(p) ? 1 : -1;
+    } else if (p !== q) {
+      return p < q ? -1 : 1;
+    }
+  }
+  return 0;
+}
+
+// 版 v が範囲 r に入るか。true / false。比べられなければ null。
+// r は eq（ちょうど）、si（以上）、se（より後）、ei（以下）、ee（より前）の組み合わせ。条件が無ければ、すべての版が対象。
+export function inRange(v, r) {
+  const tests = [['eq', (c) => c === 0], ['si', (c) => c >= 0], ['se', (c) => c > 0], ['ei', (c) => c <= 0], ['ee', (c) => c < 0]];
+  let unknown = false;
+  for (const [k, ok] of tests) {
+    if (r[k] === undefined) continue;
+    const c = vcmp(v, r[k]);
+    if (c === null) unknown = true;
+    else if (!ok(c)) return false;
+  }
+  return unknown ? null : true;
+}
+
+export function rangeText(r) {
+  const s = [];
+  if (r.eq !== undefined) s.push('= ' + r.eq);
+  if (r.si !== undefined) s.push('>= ' + r.si);
+  if (r.se !== undefined) s.push('> ' + r.se);
+  if (r.ei !== undefined) s.push('<= ' + r.ei);
+  if (r.ee !== undefined) s.push('< ' + r.ee);
+  return s.join(', ') || 'all versions';
+}
+
+// 「名前@版,名前@版」を読む。名前は「開発元:製品」でもよい。形が誤っていれば null。
+export function parsePkgs(raw) {
+  const out = [];
+  for (const part of String(raw || '').split(',')) {
+    const s = part.trim();
+    if (!s) continue;
+    const at = s.lastIndexOf('@');
+    if (at <= 0 || at === s.length - 1) return null;
+    let name = s.slice(0, at).trim().toLowerCase();
+    const version = s.slice(at + 1).trim();
+    let vendor = null;
+    const m = /^([^:/]+)[:/](.+)$/.exec(name);
+    if (m) { vendor = m[1].trim().replace(/[\s-]+/g, '_'); name = m[2].trim(); }
+    if (!name || name.length > 80 || version.length > 40 || /[\s\t]/.test(version) || /[\t\n\r]/.test(name)) return null;
+    out.push({ package: s.slice(0, at).trim(), name, vendor, version });
+  }
+  return out.length && out.length <= MAX_PKGS ? out : null;
+}
+
+// バージョン照合用の索引から、1つの「名前@版」に関係する件を判定する。
+// 行の形: 製品 \t 開発元 \t CVE番号 \t 分割ファイルの番号 \t スコア \t 悪用確認(0/1) \t 範囲が不完全か(0/1) \t 範囲のJSON
+// 製品の識別子はCPEの形（小文字、空白は _）。名前は、空白やハイフンを _ に直した形でも探す。
+export function check(text, pkg) {
+  const names = new Set([pkg.name, pkg.name.replace(/\s+/g, '_'), pkg.name.replace(/[\s-]+/g, '_'), pkg.name.replace(/[\s_]+/g, '-')]);
+  const products = new Map();  // 「開発元 製品」→ {vendor, product}
+  const found = new Map();     // CVE番号 → 判定（該当を優先）
+  const rank = { affected: 2, undetermined: 1, not_affected: 0 };
+  for (const name of names) {
+    const key = name + '\t';
+    let i = text.startsWith(key) ? 0 : text.indexOf('\n' + key);
+    if (i < 0) continue;
+    if (i > 0) i += 1;
+    while (i < text.length && text.startsWith(key, i)) {
+      let le = text.indexOf('\n', i);
+      if (le < 0) le = text.length;
+      const f = text.slice(i, le).split('\t');
+      i = le + 1;
+      if (f.length < 8 || (pkg.vendor && f[1] !== pkg.vendor)) continue;
+      products.set(f[1] + ' ' + f[0], { vendor: f[1], product: f[0] });
+      let ranges = [];
+      try { ranges = JSON.parse(f[7]); } catch (e) { ranges = []; }
+      let status = f[6] === '1' ? 'undetermined' : 'not_affected';
+      let hit = null;
+      for (const r of ranges) {
+        const ok = inRange(pkg.version, r);
+        if (ok === true) { hit = r; break; }
+        if (ok === null) status = 'undetermined';
+      }
+      if (hit) status = 'affected';
+      const prev = found.get(f[2]);
+      if (!prev || rank[status] > rank[prev.status]) {
+        found.set(f[2], { id: f[2], shard: f[3], score: parseFloat(f[4]) || 0, kev: f[5] === '1', status, vendor: f[1], product: f[0], range: hit });
+      }
+    }
+  }
+  const all = [...found.values()];
+  const affected = all.filter((x) => x.status === 'affected').sort((a, b) => (b.kev - a.kev) || (b.score - a.score));
+  const undetermined = all.filter((x) => x.status === 'undetermined').map((x) => x.id);
+  return {
+    package: pkg.package, version: pkg.version,
+    status: !products.size ? 'unknown_product' : affected.length ? 'affected' : undetermined.length ? 'undetermined' : 'not_affected',
+    matched_products: [...products.values()], checked: all.length, affected, undetermined,
+  };
+}
+
+// 索引の上から、since より後に更新された件を選ぶ（索引は更新の新しい順）。返り値は {total, picks}。
+export function changes(index, since, onlyKev, offset, limit) {
+  const picks = [];
+  let total = 0;
+  let ls = 0;
+  while (ls < index.length) {
+    let le = index.indexOf('\n', ls);
+    if (le < 0) le = index.length;
+    const f = index.slice(ls, le).split('\t', 5);
+    ls = le + 1;
+    if (f.length < 5) continue;
+    if (!(f[4] > since)) break;
+    if (onlyKev && f[3] !== '1') continue;
+    if (total >= offset && picks.length < limit) picks.push([f[0], f[1]]);
+    total++;
+  }
+  return { total, picks };
+}
+
+// ---------- 案内と、x402 の一覧（Bazaar）に載せるための説明 ----------
+
+// 402 の応答に付け、相手が支払いに写して facilitator へ届ける。info は呼び方と応答の見本、schema は info の形（JSON Schema）。
 const SERVICE = { serviceName: 'Zeijaku Vulnerability Watch', tags: ['security', 'vulnerability', 'cve', 'kev', 'cvss'] };
+const SCOPE = 'Covers CVEs with CVSS 7.0+ or confirmed exploitation (CISA KEV), from NVD, CISA KEV, JVN iPedia and EPSS; updated hourly.';
 const ABOUT = {
   search: 'Search high-severity (CVSS 7.0+) and actively exploited (CISA KEV) vulnerabilities by product, vendor or library name. ' +
-    'Returns CVE records with CVSS, EPSS, KEV status, affected products, the official English description and a Japanese summary. ' +
+    'Returns CVE records with CVSS, EPSS, KEV status, affected products and version ranges, the official English description and a Japanese summary. ' +
     'Data comes from NVD, CISA KEV, JVN iPedia and EPSS and is updated hourly.',
-  cve: 'Look up one vulnerability by CVE id. Returns the CVSS score and vector, EPSS, CISA KEV status, affected products, ' +
+  cve: 'Look up one vulnerability by CVE id. Returns the CVSS score and vector, EPSS, CISA KEV status, affected products and version ranges, ' +
     'update history, the official English description and a Japanese summary. Covers CVEs with CVSS 7.0+ or confirmed exploitation; ' +
     'unknown ids return 404 without charge.',
+  check: 'Check whether specific product versions are affected by known vulnerabilities. Send up to 20 name@version pairs; each is matched ' +
+    'against NVD affected-version ranges and returned as affected, not_affected or undetermined, with the matched range and the first fixed version. ' +
+    SCOPE + ' Unknown products return 404 without charge.',
+  changes: 'List vulnerabilities that were added or changed after a given time: new CVEs, newly confirmed exploitation (CISA KEV), score changes. ' +
+    'Suited to periodic monitoring. ' + SCOPE + ' Returns 200 without charge when nothing changed.',
 };
+const PATHS = { search: '/api/v1/search', check: '/api/v1/check', changes: '/api/v1/changes' };
 
-export function bazaar(meta, cveId) {
+function checkExample(meta, origin) {
+  const c = meta.example_check || { package: 'nginx', version: '1.24.0', vendor: 'f5', id: 'CVE-2026-0001' };
+  const range = c.fixed_in ? '>= ' + c.version + ', < ' + c.fixed_in : 'all versions';
+  const hit = { ...(meta.example || { id: c.id, url: origin + '/v/' + c.id }), matched: { vendor: c.vendor, product: c.package, range }, fixed_in: c.fixed_in || null };
+  return {
+    pkg: c.package + '@' + c.version,
+    output: {
+      generated: meta.generated,
+      results: [{ package: c.package, version: c.version, status: 'affected', matched_products: [{ vendor: c.vendor, product: c.package }], checked: 1, affected: [hit], undetermined: [] }],
+    },
+  };
+}
+
+export function bazaar(meta, route, cveId, origin) {
   const ex = meta.example || null;
   const str = { type: 'string' };
   const input = { type: 'http', method: 'GET' };
   const props = { type: { type: 'string', const: 'http' }, method: { type: 'string', enum: ['GET'] } };
+  const qp = (example, properties, required) => {
+    input.queryParams = example;
+    props.queryParams = { type: 'object', properties, ...(required ? { required } : {}) };
+  };
   let out;
-  if (cveId) {
+  if (route === 'cve') {
     input.pathParams = { id: cveId };
     props.pathParams = { type: 'object', properties: { id: { type: 'string', description: 'CVE id, e.g. CVE-2026-0001' } }, required: ['id'] };
     out = ex;
+  } else if (route === 'check') {
+    const c = checkExample(meta, origin);
+    qp({ pkg: c.pkg }, { pkg: { ...str, description: 'Comma-separated name@version pairs, up to ' + MAX_PKGS + '. The name is a product name (CPE style, e.g. nginx, log4j, http_server) or vendor:product (e.g. apache:http_server).' } }, ['pkg']);
+    out = c.output;
+  } else if (route === 'changes') {
+    qp({ since: '2026-12-01T00:00:00Z', only: 'kev' }, {
+      since: { ...str, description: 'ISO 8601 time. Items updated after this are returned. Defaults to 24 hours ago.' },
+      only: { ...str, enum: ['kev'], description: 'Return only items with confirmed exploitation.' },
+      limit: { ...str, description: 'Number of items, 1-' + MAX_CHANGES + ' (default 25).' },
+      offset: { ...str, description: 'Skip this many items (for paging; newest first).' },
+    });
+    out = ex && { generated: meta.generated, since: '2026-12-01T00:00:00Z', total: 1, offset: 0, count: 1, more: false, items: [ex] };
   } else {
-    input.queryParams = { q: 'nginx,postgresql', min: '9', limit: '5' };
-    props.queryParams = {
-      type: 'object',
-      properties: {
-        q: { ...str, description: 'Comma-separated names (product, vendor, library or CVE id); matches any. Omit to list the newest.' },
-        min: { ...str, description: 'Minimum CVSS score, 0-10. Exploited items are always included.' },
-        only: { ...str, enum: ['kev'], description: 'Return only items with confirmed exploitation.' },
-        limit: { ...str, description: 'Number of items, 1-' + MAX_LIMIT + ' (default 10).' },
-      },
-    };
+    qp({ q: 'nginx,postgresql', min: '9', limit: '5' }, {
+      q: { ...str, description: 'Comma-separated names (product, vendor, library or CVE id); matches any. Omit to list the newest.' },
+      min: { ...str, description: 'Minimum CVSS score, 0-10. Exploited items are always included.' },
+      only: { ...str, enum: ['kev'], description: 'Return only items with confirmed exploitation.' },
+      limit: { ...str, description: 'Number of items, 1-' + MAX_LIMIT + ' (default 10).' },
+    });
     out = ex && { generated: meta.generated, query: { q: ['nginx', 'postgresql'], min: 9, only: null, limit: 5 }, count: 1, items: [ex] };
   }
   const ext = {
@@ -172,23 +367,39 @@ export function bazaar(meta, cveId) {
       required: ['input'],
     },
   };
-  if (cveId) ext.routeTemplate = '/api/v1/cve/:id';
+  if (route === 'cve') ext.routeTemplate = '/api/v1/cve/:id';
   return ext;
 }
 
 function describe(meta, origin) {
   const r = meta.requirements;
+  const c = checkExample(meta, origin);
   return {
     name: meta.site + ' API',
-    description: 'Vulnerabilities (CVE) with CVSS 7.0+ or confirmed exploitation (CISA KEV), with Japanese summaries. Sources: NVD, CISA KEV, JVN iPedia, EPSS. Updated hourly.',
+    description: 'Vulnerabilities (CVE) with CVSS 7.0+ or confirmed exploitation (CISA KEV), with affected-version ranges and Japanese summaries. Sources: NVD, CISA KEV, JVN iPedia, EPSS. Updated hourly.',
     generated: meta.generated,
     items: meta.count,
+    items_with_version_ranges: meta.with_ranges,
     payment: {
       protocol: 'x402', x402Version: 2, price: meta.price + ' ' + meta.currency + ' per request', chain: meta.chain,
       scheme: r.scheme, network: r.network, asset: r.asset, amount: r.amount, payTo: r.payTo,
-      note: 'Request without PAYMENT-SIGNATURE returns 402 with the PAYMENT-REQUIRED header. You are charged only for 200 responses.',
+      note: 'Request without PAYMENT-SIGNATURE returns 402 with the PAYMENT-REQUIRED header. You are charged only for 200 responses that carry PAYMENT-RESPONSE.',
     },
     endpoints: [
+      {
+        method: 'GET', path: '/api/v1/check', paid: true,
+        summary: 'Is this version affected? Matches name@version pairs against NVD affected-version ranges.',
+        query: { pkg: 'comma-separated name@version pairs, up to ' + MAX_PKGS + '. name is a product name in CPE style (nginx, log4j, http_server) or vendor:product (apache:http_server).' },
+        example: origin + '/api/v1/check?pkg=' + encodeURIComponent(c.pkg),
+        note: 'status is affected, not_affected, undetermined (no usable version range yet) or unknown_product. If no name matches any product, the response is 404 without charge. "not_affected" only means no listed CVE matched; see items_with_version_ranges for coverage.',
+      },
+      {
+        method: 'GET', path: '/api/v1/changes', paid: true,
+        summary: 'What changed since a given time (new CVEs, newly exploited, score changes).',
+        query: { since: 'ISO 8601 time (default: 24 hours ago)', only: '"kev" for exploited items only', limit: '1-' + MAX_CHANGES + ' (default 25)', offset: 'for paging' },
+        example: origin + '/api/v1/changes?since=2026-12-01T00:00:00Z',
+        note: 'Returns 200 without charge when nothing changed.',
+      },
       {
         method: 'GET', path: '/api/v1/search', paid: true,
         query: {
@@ -201,7 +412,7 @@ function describe(meta, origin) {
       },
       { method: 'GET', path: '/api/v1/cve/{CVE-ID}', paid: true, example: origin + '/api/v1/cve/CVE-2026-0001', note: 'Unknown ids return 404 without charge.' },
     ],
-    free: { guide: origin + '/llms.txt', recent: origin + '/api/recent.md', all: origin + '/api/vulns.jsonl' },
+    free: { guide: origin + '/llms.txt', recent: origin + '/api/recent.md', all: origin + '/api/vulns.jsonl', note: 'The free files do not include affected-version ranges.' },
   };
 }
 
@@ -270,29 +481,85 @@ export async function onRequest({ request, env }) {
   const path = url.pathname.replace(/^\/api\/v1\/?/, '').replace(/\/+$/, '');
   if (path === '') return json(200, describe(meta, url.origin), { 'Cache-Control': 'public, max-age=900' });
 
-  // 何を返すかを先に決める（誤った要求や、無い番号には、支払いを求めずに答える）
+  // 何を返すかを先に決める（誤った要求や、無い番号・無い製品には、支払いを求めずに答える）
   const cve = /^cve\/(CVE-\d{4}-\d{4,})$/i.exec(path);
-  if (path !== 'search' && !cve) return json(404, { error: 'not found', see: url.origin + '/api/v1' });
-  const index = await read('index.txt');
-  if (index === null) return json(503, { error: 'data is unavailable' }, { 'Retry-After': '600' });
+  const route = cve ? 'cve' : PATHS[path] ? path : null;
+  if (!route) return json(404, { error: 'not found', see: url.origin + '/api/v1' });
+  const sig = request.headers.get('PAYMENT-SIGNATURE');
+  const p = url.searchParams;
+  const unavailable = () => json(503, { error: 'data is unavailable' }, { 'Retry-After': '600' });
 
-  let picks;
-  let query = null;
-  if (cve) {
-    const hit = locate(index, cve[1].toUpperCase());
-    if (!hit) return json(404, { error: 'no such item. Only CVSS 7.0+ or exploited vulnerabilities are listed.' });
-    picks = [hit];
+  let build;         // 支払いの検証のあとで呼び、返す本体を作る。作れなければ null
+  let advertise = false;  // 指定が足りない要求にも、支払いの無いあいだは 402 で条件を見せる（一覧の検査が何も付けずに呼ぶため）
+  if (route === 'check') {
+    if (!p.get('pkg')) {
+      if (sig) return json(400, { error: 'pkg is required, e.g. pkg=nginx@1.24.0,openssl@3.0.1' });
+      advertise = true;
+    } else {
+      const pkgs = parsePkgs(p.get('pkg'));
+      if (!pkgs) return json(400, { error: 'pkg must be comma-separated name@version pairs (up to ' + MAX_PKGS + '), e.g. pkg=nginx@1.24.0,openssl@3.0.1' });
+      const text = await read('affected.txt');
+      if (text === null) return unavailable();
+      const results = pkgs.map((k) => check(text, k));
+      if (results.every((r) => r.status === 'unknown_product')) {
+        return json(404, { error: 'no product with these names is listed. Names follow CPE product ids (e.g. nginx, log4j, http_server). Try /api/v1/search to find the id.', packages: pkgs.map((k) => k.package) });
+      }
+      build = async () => {
+        // 記録の本体を付けるのは、危ない順に MAX_LIMIT 件まで。残りは番号とURLだけ
+        const top = results.flatMap((r) => r.affected).sort((a, b) => (b.kev - a.kev) || (b.score - a.score)).slice(0, MAX_LIMIT);
+        const recs = new Map((await records(read, top.map((x) => [x.id, x.shard]))).map((r) => [r.id, r]));
+        return {
+          generated: meta.generated,
+          coverage: { items: meta.count, items_with_version_ranges: meta.with_ranges, note: 'Only CVEs with CVSS 7.0+ or confirmed exploitation are listed. "not_affected" means no listed CVE matched this version.' },
+          results: results.map((r) => ({
+            ...r,
+            affected: r.affected.map((x) => ({
+              ...(recs.get(x.id) || { id: x.id, url: url.origin + '/v/' + x.id, exploited: x.kev }),
+              matched: { vendor: x.vendor, product: x.product, range: rangeText(x.range) },
+              fixed_in: x.range.ee !== undefined ? x.range.ee : null,
+            })),
+          })),
+        };
+      };
+    }
   } else {
-    const p = url.searchParams;
-    const words = parseWords(p.get('q'));
-    const min = p.has('min') ? parseFloat(p.get('min')) : 0;
-    const limit = p.has('limit') ? parseInt(p.get('limit'), 10) : 10;
-    if (p.get('q') && !words.length) return json(400, { error: 'q: each name must be 2-60 characters' });
-    if (!(min >= 0 && min <= 10)) return json(400, { error: 'min must be 0-10' });
-    if (!(limit >= 1 && limit <= MAX_LIMIT)) return json(400, { error: 'limit must be 1-' + MAX_LIMIT });
-    if (p.has('only') && p.get('only') !== 'kev') return json(400, { error: 'only must be "kev"' });
-    query = { q: words, min, only: p.get('only') || null, limit };
-    picks = search(index, words, min, p.get('only') === 'kev', limit);
+    const index = await read('index.txt');
+    if (index === null) return unavailable();
+    const onlyKev = p.get('only') === 'kev';
+    if (p.has('only') && !onlyKev) return json(400, { error: 'only must be "kev"' });
+    if (route === 'cve') {
+      const hit = locate(index, cve[1].toUpperCase());
+      if (!hit) return json(404, { error: 'no such item. Only CVSS 7.0+ or exploited vulnerabilities are listed.' });
+      build = async () => (await records(read, [hit]))[0] || null;
+    } else if (route === 'changes') {
+      const t = p.get('since') ? new Date(p.get('since')) : new Date(Date.now() - 86400000);
+      const limit = p.has('limit') ? parseInt(p.get('limit'), 10) : 25;
+      const offset = p.has('offset') ? parseInt(p.get('offset'), 10) : 0;
+      if (isNaN(t)) return json(400, { error: 'since must be an ISO 8601 time, e.g. 2026-12-01T00:00:00Z' });
+      if (!(limit >= 1 && limit <= MAX_CHANGES)) return json(400, { error: 'limit must be 1-' + MAX_CHANGES });
+      if (!(offset >= 0)) return json(400, { error: 'offset must be 0 or more' });
+      if (!p.get('since') && !sig) advertise = true;  // 何も付けない要求には、変化の有無によらず条件を見せる
+      const since = t.toISOString().slice(0, 19) + 'Z';
+      const c = changes(index, since, onlyKev, offset, limit);
+      const head = { generated: meta.generated, since, total: c.total, offset };
+      if (!c.picks.length) return json(200, { ...head, count: 0, more: false, items: [], charged: false });  // 変化が無ければ無料
+      build = async () => {
+        const items = await records(read, c.picks);
+        return { ...head, count: items.length, more: offset + c.picks.length < c.total, items };
+      };
+    } else {
+      const words = parseWords(p.get('q'));
+      const min = p.has('min') ? parseFloat(p.get('min')) : 0;
+      const limit = p.has('limit') ? parseInt(p.get('limit'), 10) : 10;
+      if (p.get('q') && !words.length) return json(400, { error: 'q: each name must be 2-60 characters' });
+      if (!(min >= 0 && min <= 10)) return json(400, { error: 'min must be 0-10' });
+      if (!(limit >= 1 && limit <= MAX_LIMIT)) return json(400, { error: 'limit must be 1-' + MAX_LIMIT });
+      const picks = search(index, words, min, onlyKev, limit);
+      build = async () => {
+        const items = await records(read, picks);
+        return { generated: meta.generated, query: { q: words, min, only: p.get('only') || null, limit }, count: items.length, items };
+      };
+    }
   }
 
   // 支払い
@@ -302,17 +569,16 @@ export async function onRequest({ request, env }) {
       x402Version: 2, error,
       // url には問い合わせの部分（?q=…）を入れない（一覧では、道筋ごとに1つの資源として扱われる）
       resource: {
-        url: url.origin + (cve ? '/api/v1/cve/' + cve[1].toUpperCase() : '/api/v1/search'),
-        description: cve ? ABOUT.cve : ABOUT.search, mimeType: 'application/json',
+        url: url.origin + (cve ? '/api/v1/cve/' + cve[1].toUpperCase() : PATHS[route]),
+        description: ABOUT[route], mimeType: 'application/json',
         ...SERVICE, iconUrl: url.origin + '/static/icon-192.png',
       },
       accepts: [requirements],
-      extensions: { bazaar: bazaar(meta, cve ? cve[1].toUpperCase() : null) },
+      extensions: { bazaar: bazaar(meta, route, cve ? cve[1].toUpperCase() : null, url.origin) },
     };
     return json(402, body, { 'PAYMENT-REQUIRED': b64(body), ...extra });
   };
-  const sig = request.headers.get('PAYMENT-SIGNATURE');
-  if (!sig) {
+  if (!sig || advertise) {
     return required(request.headers.get('X-PAYMENT') ? 'x402 v1 (X-PAYMENT) is not supported. Use x402 v2 (PAYMENT-SIGNATURE).' : 'PAYMENT-SIGNATURE header is required');
   }
   let payload;
@@ -328,13 +594,12 @@ export async function onRequest({ request, env }) {
   if (v.error) return json(v.error.includes('not configured') ? 503 : 500, { error: v.error });
   if (!v.isValid) return required(v.invalidReason || 'payment verification failed');
 
-  const items = await records(read, picks);
-  if (cve && !items.length) return json(503, { error: 'data is unavailable' }, { 'Retry-After': '600' });  // 確定の前なので課金されない
+  const body = await build();
+  if (!body) return unavailable();  // 確定の前なので課金されない
 
   const s = await facilitator(meta, env, '/settle', payload, requirements);
   if (s.error) return json(500, { error: s.error });
   if (!s.success) return required(s.errorReason || 'payment settlement failed', { 'PAYMENT-RESPONSE': b64(s) });
 
-  const body = cve ? items[0] : { generated: meta.generated, query, count: items.length, items };
   return json(200, body, { 'PAYMENT-RESPONSE': b64(s) });
 }

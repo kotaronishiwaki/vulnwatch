@@ -81,9 +81,13 @@ def _paid_note(cfg, base):
     if not paidapi.enabled(cfg):
         return ""
     t = paidapi.terms(cfg)
-    return (f"- 検索API（有料、x402）: `{base}/api/v1/search?q=名前,名前` で、絞り込んだ結果だけをJSONで返す。"
-            f"1回 {t['price']} {t['currency']}（{t['chain']}）。x402 で支払える場合だけ使う"
-            f"（使い方と支払いの条件は {base}/api/v1 、無料）。支払えないときは上の無料のファイルを使う\n")
+    return (f"- 有料API（x402、1回 {t['price']} {t['currency']}、{t['chain']}）: x402 で支払える場合だけ使う。支払えないときは上の無料のファイルを使う。"
+            f"使い方と支払いの条件は {base}/api/v1 （無料）\n"
+            f"  - バージョン照合: `{base}/api/v1/check?pkg=nginx@1.24.0,openssl@3.0.1` 。製品名（CPEの識別子の形）と版を渡すと、"
+            "NVD の「影響するバージョンの範囲」と照合して、該当（affected）、非該当（not_affected）、判定できない（undetermined）を返す。"
+            "該当した範囲と修正された版も付く。無料のファイルには、この範囲は入っていない\n"
+            f"  - 変化の取得: `{base}/api/v1/changes?since=2026-12-01T00:00:00Z` 。その時刻より後に追加・変更された件を返す。変化が無ければ無料\n"
+            f"  - 検索: `{base}/api/v1/search?q=名前,名前` 。絞り込んだ結果だけをJSONで返す\n")
 
 
 def llms_txt(cfg, n_all, n_feed, stamp):

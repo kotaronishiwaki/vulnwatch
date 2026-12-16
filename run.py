@@ -8,7 +8,7 @@ import argparse
 import json
 import os
 
-from pipeline import build, notify, sources, store, summarize
+from pipeline import affected, build, notify, sources, store, summarize
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--config", default="config.json")
@@ -29,6 +29,7 @@ events = store.merge(a.data, collected, now)
 stored = store.load_all(a.data)
 items = {k: it for k, it in stored.items() if store.visible(it, cfg)}  # 基準外は保存だけして載せない
 summarize.run(items, cfg, lambda it: store.save(a.data, it))
+affected.run(a.data, items, cfg, now)  # 保存済みの件に、影響するバージョンの範囲を少しずつ足す
 cfg["_jvn_up"] = sources.jvn_pages_up(items.values())
 if not cfg["_jvn_up"]:
     print("[info] JVN iPedia の記事ページが開けないため、出典のJVNはリンクにしません")

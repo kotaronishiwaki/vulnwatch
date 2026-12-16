@@ -182,13 +182,13 @@ def legal_page(cfg):
     price, method, when, deliver, cancel, env = [], [], [], [], [], []
     if paidapi.enabled(cfg):
         t = paidapi.terms(cfg)
-        price.append(f'検索API: 1回の取得につき {t["price"]} {t["currency"]}')
-        method.append(f'検索API: {t["chain"]} 上の {t["currency"]}（ステーブルコイン）。x402 の手順で、取得のたびに支払います')
-        when.append("検索API: 取得のたびに、その場で支払いが確定します")
-        deliver.append("検索API: 支払いの確定後、ただちに応答としてデータを返します")
-        cancel.append("検索API: データという性質上、提供後の返金やキャンセルはできません。誤った指定や掲載していない番号への要求には、支払いを求めません。"
+        price.append(f'エージェント向けのAPI: 1回の取得につき {t["price"]} {t["currency"]}')
+        method.append(f'エージェント向けのAPI: {t["chain"]} 上の {t["currency"]}（ステーブルコイン）。x402 の手順で、取得のたびに支払います')
+        when.append("エージェント向けのAPI: 取得のたびに、その場で支払いが確定します")
+        deliver.append("エージェント向けのAPI: 支払いの確定後、ただちに応答としてデータを返します")
+        cancel.append("エージェント向けのAPI: データという性質上、提供後の返金やキャンセルはできません。誤った指定や、掲載していない番号・製品への要求には、支払いを求めません。"
                       "支払いが確定したのにデータを受け取れなかった場合は、取引の記録（トランザクションの番号）を添えて下のメールアドレスへご連絡ください。確認のうえ返金します")
-        env.append("検索API: x402（バージョン2）に対応したプログラムと、支払いに使うウォレットが必要です")
+        env.append("エージェント向けのAPI: x402（バージョン2）に対応したプログラムと、支払いに使うウォレットが必要です")
     if alerts_on(cfg):
         price.append(f'メール通知: {pay.get("alert_price", "")}')
         method.append("メール通知: クレジットカード")
@@ -499,14 +499,17 @@ def ai_page(base, cfg):
     if paidapi.enabled(cfg):  # 有料API（x402）を出しているときだけ案内する
         t = paidapi.terms(cfg)
         paid = f'''
-<h2>エージェント向けの検索API（有料、x402）</h2>
-<p>ファイルを丸ごと取らずに、名前で絞り込んだ結果だけをJSONで受け取れるAPIです。支払いは <a href="https://www.x402.org/" rel="noopener">x402</a>（HTTP 402 を使う、AIエージェント向けの支払いの仕組み）で、1回の取得につき {E(t["price"])} {E(t["currency"])}（{E(t["chain"])}）。登録もAPIキーも要りません。上の無料のデータは、これまでどおり使えます。</p>
+<h2>エージェント向けのAPI（有料、x402）</h2>
+<p>AIエージェントが、登録もAPIキーも無しに、1回ごとに支払って使えるAPIです。支払いは <a href="https://www.x402.org/" rel="noopener">x402</a>（HTTP 402 を使う、AIエージェント向けの支払いの仕組み）で、1回の取得につき {E(t["price"])} {E(t["currency"])}（{E(t["chain"])}）。上の無料のデータは、これまでどおり使えます。</p>
 <ul class="bullets">
+<li><b>バージョン照合</b> <code>{base}/api/v1/check?pkg=nginx@1.24.0,openssl@3.0.1</code> … 製品名と版を渡すと、NVD の「影響するバージョンの範囲」と照合して、該当・非該当・判定できない、のどれかを返します。該当した範囲と、修正された版も付きます。1回で20組まで。この範囲は、無料のデータには入っていません</li>
+<li><b>変化の取得</b> <code>{base}/api/v1/changes?since=日時</code> … その日時より後に追加・変更された件（新着、悪用の確認、スコアの変更）を返します。変化が無ければ無料です</li>
+<li><b>検索</b> <code>{base}/api/v1/search?q=nginx,postgresql</code> … 名前のどれかに関係しそうな件。<code>&amp;min=9</code>、<code>&amp;only=kev</code>、<code>&amp;limit=10</code> で絞れます</li>
+<li><b>1件の記録</b> <code>{base}/api/v1/cve/CVE番号</code></li>
 <li><code>{base}/api/v1</code> … 使い方と支払いの条件（無料）</li>
-<li><code>{base}/api/v1/search?q=nginx,postgresql</code> … 名前のどれかに関係しそうな件。<code>&amp;min=9</code>、<code>&amp;only=kev</code>、<code>&amp;limit=10</code> で絞れます</li>
-<li><code>{base}/api/v1/cve/CVE番号</code> … 1件の記録</li>
 </ul>
-<p class="fine">支払いが確定したときだけデータを返します。掲載していない番号や誤った指定には、支払いを求めずにエラーを返します。提供後の返金はできません（<a href="tokushoho.html">特定商取引法に基づく表記</a>）。</p>'''
+<p class="fine">バージョン照合の対象は、このサイトに載せている件（CVSS 7.0以上、または悪用確認済み）だけです。「非該当」は「安全」を意味しません。NVD の分析が済んでいない件は「判定できない」と返します。</p>
+<p class="fine">支払いが確定したときだけデータを返します。掲載していない番号や製品、誤った指定には、支払いを求めずにエラーを返します。提供後の返金はできません（<a href="tokushoho.html">特定商取引法に基づく表記</a>）。</p>'''
     ask = (f"{base}/llms.txt を読み、そこに書かれた手順に従って、このプロジェクトに関係する脆弱性があるか調べてください。"
            "依存関係のファイル、Dockerfile、使っているミドルウェアを対象にします。"
            "該当しそうな件は、CVE番号、深刻度、悪用確認の有無、該当すると考えた根拠、取るべき対応を表にまとめてください。"

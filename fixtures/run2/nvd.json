@@ -43,7 +43,9 @@
         "cpeMatch": [
          {
           "vulnerable": true,
-          "criteria": "cpe:2.3:a:demo_networks:demo_gateway_vpn:*:*:*:*:*:*:*:*"
+          "criteria": "cpe:2.3:a:demo_networks:demo_gateway_vpn:*:*:*:*:*:*:*:*",
+          "versionStartIncluding": "5.0",
+          "versionEndExcluding": "5.2.7"
          }
         ]
        }
@@ -101,7 +103,7 @@
         "cpeMatch": [
          {
           "vulnerable": true,
-          "criteria": "cpe:2.3:a:placeholder_tech:placeholder_router:*:*:*:*:*:*:*:*"
+          "criteria": "cpe:2.3:a:placeholder_tech:placeholder_router:2.0.1:*:*:*:*:*:*:*"
          }
         ]
        }
@@ -159,7 +161,8 @@
         "cpeMatch": [
          {
           "vulnerable": true,
-          "criteria": "cpe:2.3:a:sample_inc:samplecms_forms:*:*:*:*:*:*:*:*"
+          "criteria": "cpe:2.3:a:sample_inc:samplecms_forms:*:*:*:*:*:*:*:*",
+          "versionEndExcluding": "2.3.0"
          }
         ]
        }
@@ -214,7 +217,7 @@
         "cpeMatch": [
          {
           "vulnerable": true,
-          "criteria": "cpe:2.3:a:example_soft:example_backup_agent:*:*:*:*:*:*:*:*"
+          "criteria": "cpe:2.3:a:example_soft:example_backup_agent:11.0:*:*:*:*:*:*:*"
          }
         ]
        }
