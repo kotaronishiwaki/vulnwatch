@@ -138,6 +138,14 @@ x402 の一覧（Bazaar。支払えるエージェントがAPIを探す場所）
     curl -X POST https://api.cdp.coinbase.com/platform/v2/x402/validate -H "Content-Type: application/json" \
       -d '{"resource":"https://zeijaku.com/api/v1/search","method":"GET"}'
 
+自分で実際に支払って確かめる: `tools/x402-pay/` に、MetaMask で署名して1回ぶんを支払う試験用のページがあります
+（サイトには公開しない）。MetaMask は `file://` のページでは動かないので、手元で配信して開きます。
+
+    python -m http.server 8765 --bind 127.0.0.1 --directory tools/x402-pay
+
+`http://localhost:8765/` を開き、支払い用のアカウント（受け取り用とは別）をつないで、窓口を選んで支払います。
+USDC 以外、0.1 USDC を超える金額、案内（`/api/v1`）と違う受け取り先を求められたときは、支払いません。
+
 手元で試す: `npx wrangler@4 pages dev public`（リポジトリ直下で実行）で `/api/v1` が動きます。
 試したあとは、できた `.wrangler/` を消してください。
 

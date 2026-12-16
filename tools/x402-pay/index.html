@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 支払いの試験</title>
+<style>
+  body { font-family: system-ui, "Yu Gothic UI", sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #1c2430; line-height: 1.7; }
+  h1 { font-size: 1.3rem; } h2 { font-size: 1.05rem; margin-top: 28px; }
+  .box { border: 1px solid #cfd6e0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; background: #f7f9fc; }
+  label { display: block; margin: 6px 0; }
+  input[type=text] { width: 100%; padding: 8px; font: inherit; box-sizing: border-box; }
+  button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 1px solid #1c2430; background: #1c2430; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.sub { background: #fff; color: #1c2430; }
+  pre { background: #10151d; color: #dfe7f2; padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; font-size: .85rem; max-height: 360px; }
+  .ok { color: #0a7a3d; font-weight: 600; } .ng { color: #b3261e; font-weight: 600; } .fine { color: #5a6676; font-size: .9rem; }
+  table { border-collapse: collapse; } td { padding: 2px 14px 2px 0; vertical-align: top; } td:first-child { color: #5a6676; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>x402 支払いの試験</h1>
+<p>有料API に、MetaMask で署名して1回ぶんを支払い、データを受け取ります。秘密鍵は MetaMask の外に出ません。このページは手元で開くためのもので、サイトには公開しません。</p>
+
+<h2>1. 支払い用のウォレット</h2>
+<div class="box">
+  <button id="connect">MetaMask につなぐ</button>
+  <p id="wallet" class="fine">まだつないでいません。支払いには、受け取り用とは別のアカウントを使ってください。</p>
+</div>
+
+<h2>2. 呼ぶ窓口</h2>
+<div class="box">
+  <div id="presets"></div>
+  <label>URL <input type="text" id="url" spellcheck="false"></label>
+  <button id="ask" class="sub">条件を確かめる（支払いは起きません）</button>
+</div>
+
+<h2>3. 条件の確認と支払い</h2>
+<div class="box">
+  <div id="terms" class="fine">「条件を確かめる」を押すと、ここに金額と受け取り先が出ます。</div>
+  <p><button id="pay" disabled>この内容で支払う</button></p>
+  <p class="fine">押すと MetaMask が開きます。内容（金額、受け取り先）を確かめて、<b>30秒以内に</b>承認してください。時間がかかると期限切れになります（その場合はお金は動かないので、もう一度押してください）。支払ったあとの返金はできません。</p>
+</div>
+
+<h2>結果</h2>
+<div id="result" class="fine">まだありません。</div>
+<pre id="log" hidden></pre>
+
+<script type="module">
+import { KNOWN, b64encode, b64decode, pickRequirement, authorization, typedData, paymentPayload, randomNonce, usdc } from './core.js';
+
+const SITE = 'https://zeijaku.com';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let account = null;      // つないだアカウント
+let expected = null;     // 案内（/api/v1）に書かれた受け取り先
+let pending = null;      // 確かめた条件 { url, required, req }
+
+const log = (title, obj) => { const el = $('log'); el.hidden = false; el.textContent += '— ' + title + '\n' + (typeof obj === 'string' ? obj : JSON.stringify(obj, null, 1)) + '\n\n'; };
+const show = (html, cls) => { $('result').className = cls || ''; $('result').innerHTML = html; };
+
+// 案内から、窓口の例と受け取り先を読む
+(async () => {
+  try {
+    const d = await (await fetch(SITE + '/api/v1')).json();
+    expected = d.payment.payTo;
+    const box = $('presets');
+    for (const e of d.endpoints) {
+      const b = document.createElement('button');
+      b.className = 'sub'; b.style.margin = '0 6px 6px 0'; b.textContent = e.path;
+      b.onclick = () => { $('url').value = e.example; pending = null; $('pay').disabled = true; };
+      box.appendChild(b);
+    }
+    $('url').value = d.endpoints[0].example;
+  } catch (e) { show('案内（' + SITE + '/api/v1）を読めませんでした。有料APIが有効か確かめてください。', 'ng'); }
+})();
+
+async function balance(net, who) {
+  const data = '0x70a08231' + who.slice(2).toLowerCase().padStart(64, '0');
+  const hex = await window.ethereum.request({ method: 'eth_call', params: [{ to: KNOWN[net].usdc, data }, 'latest'] });
+  return usdc(BigInt(hex === '0x' ? '0x0' : hex));
+}
+
+async function useChain(net) {
+  const want = KNOWN[net].chainId;
+  if ((await window.ethereum.request({ method: 'eth_chainId' })) !== want) {
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: want }] });
+  }
+}
+
+$('connect').onclick = async () => {
+  if (!window.ethereum) return show('MetaMask が見つかりません。このページを http://localhost から開いているか、拡張機能が有効かを確かめてください。', 'ng');
+  try {
+    [account] = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    let text = 'つなぎました: <code>' + esc(account) + '</code>';
+    if (expected && account.toLowerCase() === expected.toLowerCase()) text += '<br><span class="ng">これは受け取り先と同じアドレスです。MetaMask で別のアカウントに切り替えてください。</span>';
+    $('wallet').innerHTML = text;
+  } catch (e) { show('つなげませんでした: ' + esc(e.message || e), 'ng'); }
+};
+if (window.ethereum) window.ethereum.on?.('accountsChanged', (a) => { account = a[0] || null; $('wallet').textContent = account ? 'つなぎました: ' + account : 'まだつないでいません。'; });
+
+$('ask').onclick = async () => {
+  pending = null; $('pay').disabled = true;
+  const url = $('url').value.trim();
+  if (!url.startsWith(SITE + '/api/v1/')) return show('URL は ' + SITE + '/api/v1/ で始めてください。', 'ng');
+  try {
+    const res = await fetch(url);
+    if (res.status !== 402) {
+      const body = await res.text();
+      log('支払いなしの応答 ' + res.status, body.slice(0, 1500));
+      return show('この要求は支払いを求められませんでした（応答 ' + res.status + '）。' + (res.status === 200 ? '無料で返る条件です（変化なし、など）。' : '指定を確かめてください。'), res.status === 200 ? 'ok' : 'ng');
+    }
+    const header = res.headers.get('PAYMENT-REQUIRED');
+    const required = header ? b64decode(header) : await res.json();
+    const req = pickRequirement(required, expected);
+    pending = { url, required, req };
+    let bal = '';
+    if (account) { try { await useChain(req.network); bal = await balance(req.network, account); } catch (e) { bal = '（読めませんでした）'; } }
+    $('terms').className = '';
+    $('terms').innerHTML = '<table>' +
+      '<tr><td>金額</td><td><b>' + esc(usdc(req.amount)) + ' USDC</b></td></tr>' +
+      '<tr><td>チェーン</td><td>' + esc(KNOWN[req.network].name) + '</td></tr>' +
+      '<tr><td>受け取り先</td><td><code>' + esc(req.payTo) + '</code>' + (expected ? ' <span class="ok">案内と一致</span>' : '') + '</td></tr>' +
+      '<tr><td>対象</td><td>' + esc(required.resource?.url || url) + '</td></tr>' +
+      (account ? '<tr><td>支払う側の残高</td><td>' + esc(bal) + ' USDC</td></tr>' : '') + '</table>';
+    $('pay').disabled = false;
+    show('条件を確かめました。支払いはまだ起きていません。');
+  } catch (e) { show('条件を確かめられませんでした: ' + esc(e.message || e), 'ng'); }
+};
+
+$('pay').onclick = async () => {
+  if (!pending) return;
+  if (!account) return show('先に MetaMask につないでください。', 'ng');
+  const { url, required, req } = pending;
+  $('pay').disabled = true;
+  try {
+    await useChain(req.network);
+    const auth = authorization(req, account, Math.floor(Date.now() / 1000), randomNonce());
+    show('MetaMask で内容を確かめて、承認してください…');
+    const signature = await window.ethereum.request({ method: 'eth_signTypedData_v4', params: [account, JSON.stringify(typedData(req, auth))] });
+    show('支払いを送っています（確定まで数秒かかります）…');
+    const res = await fetch(url, { headers: { 'PAYMENT-SIGNATURE': b64encode(paymentPayload(required, req, auth, signature)) } });
+    const text = await res.text();
+    const pr = res.headers.get('PAYMENT-RESPONSE');
+    const settled = pr ? b64decode(pr) : null;
+    if (settled) log('支払いの結果（PAYMENT-RESPONSE）', settled);
+    log('応答 ' + res.status, text.slice(0, 3000));
+    if (res.status === 200 && settled?.success) {
+      show('<span class="ok">支払いが確定し、データを受け取りました。</span><br>取引: <a href="' + esc(KNOWN[req.network].explorer + settled.transaction) + '" target="_blank" rel="noopener">' + esc(settled.transaction) + '</a>', '');
+    } else {
+      let why = ''; try { why = JSON.parse(text).error || ''; } catch (e) { /* JSON でなければ、そのまま下に出ている */ }
+      show('支払いは確定しませんでした（応答 ' + res.status + (why ? '、理由: ' + esc(why) : '') + '）。お金は動いていません。' + (/valid_before|expired/i.test(why) ? '期限切れです。「条件を確かめる」からやり直してください。' : ''), 'ng');
+    }
+  } catch (e) {
+    show((e && e.code === 4001) ? '承認が取り消されました。お金は動いていません。' : '失敗しました: ' + esc(e.message || e), 'ng');
+  }
+  pending = null;
+};
+</script>
+</body>
+</html>
