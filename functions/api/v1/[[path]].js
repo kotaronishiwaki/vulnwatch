@@ -332,7 +332,7 @@ export function bazaar(meta, route, cveId, origin) {
   let out;
   if (route === 'cve') {
     input.pathParams = { id: cveId };
-    props.pathParams = { type: 'object', properties: { id: { type: 'string', description: 'CVE id, e.g. CVE-2026-0001' } }, required: ['id'] };
+    props.pathParams = { type: 'object', properties: { id: { type: 'string', description: 'CVE id, e.g. ' + ((ex && ex.id) || 'CVE-2026-0001') } }, required: ['id'] };
     out = ex;
   } else if (route === 'check') {
     const c = checkExample(meta, origin);
@@ -410,7 +410,7 @@ function describe(meta, origin) {
         },
         example: origin + '/api/v1/search?q=nginx,postgresql&min=9',
       },
-      { method: 'GET', path: '/api/v1/cve/{CVE-ID}', paid: true, example: origin + '/api/v1/cve/CVE-2026-0001', note: 'Unknown ids return 404 without charge.' },
+      { method: 'GET', path: '/api/v1/cve/{CVE-ID}', paid: true, example: origin + '/api/v1/cve/' + ((meta.example && meta.example.id) || c.id || 'CVE-2026-0001'), note: 'Unknown ids return 404 without charge.' },
     ],
     free: { guide: origin + '/llms.txt', recent: origin + '/api/recent.md', all: origin + '/api/vulns.jsonl', note: 'The free files do not include affected-version ranges.' },
   };
