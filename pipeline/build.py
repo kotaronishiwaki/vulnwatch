@@ -183,7 +183,7 @@ def legal_page(cfg):
     if paidapi.enabled(cfg):
         t = paidapi.terms(cfg)
         price.append(f'検索API: 1回の取得につき {t["price"]} {t["currency"]}')
-        method.append(f'検索API: {t["currency"]}（ステーブルコイン）。x402 の手順で、取得のたびに支払います')
+        method.append(f'検索API: {t["chain"]} 上の {t["currency"]}（ステーブルコイン）。x402 の手順で、取得のたびに支払います')
         when.append("検索API: 取得のたびに、その場で支払いが確定します")
         deliver.append("検索API: 支払いの確定後、ただちに応答としてデータを返します")
         cancel.append("検索API: データという性質上、提供後の返金やキャンセルはできません。誤った指定や掲載していない番号への要求には、支払いを求めません。"
@@ -500,7 +500,7 @@ def ai_page(base, cfg):
         t = paidapi.terms(cfg)
         paid = f'''
 <h2>エージェント向けの検索API（有料、x402）</h2>
-<p>ファイルを丸ごと取らずに、名前で絞り込んだ結果だけをJSONで受け取れるAPIです。支払いは <a href="https://www.x402.org/" rel="noopener">x402</a>（HTTP 402 を使う、AIエージェント向けの支払いの仕組み）で、1回の取得につき {E(t["price"])} {E(t["currency"])}。登録もAPIキーも要りません。上の無料のデータは、これまでどおり使えます。</p>
+<p>ファイルを丸ごと取らずに、名前で絞り込んだ結果だけをJSONで受け取れるAPIです。支払いは <a href="https://www.x402.org/" rel="noopener">x402</a>（HTTP 402 を使う、AIエージェント向けの支払いの仕組み）で、1回の取得につき {E(t["price"])} {E(t["currency"])}（{E(t["chain"])}）。登録もAPIキーも要りません。上の無料のデータは、これまでどおり使えます。</p>
 <ul class="bullets">
 <li><code>{base}/api/v1</code> … 使い方と支払いの条件（無料）</li>
 <li><code>{base}/api/v1/search?q=nginx,postgresql</code> … 名前のどれかに関係しそうな件。<code>&amp;min=9</code>、<code>&amp;only=kev</code>、<code>&amp;limit=10</code> で絞れます</li>

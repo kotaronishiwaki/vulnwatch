@@ -133,7 +133,7 @@ function describe(meta, origin) {
     generated: meta.generated,
     items: meta.count,
     payment: {
-      protocol: 'x402', x402Version: 2, price: meta.price + ' ' + meta.currency + ' per request',
+      protocol: 'x402', x402Version: 2, price: meta.price + ' ' + meta.currency + ' per request', chain: meta.chain,
       scheme: r.scheme, network: r.network, asset: r.asset, amount: r.amount, payTo: r.payTo,
       note: 'Request without PAYMENT-SIGNATURE returns 402 with the PAYMENT-REQUIRED header. You are charged only for 200 responses.',
     },

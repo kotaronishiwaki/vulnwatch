@@ -77,11 +77,12 @@ def recent_md(cfg, ordered, stamp):
 
 def _paid_note(cfg, base):
     """llms.txt に入れる、有料API（x402）の1行。出していないときは空。"""
-    x = cfg.get("x402") or {}
-    if not (x.get("enabled") and x.get("pay_to")):
+    from . import paidapi  # ここで読む（paidapi がこのファイルの record を使うため）
+    if not paidapi.enabled(cfg):
         return ""
+    t = paidapi.terms(cfg)
     return (f"- 検索API（有料、x402）: `{base}/api/v1/search?q=名前,名前` で、絞り込んだ結果だけをJSONで返す。"
-            f"1回 {x.get('price', '0.01')} {x.get('asset_name', 'USDC')}。x402 で支払える場合だけ使う"
+            f"1回 {t['price']} {t['currency']}（{t['chain']}）。x402 で支払える場合だけ使う"
             f"（使い方と支払いの条件は {base}/api/v1 、無料）。支払えないときは上の無料のファイルを使う\n")
 
 

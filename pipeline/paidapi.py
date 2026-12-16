@@ -25,6 +25,9 @@ def enabled(cfg):
     return bool(x.get("enabled") and x.get("pay_to"))
 
 
+CHAINS = {"eip155:8453": "Base", "eip155:84532": "Base Sepolia（テストネット）"}  # 案内に出すチェーンの名前
+
+
 def terms(cfg):
     """支払いの条件。x402 v2 の PaymentRequirements にそのまま入る値と、facilitator のURL。"""
     x = cfg["x402"]
@@ -33,7 +36,8 @@ def terms(cfg):
         raise ValueError(f'x402.price が不正です: {x.get("price")}')
     return {
         "price": str(x.get("price", "0.01")),
-        "currency": x.get("asset_name", "USDC"),
+        "currency": x.get("asset_symbol", "USDC"),  # 表示用。署名に使う名前（asset_name）とは別（Base の USDC は "USD Coin"）
+        "chain": CHAINS.get(x.get("network", "eip155:84532"), x.get("network", "")),
         "facilitator": x.get("facilitator", "https://x402.org/facilitator").rstrip("/"),
         "requirements": {
             "scheme": "exact",
