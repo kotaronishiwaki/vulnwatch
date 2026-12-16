@@ -125,6 +125,57 @@ async function records(read, picks) {
   return out;
 }
 
+// x402 の一覧（Bazaar）に載せるための説明。402 の応答に付け、相手が支払いに写して facilitator へ届ける。
+// info は呼び方と応答の見本、schema は info の形（JSON Schema）。
+const SERVICE = { serviceName: 'Zeijaku Vulnerability Watch', tags: ['security', 'vulnerability', 'cve', 'kev', 'cvss'] };
+const ABOUT = {
+  search: 'Search high-severity (CVSS 7.0+) and actively exploited (CISA KEV) vulnerabilities by product, vendor or library name. ' +
+    'Returns CVE records with CVSS, EPSS, KEV status, affected products, the official English description and a Japanese summary. ' +
+    'Data comes from NVD, CISA KEV, JVN iPedia and EPSS and is updated hourly.',
+  cve: 'Look up one vulnerability by CVE id. Returns the CVSS score and vector, EPSS, CISA KEV status, affected products, ' +
+    'update history, the official English description and a Japanese summary. Covers CVEs with CVSS 7.0+ or confirmed exploitation; ' +
+    'unknown ids return 404 without charge.',
+};
+
+export function bazaar(meta, cveId) {
+  const ex = meta.example || null;
+  const str = { type: 'string' };
+  const input = { type: 'http', method: 'GET' };
+  const props = { type: { type: 'string', const: 'http' }, method: { type: 'string', enum: ['GET'] } };
+  let out;
+  if (cveId) {
+    input.pathParams = { id: cveId };
+    props.pathParams = { type: 'object', properties: { id: { type: 'string', description: 'CVE id, e.g. CVE-2026-0001' } }, required: ['id'] };
+    out = ex;
+  } else {
+    input.queryParams = { q: 'nginx,postgresql', min: '9', limit: '5' };
+    props.queryParams = {
+      type: 'object',
+      properties: {
+        q: { ...str, description: 'Comma-separated names (product, vendor, library or CVE id); matches any. Omit to list the newest.' },
+        min: { ...str, description: 'Minimum CVSS score, 0-10. Exploited items are always included.' },
+        only: { ...str, enum: ['kev'], description: 'Return only items with confirmed exploitation.' },
+        limit: { ...str, description: 'Number of items, 1-' + MAX_LIMIT + ' (default 10).' },
+      },
+    };
+    out = ex && { generated: meta.generated, query: { q: ['nginx', 'postgresql'], min: 9, only: null, limit: 5 }, count: 1, items: [ex] };
+  }
+  const ext = {
+    info: { input, ...(out ? { output: { type: 'json', example: out } } : {}) },
+    schema: {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      type: 'object',
+      properties: {
+        input: { type: 'object', properties: props, required: ['type', 'method'], additionalProperties: false },
+        output: { type: 'object', properties: { type: { type: 'string' }, example: { type: 'object' } }, required: ['type'] },
+      },
+      required: ['input'],
+    },
+  };
+  if (cveId) ext.routeTemplate = '/api/v1/cve/:id';
+  return ext;
+}
+
 function describe(meta, origin) {
   const r = meta.requirements;
   return {
@@ -192,6 +243,8 @@ async function facilitator(meta, env, path, payload, requirements) {
       signal: AbortSignal.timeout(25000),
     });
     const body = await res.json().catch(() => null);
+    const extRes = res.headers.get('EXTENSION-RESPONSES');  // 一覧（Bazaar）への登録の結果など。買い手には渡さない
+    if (extRes) { try { console.log('x402 extensions', path, JSON.stringify(unb64(extRes))); } catch (e) { /* 読めなくても支払いには関係ない */ } }
     if (body && typeof body === 'object' && ('isValid' in body || 'success' in body)) return body;
     // 認証の失敗など、検証・確定の結果ではない応答。原因が分かるよう、相手の説明を短く添える
     const why = body && typeof body === 'object' ? String(body.errorMessage || body.message || body.error || body.errorType || '').slice(0, 200) : '';
@@ -247,8 +300,14 @@ export async function onRequest({ request, env }) {
   const required = (error, extra) => {
     const body = {
       x402Version: 2, error,
-      resource: { url: url.toString(), description: cve ? 'Vulnerability record for one CVE' : 'Vulnerability search', mimeType: 'application/json' },
+      // url には問い合わせの部分（?q=…）を入れない（一覧では、道筋ごとに1つの資源として扱われる）
+      resource: {
+        url: url.origin + (cve ? '/api/v1/cve/' + cve[1].toUpperCase() : '/api/v1/search'),
+        description: cve ? ABOUT.cve : ABOUT.search, mimeType: 'application/json',
+        ...SERVICE, iconUrl: url.origin + '/static/icon-192.png',
+      },
       accepts: [requirements],
+      extensions: { bazaar: bazaar(meta, cve ? cve[1].toUpperCase() : null) },
     };
     return json(402, body, { 'PAYMENT-REQUIRED': b64(body), ...extra });
   };

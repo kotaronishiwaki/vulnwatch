@@ -51,6 +51,16 @@ def terms(cfg):
     }
 
 
+def example(cfg, it):
+    """x402 の一覧（Bazaar）に見せる応答の見本。実際の1件を、長い項目だけ短くしたもの。
+    402 の応答（ヘッダーにも入る）に毎回付くので、小さくしておく。"""
+    r = record(cfg, it)
+    cut = lambda s, n: s if len(s) <= n else s[:n] + "…"
+    r["summary_ja"], r["description_en"] = cut(r["summary_ja"], 80), cut(r["description_en"], 200)
+    r["updates"], r["refs"], r["products"] = r["updates"][:1], r["refs"][:1], r["products"][:2]
+    return r
+
+
 def _hay(it):
     f = it["facts"]
     prods = " ".join(names.search_text(p) for p in (f.get("products") or [])[:8])
@@ -86,5 +96,8 @@ def write(out, cfg, ordered, now):
     w("index.txt", "\n".join(lines) + "\n")
     w("meta.json", json.dumps({
         "site": cfg["site_name"], "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "count": len(picked), **terms(cfg)}, ensure_ascii=False))
+        "count": len(picked), **terms(cfg),
+        # 見本には、悪用確認済みでスコアのある件を使う（悪用確認済みの件は索引から外れない）
+        "example": example(cfg, next((i for i in picked if i["facts"].get("kev") and i["facts"].get("cvss")), picked[0])) if picked else None,
+    }, ensure_ascii=False))
     return len(picked)

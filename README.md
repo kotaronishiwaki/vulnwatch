@@ -115,6 +115,14 @@ CDP は Base Sepolia にも対応しているので、テストネットのま�
 料金は毎月1,000件まで無料、以降は1件 $0.001。認証の要らない facilitator ならURLの変更だけで動きます。
 有料で提供を始める前に、`legal` に事業者の情報を入れてください（上の「収益の設定」を参照）。
 
+x402 の一覧（Bazaar。支払えるエージェントがAPIを探す場所）に載せるための説明も、402 の応答に付けています
+（`extensions.bazaar`。呼び方、応答の見本、サービス名、タグ、アイコン）。載るのは、CDP の facilitator 経由で
+実際の支払いが1回確定したあとで、道筋（`/api/v1/search` と `/api/v1/cve/:id`）ごとに1回ずつ要ります。
+30日間支払いが無いと一覧から外れます。応答の形は、CDP の検査の窓口で確かめられます（APIキー不要）:
+
+    curl -X POST https://api.cdp.coinbase.com/platform/v2/x402/validate -H "Content-Type: application/json" \
+      -d '{"resource":"https://zeijaku.com/api/v1/search","method":"GET"}'
+
 手元で試す: `npx wrangler@4 pages dev public`（リポジトリ直下で実行）で `/api/v1` が動きます。
 試したあとは、できた `.wrangler/` を消してください。
 
