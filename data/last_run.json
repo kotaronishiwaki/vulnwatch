@@ -1,44 +1,46 @@
 {
- "at": "2026-12-16T05:13:26Z",
+ "at": "2026-12-16T06:20:30Z",
  "events": [
   {
-   "cve": "CVE-2026-134907",
+   "cve": "CVE-2022-26704",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-135648",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-137055",
+   "cve": "CVE-2022-26771",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-144219",
+   "cve": "CVE-2022-32793",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-145201",
-   "kind": "new",
-   "changes": [],
-   "major": true
+   "cve": "CVE-2026-141914",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 8.4（重要）が付与されました。"
+   ],
+   "major": false
   },
   {
-   "cve": "CVE-2026-151446",
+   "cve": "CVE-2026-147604",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-151679",
+   "cve": "CVE-2026-151749",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-151959",
    "kind": "new",
    "changes": [],
    "major": false
