@@ -219,6 +219,59 @@ def legal_page(cfg):
             + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</table></div>")
 
 
+def privacy_page(cfg):
+    """プライバシーポリシー。書くのは、実際に動いているものだけ（有料API、メール通知、広告は、出しているときだけ項目が入る）。
+    仕組みを変えたとき（保存するものを増やす、計測や広告を足すなど）は、ここも直す。"""
+    lg = cfg.get("legal") or {}
+    base = cfg["site_url"].rstrip("/")
+    parts = [f'''<h1>プライバシーポリシー</h1>
+<p>{E(cfg["site_name"])}（{E(base)}）が、利用者の情報をどう扱うかを説明します。このサイトには会員登録もログインもなく、氏名やメールアドレスなどの個人情報を入力する場所はありません。</p>
+<h2>閲覧の記録</h2>
+<ul class="bullets">
+<li>サイトの配信には Cloudflare を使っています。配信の過程で、IPアドレスやブラウザの種類などの接続の情報を Cloudflare が受け取り、同社の方針に従って処理します。</li>
+<li>閲覧数の把握には Cloudflare Web Analytics を使っています。Cookie を使わず、利用者を個別に追跡しない方式で、運営者が見られるのは、ページごとの閲覧数や参照元などの集計だけです。</li>
+<li>運営者は、これらの情報を個人の特定に使いません。</li>
+</ul>
+<h2>ブラウザに保存するもの</h2>
+<p>「自分の製品」に登録した名前は、お使いのブラウザの中（localStorage）にだけ保存します。サーバーには送らず、ブラウザのデータを消すと登録も消えます。このサイト自身は Cookie を使いません。</p>
+<h2>名前で絞ったRSS（/feed）</h2>
+<p>登録した製品名はURLに含まれてサーバーに届きます。応答を作るためだけに使い、記録として保存しません（同じ条件の応答を、15分間だけ作り置きします）。</p>
+<h2>AI向けの窓口（MCP サーバー /mcp、llms.txt、api/ のファイル）</h2>
+<ul class="bullets">
+<li>MCP サーバーは認証なしで使えます。受け取るのは、AIの道具が送る検索の名前、CVE番号、絞り込みの条件だけで、応答を作るためだけに使い、保存しません。</li>
+<li>利用者とAIの会話の内容、利用者のファイル、利用者のアカウントの情報は受け取りません。</li>
+<li>返すのは、このサイトに掲載している公開の脆弱性情報だけです。</li>
+</ul>''']
+    if paidapi.enabled(cfg):
+        t = paidapi.terms(cfg)
+        host = t["facilitator"].split("//")[-1].split("/")[0]
+        who = "Coinbase Developer Platform" if host.endswith("cdp.coinbase.com") else host
+        parts.append(f'''<h2>エージェント向けの有料API（/api/v1）</h2>
+<ul class="bullets">
+<li>支払いは {E(t["chain"])} 上の {E(t["currency"])} で行われます。支払いに使われたウォレットのアドレスと取引の内容は、ブロックチェーンの性質上、誰でも見られる形で記録されます。</li>
+<li>支払いの検証と確定は、外部の事業者（{E(who)}）に任せています。そのために、支払いの署名と条件を同社へ送ります。</li>
+<li>運営者は、利用者の秘密鍵を受け取りません。検索の内容や支払いの情報を、サイトの側で保存しません。</li>
+</ul>''')
+    if alerts_on(cfg):
+        parts.append('''<h2>メール通知</h2>
+<p>申し込みのときに受け取るメールアドレスと製品名は、通知を送るためだけに使います。決済は Stripe が行い、クレジットカードの情報は運営者に届きません。</p>''')
+    if cfg.get("ads", {}).get("adsense_client"):
+        parts.append('''<h2>広告</h2>
+<p>広告の配信に Google AdSense を使っています。Google などの第三者の配信事業者が、Cookie を使って、利用者の過去の閲覧に基づく広告を出すことがあります。Google の広告設定のページで、この広告を無効にできます。</p>''')
+    contact = (f'<p>このページの内容についての問い合わせは、{E(lg.get("seller") or cfg["site_name"])}（<a href="mailto:{E(lg["email"])}">{E(lg["email"])}</a>）へお願いします。</p>'
+               if lg.get("email") else "")
+    parts.append(f'''<h2>第三者への提供</h2>
+<p>運営者は、利用者の情報を販売しません。上に書いた事業者による処理を除き、法令に基づく場合のほかは第三者に提供しません。</p>
+<h2>外部のサイト</h2>
+<p>記事からリンクしている外部のサイト（NVD、CISA、JVN、開発元の案内など）での情報の扱いは、それぞれのサイトの方針によります。</p>
+<h2>変更と問い合わせ</h2>
+<p>仕組みを変えたときは、このページを書き換えます。</p>
+{contact}
+<h2 lang="en">English summary</h2>
+<p lang="en">This site has no accounts and does not ask for personal information. The MCP server ({E(base)}/mcp) requires no authentication and receives only the tool arguments (search names, CVE ids and filters); they are used to build the response and are not stored. It does not receive conversation content, files or account data, and it returns only public vulnerability information. The site is served through Cloudflare, which processes connection data such as IP addresses, and uses Cloudflare Web Analytics, which is cookieless and reports only aggregate counts. We do not sell or share user data.</p>''')
+    return "\n".join(parts)
+
+
 def alert_cta(cfg, pre, product=None):
     if not alerts_on(cfg):
         return ""
@@ -282,7 +335,7 @@ def page(cfg, pre, title, body, desc="", canonical="", og="", jsonld="", extra_h
 </main>
 <footer class="foot"><div class="wrap">
 <p>{E(cfg.get("tagline", ""))}</p>
-<p><a href="{pre}about.html">編集方針と出典</a>{f'<a href="{pre}support.html">スポンサー</a>' if cfg.get("sponsor", {}).get("enabled") else ""}{f'<a href="{pre}tokushoho.html">特定商取引法に基づく表記</a>' if selling(cfg) else ""}<a href="{pre}feed.xml">RSS</a><a href="{pre}llms.txt">llms.txt</a></p>
+<p><a href="{pre}about.html">編集方針と出典</a>{f'<a href="{pre}support.html">スポンサー</a>' if cfg.get("sponsor", {}).get("enabled") else ""}{f'<a href="{pre}tokushoho.html">特定商取引法に基づく表記</a>' if selling(cfg) else ""}<a href="{pre}privacy.html">プライバシーポリシー</a><a href="{pre}feed.xml">RSS</a><a href="{pre}llms.txt">llms.txt</a></p>
 <p class="fine">要約は公開情報をもとに自動生成しています。対応の判断は必ず出典の原文で確認してください。</p>
 </div></footer>
 <script src="{pre}static/app.js" defer></script>
@@ -881,6 +934,8 @@ def build(root, out, cfg, items, now):
             print("[warn] 有料のものを出していますが、特定商取引法に基づく表記の事業者名かメールアドレスが空です（config の legal）")
         w("tokushoho.html", page(cfg, "", "特定商取引法に基づく表記", legal_page(cfg),
                                  "特定商取引法に基づく表記。", "tokushoho.html"))
+    w("privacy.html", page(cfg, "", "プライバシーポリシー", privacy_page(cfg),
+                           "利用者の情報の扱い。閲覧の記録、ブラウザに保存するもの、AI向けの窓口（MCP）で受け取るもの。", "privacy.html"))
     w("about.html", page(cfg, "", "編集方針と出典", '''<h1>編集方針と出典</h1>
 <h2>情報の出どころ</h2><p>記事は、次の公開情報だけをもとに作っています。他のニュースサイトの記事は材料にしていません。</p>
 <ul class="bullets"><li>NVD（米国立標準技術研究所の脆弱性データベース）</li><li>CISA KEV（米サイバーセキュリティ庁による、悪用が確認された脆弱性の一覧）</li><li>JVN iPedia（IPAとJPCERT/CCが運営する脆弱性対策情報データベース）</li><li>FIRST EPSS（悪用される確率の推定値）</li></ul>
@@ -934,7 +989,7 @@ def build(root, out, cfg, items, now):
 
     # サイトマップ。更新日時を付けて、検索エンジンが変わったページから見に来られるようにする
     urls = [(f"{base}/", stamp), (f"{base}/products", stamp), (f"{base}/insights", stamp),
-            (f"{base}/ai", ""), (f"{base}/search", ""), (f"{base}/about", "")]
+            (f"{base}/ai", ""), (f"{base}/search", ""), (f"{base}/about", ""), (f"{base}/privacy", "")]
     urls += [(f'{base}/v/{i["id"]}', i["updated"]) for i in ordered]
     urls += [(f"{base}/p/{sl}", max(i["updated"] for i in v["items"])) for sl, v in prod.items()]
     urls += [(f"{base}/d/{d}", max(i["updated"] for i in days[d])) for d in dkeys]

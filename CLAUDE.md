@@ -16,6 +16,7 @@
 - `functions/` は Cloudflare Pages Functions（公開時に wrangler がリポジトリ直下から読む）。無料枠は1回の処理時間が短いので、`feed-index.txt` を大きくしない（`filters.max_feed`）。
 - 有料API（x402、`functions/api/v1/[[path]].js`）のデータは `pipeline/paidapi.py` が `api/v1/` に作る。`/api/v1/` 以下は Functions が先に受けるので外から直接は取れないが、関数の公開に失敗すると丸見えになるので、公開後に `/api/v1/index.txt` が 404 になることを確かめる。索引（`index.txt`、`affected.txt`）を大きくしない（`x402.max_items`）。支払いの検証と確定は facilitator に任せ、確定（`/settle`）が成功する前にデータを返さない。影響するバージョンの範囲（`facts.affected`）は有料だけの価値なので、無料のデータ（`aifeed.py`）に入れない。
 - MCP サーバー（`functions/mcp.js`、`POST /mcp`）は無料で、有料APIと同じ索引（`api/v1/`）を読む。`x402.enabled` を false にすると、ここも「データがありません」と答える。返す記録からは `affected` を必ず外す（`free()`）。道具を足すときも、バージョン照合と変化の取得（有料だけの価値）は入れない。
+- プライバシーポリシー（`privacy.html`、`build.privacy_page()`）には、実際に動いているものだけを書く。保存するものを増やす、計測や広告を足す、メール通知を始めるなど、利用者の情報の扱いが変わる変更をするときは、このページも直す（有料API、メール通知、広告の項目は、有効なときだけ出る）。
 - スライドと共有用画像の背景は `assets/bg/種類.jpg` があればそれを使い、無ければ `pipeline/thumb.py` が模様を描く（置き方は `assets/bg/README.md`）。画像に文字は入れない。実行のたびに画像生成のAPIを呼ばない。
 - AI要約は `pipeline/summarize.py` の `verify()` で数値照合を通ったものだけ載せる。この照合を弱めない。
 - 開発元と製品名の表記は `pipeline/names.py` の表で直す（CPEの識別子 `apple:macos` → `Apple macOS`）。表記がおかしい製品を見つけたら表に足す。保存済みの件にも次の実行で反映される。製品ページのURL、アイコンの種類は識別子（`cpe_vendor` / `cpe_product`）から作るので、表記を直してもURLは変わらない。
