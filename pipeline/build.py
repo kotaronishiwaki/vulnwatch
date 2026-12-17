@@ -563,6 +563,33 @@ def ai_page(base, cfg):
 </ul>
 <p class="fine">バージョン照合の対象は、このサイトに載せている件（CVSS 7.0以上、または悪用確認済み）だけです。「非該当」は「安全」を意味しません。NVD の分析が済んでいない件は「判定できない」と返します。</p>
 <p class="fine">支払いが確定したときだけデータを返します。掲載していない番号や製品、誤った指定には、支払いを求めずにエラーを返します。提供後の返金はできません（<a href="tokushoho.html">特定商取引法に基づく表記</a>）。</p>'''
+    mcp = ""
+    if paidapi.enabled(cfg):  # MCP サーバー（functions/mcp.js）は有料APIと同じ索引を読むので、それがあるときだけ案内する
+        mcp = f'''
+<h2 id="mcp">MCP サーバー（無料）</h2>
+<p>MCP（AIの道具に外部のデータをつなぐ仕組み）に対応した Claude、Cursor などから、このサイトのデータを直接調べられます。無料で、登録もログインも要りません。</p>
+<ul class="bullets">
+<li>接続先: <code>{base}/mcp</code>（Streamable HTTP、認証なし）</li>
+<li>Claude（Web、デスクトップ）: 設定の「コネクタ」で「カスタムコネクタを追加」を選び、上のURLを入れます</li>
+<li>Claude Code: <code>claude mcp add --transport http zeijaku {base}/mcp</code></li>
+<li>Cursor など: MCP サーバーの設定に、種類を HTTP として上のURLを登録します</li>
+</ul>
+<p>使える道具は2つで、どちらも読むだけです。</p>
+<ul class="bullets">
+<li><code>search_vulnerabilities</code> … 製品、開発元、ライブラリの名前で探します（<code>query</code>。カンマ区切りで複数、省くと新しい順）。<code>min_cvss</code>（CVSSの下限）、<code>exploited_only</code>（悪用確認済みだけ）、<code>limit</code>（1〜25件、既定10件）で絞れます</li>
+<li><code>get_vulnerability</code> … CVE番号（<code>cve_id</code>）で1件を返します。掲載していない番号には「掲載なし」と答えます</li>
+</ul>
+<p>頼み方の例: 「nginx と PostgreSQL に、悪用が確認されている脆弱性はある？」「CVE-2026-0001 の深刻度と対応を教えて」「この1週間に出た、CVSS 9 以上の脆弱性を挙げて」</p>
+<p class="fine">返すのは、CVSS、EPSS、悪用確認の有無、製品名、公式の説明（英語の原文）、日本語の要約、出典へのリンクです。名前の部分一致で探すので、関係のない件が混ざることがあります。受け取った検索の内容は保存しません（<a href="privacy.html">プライバシーポリシー</a>）。</p>
+<div lang="en">
+<h3>MCP server (English)</h3>
+<p>Endpoint: <code>{base}/mcp</code> (Streamable HTTP, no authentication, free). In Claude, open Settings, Connectors, Add custom connector, and enter the URL. In Claude Code, run <code>claude mcp add --transport http zeijaku {base}/mcp</code>.</p>
+<ul class="bullets">
+<li><code>search_vulnerabilities</code>: search by product, vendor or library name (<code>query</code>, comma-separated; omit it to list the newest). Optional <code>min_cvss</code>, <code>exploited_only</code> and <code>limit</code> (1-25, default 10).</li>
+<li><code>get_vulnerability</code>: look up one item by CVE id (<code>cve_id</code>).</li>
+</ul>
+<p>Both tools are read-only and return public data: CVSS, EPSS, CISA KEV status, product names, the official English description, a Japanese summary and links to primary sources. Coverage is limited to CVEs with CVSS 7.0+ or confirmed exploitation, so no hit does not mean no vulnerability. Example prompts: "Are there actively exploited vulnerabilities in nginx or PostgreSQL?", "Summarize CVE-2026-0001 and what to do about it", "List this week's vulnerabilities with CVSS 9 or higher".</p>
+</div>'''
     ask = (f"{base}/llms.txt を読み、そこに書かれた手順に従って、このプロジェクトに関係する脆弱性があるか調べてください。"
            "依存関係のファイル、Dockerfile、使っているミドルウェアを対象にします。"
            "該当しそうな件は、CVE番号、深刻度、悪用確認の有無、該当すると考えた根拠、取るべき対応を表にまとめてください。"
@@ -593,7 +620,7 @@ def ai_page(base, cfg):
 <li><a href="api/recent.md">api/recent.md</a> … 悪用確認済みの件と新しい{aifeed.RECENT}件の、1件1行の一覧</li>
 <li><a href="feed.xml">RSS</a> … 新着と追記。製品ごとのRSSは<a href="products.html">製品別の一覧</a>から</li>
 </ul>
-<p>データは1時間ごとに更新します。登録なしで、個人・業務を問わず読み込んで使えます。</p>{paid}
+<p>データは1時間ごとに更新します。登録なしで、個人・業務を問わず読み込んで使えます。</p>{mcp}{paid}
 <h2>知っておいてほしいこと</h2>
 <ul class="bullets">
 <li>載っているのは、深刻度が高い件（CVSS 7.0以上）と、実際に悪用が確認された件だけです。「該当なし」は「安全」を意味しません。</li>

@@ -9,6 +9,7 @@
 // データは有料API（functions/api/v1/[[path]].js）と同じ索引（pipeline/paidapi.py が作る api/v1/）を読む。
 // そのため、config.json の x402.enabled を false にすると、ここも「データがありません」と答える。
 // 影響するバージョンの範囲（affected）は有料だけの価値なので、ここでは必ず外して返す。
+// 道具の説明、結果、接続時の説明（instructions）には、有料APIなどの案内を入れない（Claude のディレクトリの審査で宣伝と見なされるため）。
 // 無料枠は1回の処理時間が短いので、索引は文字列の検索だけで照合する（有料APIの search / locate をそのまま使う）。
 
 import { parseWords } from './feed.js';
@@ -69,8 +70,7 @@ function instructions(origin) {
     'Use search_vulnerabilities with the names of the software in use, then confirm each hit against description_en (affected versions are usually stated there). ' +
     'Report exploited items first, then by CVSS score, and link both the article (url) and the primary sources (sources). ' +
     'Do not state "affected" or "not affected" by guesswork; say it needs checking when the description is not conclusive. ' +
-    'Japanese summaries are machine-generated. ' +
-    'Machine-readable affected-version ranges and version checks (name@version) are not included here; they are offered by the paid HTTP API (x402): ' + origin + '/api/v1';
+    'Japanese summaries are machine-generated.';
 }
 
 // 道具の結果。本体は JSON の文にして返す。
@@ -88,7 +88,6 @@ function free(rec) {
 export async function callTool(name, args, read, origin) {
   if (name !== 'search_vulnerabilities' && name !== 'get_vulnerability') return null;
   const a = args && typeof args === 'object' && !Array.isArray(args) ? args : {};
-  const paid = 'Affected-version ranges and version checks are available from the paid API (x402): ' + origin + '/api/v1';
 
   if (name === 'get_vulnerability') {
     const id = String(a.cve_id || '').trim().toUpperCase();
@@ -98,7 +97,7 @@ export async function callTool(name, args, read, origin) {
     const hit = locate(index, id);
     const rec = hit ? (await records(read, [hit]))[0] : null;
     if (!rec) return result({ id, listed: false, note: 'Not listed. Only vulnerabilities with CVSS 7.0+ or confirmed exploitation are listed. See https://nvd.nist.gov/vuln/detail/' + id });
-    return result({ listed: true, item: free(rec), note: paid });
+    return result({ listed: true, item: free(rec) });
   }
 
   if (a.query !== undefined && typeof a.query !== 'string') return failed('query must be a string of comma-separated names');
@@ -115,7 +114,7 @@ export async function callTool(name, args, read, origin) {
   return result({
     query: { names: words, min_cvss: min, exploited_only: onlyKev, limit },
     count: items.length, items,
-    note: 'Matched by name as substrings; confirm each hit against description_en. No hit does not mean no vulnerability. ' + paid,
+    note: 'Matched by name as substrings; confirm each hit against description_en. No hit does not mean no vulnerability.',
   });
 }
 
