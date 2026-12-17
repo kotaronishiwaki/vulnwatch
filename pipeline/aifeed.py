@@ -90,6 +90,15 @@ def _paid_note(cfg, base):
             f"  - 検索: `{base}/api/v1/search?q=名前,名前` 。絞り込んだ結果だけをJSONで返す\n")
 
 
+def _mcp_note(cfg, base):
+    """llms.txt に入れる、MCP サーバー（functions/mcp.js）の1行。有料APIと同じ索引を読むので、それが無いときは空。"""
+    from . import paidapi
+    if not paidapi.enabled(cfg):
+        return ""
+    return (f"- MCP サーバー（無料）: `{base}/mcp`（Streamable HTTP、認証なし）。MCP に対応した道具に登録すると、"
+            "`search_vulnerabilities`（名前で検索）と `get_vulnerability`（CVE番号で1件）が使える。返す項目は下の vulns.jsonl と同じ\n")
+
+
 def llms_txt(cfg, n_all, n_feed, stamp):
     base = cfg["site_url"].rstrip("/")
     min_cvss = cfg.get("filters", {}).get("min_cvss", 7.0)
@@ -108,7 +117,7 @@ def llms_txt(cfg, n_all, n_feed, stamp):
 - 名前で絞ったRSS: `{base}/feed?watch=名前,名前`（例: `{base}/feed?watch=nginx,postgresql`）。`&min=9` でCVSS 9.0以上、`&only=kev` で悪用確認済みだけに絞れる。利用者が継続して受け取りたいときに案内する
 - 各件のページ: `{base}/v/<CVE番号>`（例: `{base}/v/CVE-2026-0001` の形）。古い件はページを外すことがあり、その場合は404になる
 - 製品別のページとRSS: [製品別の一覧]({base}/products) からたどれる
-{_paid_note(cfg, base)}
+{_mcp_note(cfg, base)}{_paid_note(cfg, base)}
 ### vulns.jsonl の項目
 
 - `id`: CVE番号 / `url`: このサイトの記事

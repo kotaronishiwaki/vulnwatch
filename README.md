@@ -25,6 +25,7 @@
 | `pipeline/affected.py` | 保存済みの件に、影響するバージョンの範囲（NVD）を少しずつ足す |
 | `pipeline/paidapi.py` | AIエージェント向けの有料API（x402）が読むデータ（`api/v1/meta.json`、`index.txt`、`affected.txt`、`d/番号.jsonl`） |
 | `functions/api/v1/[[path]].js` | 有料API（バージョン照合、変化の取得、検索、1件の記録）。x402 v2 で支払いを受けてからJSONを返す |
+| `functions/mcp.js` | MCP サーバー（`POST /mcp`、Streamable HTTP、無料・認証なし）。道具は `search_vulnerabilities` と `get_vulnerability`。有料APIと同じ索引を読み、バージョンの範囲は外して返す |
 | `config.json` | サイト名、掲載基準、広告、紹介リンク、決済リンク |
 | `.github/workflows/update.yml` | 毎時の自動実行と公開 |
 

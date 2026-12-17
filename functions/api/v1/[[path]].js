@@ -115,7 +115,7 @@ export function locate(index, id) {
 }
 
 // 選んだ件の記録を、分割ファイルから取り出す（順番は picks のまま）
-async function records(read, picks) {
+export async function records(read, picks) {
   const shards = new Map();
   for (const [, n] of picks) if (!shards.has(n)) shards.set(n, read('d/' + n + '.jsonl'));
   const out = [];
