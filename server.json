@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.zeijaku/vulnerability-watch",
+  "title": "Zeijaku Vulnerability Watch",
+  "description": "High-severity and exploited CVEs (CVSS 7.0+, CISA KEV) with Japanese summaries. Updated hourly.",
+  "version": "1.0.0",
+  "websiteUrl": "https://zeijaku.com/ai",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://zeijaku.com/mcp" }
+  ]
+}
