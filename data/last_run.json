@@ -1,188 +1,80 @@
 {
- "at": "2026-12-18T20:12:22Z",
+ "at": "2026-12-18T21:11:18Z",
  "events": [
   {
-   "cve": "CVE-2026-102528",
+   "cve": "CVE-2026-104615",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-130209",
-   "kind": "update",
-   "changes": [
-    "CVSSスコアが 7.5 から 8.1（重要）に変更されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-130210",
-   "kind": "update",
-   "changes": [
-    "CVSSスコアが 7.5 から 8.1（重要）に変更されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-136456",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-138349",
+   "cve": "CVE-2026-140174",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-138350",
+   "cve": "CVE-2026-144415",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-144838",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-138351",
+   "cve": "CVE-2026-148701",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-140173",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-146652",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-146857",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-146859",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-146868",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-146879",
+   "cve": "CVE-2026-155221",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-146888",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-149217",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-149359",
+   "cve": "CVE-2026-155794",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-150246",
-   "kind": "update",
-   "changes": [
-    "参考情報が 1 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151697",
+   "cve": "CVE-2026-155795",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-152070",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2027-01-01 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-152079",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2027-01-01 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-155111",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-155112",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-155117",
-   "kind": "update",
-   "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-81183",
+   "cve": "CVE-2026-155808",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-81184",
+   "cve": "CVE-2026-155809",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-85752",
+   "cve": "CVE-2026-29019",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-93407",
+   "cve": "CVE-2026-32855",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-32858",
    "kind": "new",
    "changes": [],
    "major": false
