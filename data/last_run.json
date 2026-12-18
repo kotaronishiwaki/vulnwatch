@@ -1,22 +1,14 @@
 {
- "at": "2026-12-18T19:11:21Z",
+ "at": "2026-12-18T20:12:22Z",
  "events": [
   {
-   "cve": "CVE-2026-102526",
+   "cve": "CVE-2026-102528",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-129213",
-   "kind": "update",
-   "changes": [
-    "CVSSスコアが 8.1 から 9.8（緊急）に変更されました。"
-   ],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-130104",
+   "cve": "CVE-2026-130209",
    "kind": "update",
    "changes": [
     "CVSSスコアが 7.5 から 8.1（重要）に変更されました。"
@@ -24,7 +16,7 @@
    "major": false
   },
   {
-   "cve": "CVE-2026-130112",
+   "cve": "CVE-2026-130210",
    "kind": "update",
    "changes": [
     "CVSSスコアが 7.5 から 8.1（重要）に変更されました。"
@@ -32,77 +24,165 @@
    "major": false
   },
   {
-   "cve": "CVE-2026-130214",
-   "kind": "update",
-   "changes": [
-    "CVSSスコアが 7.5 から 8.1（重要）に変更されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-133146",
-   "kind": "update",
-   "changes": [
-    "公式の説明文が更新されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-137003",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-151077",
+   "cve": "CVE-2026-136456",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-151078",
+   "cve": "CVE-2026-138349",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138350",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-138351",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-151079",
+   "cve": "CVE-2026-140173",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-151080",
+   "cve": "CVE-2026-146652",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-151081",
+   "cve": "CVE-2026-146857",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-146859",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-146868",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-146879",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-146888",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-149217",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-149359",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-151082",
+   "cve": "CVE-2026-150246",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-151697",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-152331",
+   "cve": "CVE-2026-152070",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2027-01-01 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2027-01-01 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-155111",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-155112",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-155117",
+   "kind": "update",
+   "changes": [
+    "CISAが実際の攻撃での悪用を確認しました（2026-12-18 にKEVへ追加）。米政府機関の対応期限は 2026-12-21 です。"
+   ],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-81183",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-152337",
+   "cve": "CVE-2026-81184",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-155266",
+   "cve": "CVE-2026-85752",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-93407",
    "kind": "new",
    "changes": [],
    "major": false
