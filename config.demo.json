@@ -68,7 +68,8 @@
     "asset_version": "2",
     "asset_decimals": 6,
     "facilitator": "https://x402.org/facilitator",
-    "max_items": 5000
+    "max_items": 5000,
+    "log_calls": true
   },
   "legal": {
     "seller": "（例）サンプル商店",

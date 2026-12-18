@@ -164,6 +164,8 @@ def write(out, cfg, ordered, now):
         "count": len(picked), **terms(cfg),
         # バージョンの範囲を NVD で見た件数（残りは、保存済みの件を取り直している途中）
         "with_ranges": sum(1 for i in picked if i.get("affected_at")),
+        # 支払いが確定した呼び出しを関数が記録するか（Cloudflare に KV の結び付け PAID_LOG があるときだけ残る）
+        "log": bool(cfg["x402"].get("log_calls")),
         "example_check": example_check(placed),
         # 見本には、悪用確認済みでスコアのある件を使う（悪用確認済みの件は索引から外れない）
         "example": example(cfg, next((i for i in picked if i["facts"].get("kev") and i["facts"].get("cvss")), picked[0])) if picked else None,

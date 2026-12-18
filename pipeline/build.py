@@ -246,11 +246,16 @@ def privacy_page(cfg):
         t = paidapi.terms(cfg)
         host = t["facilitator"].split("//")[-1].split("/")[0]
         who = "Coinbase Developer Platform" if host.endswith("cdp.coinbase.com") else host
+        kept = ("支払いが確定した呼び出しについて、日時、呼ばれた窓口、指定の内容（製品名とバージョン、検索の名前、CVE番号など）、"
+                "支払いに使われたウォレットのアドレス、取引の番号、クライアントが名乗る名前（User-Agent）を記録します。"
+                "どの窓口がどう使われているかを知り、サービスを直すためだけに使い、1年で消します。IPアドレスは記録しません。"
+                "支払いに至らなかった要求は記録しません。" if cfg["x402"].get("log_calls")
+                else "検索の内容や支払いの情報を、サイトの側で保存しません。")
         parts.append(f'''<h2>エージェント向けの有料API（/api/v1）</h2>
 <ul class="bullets">
 <li>支払いは {E(t["chain"])} 上の {E(t["currency"])} で行われます。支払いに使われたウォレットのアドレスと取引の内容は、ブロックチェーンの性質上、誰でも見られる形で記録されます。</li>
 <li>支払いの検証と確定は、外部の事業者（{E(who)}）に任せています。そのために、支払いの署名と条件を同社へ送ります。</li>
-<li>運営者は、利用者の秘密鍵を受け取りません。検索の内容や支払いの情報を、サイトの側で保存しません。</li>
+<li>運営者は、利用者の秘密鍵を受け取りません。{kept}</li>
 </ul>''')
     if alerts_on(cfg):
         parts.append('''<h2>メール通知</h2>

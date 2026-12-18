@@ -465,6 +465,26 @@ async function facilitator(meta, env, path, payload, requirements) {
   }
 }
 
+// 支払いが確定した呼び出しの記録（どの道筋が、何を指定して呼ばれたか）。需要を知るためのもので、
+// 残すのは日時、道筋、指定、支払ったウォレットのアドレス、取引の番号、クライアントの名乗り（User-Agent）だけ。
+// IPアドレスは残さない。ここを変えるときは、プライバシーポリシー（build.privacy_page()）も直す。
+const LOG_TTL = 365 * 86400;  // 1年で自動的に消える
+const LOG_PARAMS = ['pkg', 'q', 'min', 'only', 'limit', 'since', 'offset'];
+
+export function callRecord(now, route, cveId, params, settled, userAgent, count) {
+  const query = {};
+  for (const k of LOG_PARAMS) if (params.has(k)) query[k] = String(params.get(k)).slice(0, 400);
+  const tx = String(settled.transaction || '');
+  return {
+    key: 'pay:' + now.toISOString() + ':' + (tx.replace(/^0x/, '').slice(0, 8) || 'notx'),
+    value: {
+      t: now.toISOString(), route, ...(cveId ? { id: cveId } : {}), query,
+      payer: settled.payer || null, tx: tx || null, network: settled.network || null,
+      ua: String(userAgent || '').slice(0, 200), count,
+    },
+  };
+}
+
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
@@ -601,5 +621,13 @@ export async function onRequest({ request, env }) {
   if (s.error) return json(500, { error: s.error });
   if (!s.success) return required(s.errorReason || 'payment settlement failed', { 'PAYMENT-RESPONSE': b64(s) });
 
+  if (meta.log && env.PAID_LOG) {
+    // 記録に失敗しても、支払い済みの応答は必ず返す
+    try {
+      const n = Array.isArray(body.items) ? body.items.length : Array.isArray(body.results) ? body.results.length : 1;
+      const rec = callRecord(new Date(), route, cve ? cve[1].toUpperCase() : null, p, s, request.headers.get('User-Agent'), n);
+      await env.PAID_LOG.put(rec.key, JSON.stringify(rec.value), { expirationTtl: LOG_TTL });
+    } catch (e) { console.log('x402 log failed', String(e)); }
+  }
   return json(200, body, { 'PAYMENT-RESPONSE': b64(s) });
 }
