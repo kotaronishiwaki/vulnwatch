@@ -1024,6 +1024,13 @@ def build(root, out, cfg, items, now):
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       "".join(f"<url><loc>{E(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
+    # サイト自体の不具合を見つけた人のための連絡先（RFC 9116）。期限は実行のたびに先へ延びる
+    contact = (cfg.get("legal") or {}).get("email")
+    if contact:
+        os.makedirs(os.path.join(out, ".well-known"), exist_ok=True)
+        w(".well-known/security.txt", f"Contact: mailto:{contact}\n"
+          f"Expires: {(now + timedelta(days=180)).strftime('%Y-%m-%dT%H:%M:%SZ')}\n"
+          f"Preferred-Languages: ja, en\nCanonical: {base}/.well-known/security.txt\n")
     if cfg.get("indexnow_key"):  # IndexNow（Bing などへの更新通知）の鍵。サイトの持ち主であることの確認に使われる
         w(f'{cfg["indexnow_key"]}.txt', cfg["indexnow_key"])
 
