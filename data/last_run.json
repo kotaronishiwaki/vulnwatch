@@ -1,24 +1,8 @@
 {
- "at": "2026-12-22T03:15:10Z",
+ "at": "2026-12-22T04:15:02Z",
  "events": [
   {
-   "cve": "CVE-2026-118856",
-   "kind": "update",
-   "changes": [
-    "公式の説明文が更新されました。"
-   ],
-   "major": false
-  },
-  {
    "cve": "CVE-2026-120972",
-   "kind": "update",
-   "changes": [
-    "参考情報が 4 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-126983",
    "kind": "update",
    "changes": [
     "参考情報が 3 件追加されました。"
@@ -26,44 +10,84 @@
    "major": false
   },
   {
-   "cve": "CVE-2026-137266",
+   "cve": "CVE-2026-126983",
    "kind": "update",
    "changes": [
-    "公式の説明文が更新されました。"
+    "参考情報が 2 件追加されました。"
    ],
    "major": false
   },
   {
-   "cve": "CVE-2026-138115",
-   "kind": "update",
-   "changes": [
-    "公式の説明文が更新されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-154327",
+   "cve": "CVE-2026-156967",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-154848",
+   "cve": "CVE-2026-157026",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-156590",
+   "cve": "CVE-2026-157027",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-157029",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-157030",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-157031",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-156591",
+   "cve": "CVE-2026-157032",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-157033",
    "kind": "new",
    "changes": [],
    "major": false
+  },
+  {
+   "cve": "CVE-2026-157034",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-157036",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-157037",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-157039",
+   "kind": "new",
+   "changes": [],
+   "major": true
   }
  ]
 }
