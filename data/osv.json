@@ -1,0 +1,5907 @@
+{
+"by_cve": {
+"CVE-2017-15720": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-8fg4-j562-mjrc",
+"PYSEC-2019-147"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.9.0"
+}
+]
+}
+],
+"CVE-2017-17835": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-68wv-rjrm-576p",
+"PYSEC-2019-148"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.9.0"
+}
+]
+}
+],
+"CVE-2017-17836": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-9gqg-3fxr-9hv7",
+"PYSEC-2019-149"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.9.0"
+}
+]
+}
+],
+"CVE-2018-20245": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-77rc-x84q-pv4f",
+"PYSEC-2019-143"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.10.1"
+}
+]
+}
+],
+"CVE-2019-0229": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-w6j4-3gh2-9f5j",
+"PYSEC-2019-215"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.10.3"
+},
+{
+"ee": "1.10.3b1"
+}
+]
+}
+],
+"CVE-2019-25787": [
+{
+"e": "npm",
+"g": [
+"GHSA-8j6j-4h2c-c65p"
+],
+"p": "require-node",
+"partial": false,
+"r": [
+{
+"ee": "1.3.4"
+},
+{
+"ee": "2.0.4",
+"si": "2.0.0"
+}
+]
+}
+],
+"CVE-2019-25788": [
+{
+"e": "npm",
+"g": [
+"GHSA-pm52-wwrw-c282"
+],
+"p": "wiki-plugin-datalog",
+"partial": false,
+"r": [
+{
+"ee": "0.1.6"
+}
+]
+}
+],
+"CVE-2019-25789": [
+{
+"e": "npm",
+"g": [
+"GHSA-4x6x-782q-jfc4"
+],
+"p": "node-wifi",
+"partial": false,
+"r": [
+{
+"ee": "2.0.12"
+}
+]
+}
+],
+"CVE-2020-11978": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-rvmq-4x66-q7j3",
+"PYSEC-2020-14"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.10.11rc1"
+}
+]
+}
+],
+"CVE-2020-11981": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-976r-qfjj-c24w",
+"PYSEC-2020-15"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.10.11rc1"
+}
+]
+}
+],
+"CVE-2020-11982": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-9g2w-5f3v-mfmm",
+"PYSEC-2020-16"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.10.11"
+},
+{
+"ee": "1.10.11rc1"
+}
+]
+}
+],
+"CVE-2020-13927": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-hhx9-p69v-cx2j",
+"PYSEC-2020-18"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.10.11"
+}
+]
+}
+],
+"CVE-2020-16846": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-qr38-h96j-2j3w",
+"PYSEC-2020-104"
+],
+"p": "salt",
+"partial": false,
+"r": [
+{
+"ee": "2015.8.13"
+},
+{
+"ee": "2016.3.8",
+"si": "2016.3.0"
+},
+{
+"ee": "2016.11.10",
+"si": "2016.11.0"
+},
+{
+"ee": "2017.7.8",
+"si": "2017.5.0"
+},
+{
+"ee": "2018.3.5",
+"si": "2018.2.0"
+},
+{
+"ee": "2019.2.6",
+"si": "2019.2.0"
+},
+{
+"ee": "3000.4",
+"si": "3000.0"
+},
+{
+"ee": "3001.2",
+"si": "3001"
+},
+{
+"ee": "3002.1",
+"si": "3002"
+},
+{
+"ee": "2015.8.10"
+},
+{
+"ee": "2015.8.13",
+"si": "2015.8.11"
+},
+{
+"ee": "2016.3.4",
+"si": "2016.3.0"
+},
+{
+"ee": "2016.3.6",
+"si": "2016.3.5"
+},
+{
+"ee": "2016.3.8",
+"si": "2016.3.7"
+},
+{
+"ee": "2016.11.3",
+"si": "2016.11.0"
+},
+{
+"ee": "2016.11.6",
+"si": "2016.11.4"
+},
+{
+"ee": "2016.11.10",
+"si": "2016.11.7"
+},
+{
+"ee": "2017.7.4",
+"si": "2017.7.0"
+},
+{
+"ee": "2017.7.8",
+"si": "2017.7.5"
+},
+{
+"ee": "2018.3.5",
+"si": "2018.3.0rc1"
+},
+{
+"ee": "2019.2.5",
+"si": "2019.2.0"
+},
+{
+"ee": "3000.3",
+"si": "3000"
+}
+]
+}
+],
+"CVE-2020-17526": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-7mx5-x372-xh87",
+"PYSEC-2020-22"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "1.10.14"
+}
+]
+}
+],
+"CVE-2020-25592": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-29j3-2446-5j4w",
+"PYSEC-2020-106"
+],
+"p": "salt",
+"partial": false,
+"r": [
+{
+"ee": "2015.8.13"
+},
+{
+"ee": "2016.3.8",
+"si": "2016.3.0"
+},
+{
+"ee": "2016.11.10",
+"si": "2016.11.0"
+},
+{
+"ee": "2017.7.8",
+"si": "2017.5.0"
+},
+{
+"ee": "2018.3.5",
+"si": "2018.2.0"
+},
+{
+"ee": "2019.2.7",
+"si": "2019.2.0"
+},
+{
+"ee": "3000.5",
+"si": "3000.0"
+},
+{
+"ee": "3001.3",
+"si": "3001.0"
+},
+{
+"ee": "3002.1",
+"si": "3002.0"
+},
+{
+"ee": "2015.8.10"
+},
+{
+"ee": "2015.8.13",
+"si": "2015.8.11"
+},
+{
+"ee": "2016.3.4",
+"si": "2016.3.0"
+},
+{
+"ee": "2016.3.6",
+"si": "2016.3.5"
+},
+{
+"ee": "2016.3.8",
+"si": "2016.3.7"
+},
+{
+"ee": "2016.11.3",
+"si": "2016.11.0"
+},
+{
+"ee": "2016.11.6",
+"si": "2016.11.4"
+},
+{
+"ee": "2016.11.10",
+"si": "2016.11.7"
+},
+{
+"ee": "2017.7.4",
+"si": "2017.7.0"
+},
+{
+"ee": "2017.7.8",
+"si": "2017.7.5"
+},
+{
+"ee": "2018.3.5",
+"si": "2018.3.0rc1"
+},
+{
+"ee": "2019.2.5",
+"si": "2019.2.0"
+},
+{
+"ee": "3000.3",
+"si": "3000"
+}
+]
+}
+],
+"CVE-2020-26269": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-9jjw-hf72-3mxw",
+"PYSEC-2020-141"
+],
+"p": "tensorflow",
+"partial": false,
+"r": [
+{
+"ee": "2.4.0",
+"si": "2.4.0rc0"
+}
+]
+},
+{
+"e": "PyPI",
+"g": [
+"GHSA-9jjw-hf72-3mxw",
+"PYSEC-2020-300"
+],
+"p": "tensorflow-cpu",
+"partial": false,
+"r": [
+{
+"ee": "2.4.0",
+"si": "2.4.0rc0"
+}
+]
+},
+{
+"e": "PyPI",
+"g": [
+"GHSA-9jjw-hf72-3mxw",
+"PYSEC-2020-335"
+],
+"p": "tensorflow-gpu",
+"partial": false,
+"r": [
+{
+"ee": "2.4.0",
+"si": "2.4.0rc0"
+}
+]
+}
+],
+"CVE-2020-37292": [
+{
+"e": "npm",
+"g": [
+"GHSA-gm9x-q798-hmr4"
+],
+"p": "git-tags-remote",
+"partial": false,
+"r": [
+{
+"ee": "1.0.4"
+}
+]
+}
+],
+"CVE-2021-3838": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-577p-7j7h-2jgf"
+],
+"p": "dompdf/dompdf",
+"partial": false,
+"r": [
+{
+"ee": "2.0.0"
+}
+]
+}
+],
+"CVE-2021-38540": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-h88f-r7cw-8fv3",
+"PYSEC-2021-326"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.1.3",
+"si": "2.0.0"
+}
+]
+}
+],
+"CVE-2021-3902": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-3vjh-xrhf-v9xh"
+],
+"p": "dompdf/dompdf",
+"partial": false,
+"r": [
+{
+"ee": "2.0.0"
+}
+]
+}
+],
+"CVE-2022-24288": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3v7g-4pg3-7r6j",
+"PYSEC-2022-30"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.2.4"
+}
+]
+}
+],
+"CVE-2022-27949": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-fvw2-2pf7-77vw",
+"PYSEC-2022-42981"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.3.1"
+}
+]
+}
+],
+"CVE-2022-38054": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-5ff8-7639-6v6g",
+"PYSEC-2022-263"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.3.4rc1",
+"si": "2.2.4"
+}
+]
+}
+],
+"CVE-2022-38362": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-746v-hfh2-xphm",
+"PYSEC-2026-773"
+],
+"p": "apache-airflow-providers-docker",
+"partial": false,
+"r": [
+{
+"ee": "3.0.0"
+}
+]
+}
+],
+"CVE-2022-38649": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-7wqf-h36w-47mc",
+"PYSEC-2026-267"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.3.0"
+}
+]
+}
+],
+"CVE-2022-40127": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-6pw3-8h9w-32gc",
+"PYSEC-2022-42982"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.4.0"
+}
+]
+}
+],
+"CVE-2022-40189": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-rmf2-pwfq-h75j",
+"PYSEC-2026-270"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.3.0"
+}
+]
+}
+],
+"CVE-2022-40604": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-5rp4-749p-vx26",
+"PYSEC-2022-279"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.4.0rc1",
+"si": "2.3.0"
+},
+{
+"ee": "2.4.0b1",
+"si": "2.3.0"
+}
+]
+}
+],
+"CVE-2022-41131": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-cm43-f2pv-6v68",
+"PYSEC-2026-772"
+],
+"p": "apache-airflow-providers-apache-hive",
+"partial": false,
+"r": [
+{
+"ee": "4.1.0"
+}
+]
+}
+],
+"CVE-2022-41672": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3q8r-f3pj-3gc4",
+"PYSEC-2022-42983"
+],
+"p": "apache-airflow",
+"partial": false,
+"r": [
+{
+"ee": "2.4.1rc1"
+},
+{
+"ee": "2.4.2rc1"
+}
+]
+}
+],
+"CVE-2023-30854": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-6vrj-ph27-qfp3"
+],
+"p": "wwbn/avideo",
+"partial": false,
+"r": [
+{
+"ee": "14.3"
+}
+]
+}
+],
+"CVE-2023-33953": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-496j-2rq6-j6cc",
+"PYSEC-2026-1424"
+],
+"p": "grpcio",
+"partial": false,
+"r": [
+{
+"ee": "1.53.2"
+},
+{
+"ee": "1.54.3",
+"si": "1.54.0"
+},
+{
+"ee": "1.55.2",
+"si": "1.55.0"
+},
+{
+"ee": "1.56.2",
+"si": "1.56.0"
+}
+]
+}
+],
+"CVE-2023-45853": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-mq29-j5xf-cjwr",
+"PYSEC-2026-501"
+],
+"p": "pyminizip",
+"partial": false,
+"r": [
+{
+"ei": "0.2.6"
+}
+]
+}
+],
+"CVE-2023-4785": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-p25m-jpj4-qcrr",
+"PYSEC-2026-1428"
+],
+"p": "grpcio",
+"partial": false,
+"r": [
+{
+"ee": "1.55.3",
+"si": "1.55.0"
+},
+{
+"ee": "1.54.3",
+"si": "1.54.0"
+},
+{
+"ee": "1.53.2",
+"si": "1.53.0"
+}
+]
+}
+],
+"CVE-2023-50781": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-944j-8ch6-rf6x",
+"PYSEC-2026-1595"
+],
+"p": "m2crypto",
+"partial": false,
+"r": [
+{
+"ei": "0.40.1"
+}
+]
+}
+],
+"CVE-2023-50782": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3ww4-gg4f-jr7f",
+"PYSEC-2026-1283"
+],
+"p": "cryptography",
+"partial": false,
+"r": [
+{
+"ee": "42.0.0"
+}
+]
+}
+],
+"CVE-2024-23115": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-qjvm-p5vg-437c"
+],
+"p": "centreon/centreon",
+"partial": false,
+"r": [
+{
+"ee": "22.10.15"
+}
+]
+}
+],
+"CVE-2024-3660": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-x4wf-678h-2pmq",
+"PYSEC-2026-369"
+],
+"p": "keras",
+"partial": false,
+"r": [
+{
+"ee": "2.13.1rc0"
+}
+]
+}
+],
+"CVE-2025-13828": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-3fq7-c5m8-g86x"
+],
+"p": "mautic/core",
+"partial": false,
+"r": [
+{
+"ee": "4.4.18",
+"si": "4.0.0"
+},
+{
+"ee": "5.2.9",
+"si": "5.0.0"
+},
+{
+"ee": "6.0.7",
+"si": "6.0.0"
+}
+]
+}
+],
+"CVE-2025-29927": [
+{
+"e": "npm",
+"g": [
+"GHSA-f82v-jwr5-mffw"
+],
+"p": "next",
+"partial": false,
+"r": [
+{
+"ee": "13.5.9",
+"si": "13.0.0"
+},
+{
+"ee": "14.2.25",
+"si": "14.0.0"
+},
+{
+"ee": "15.2.3",
+"si": "15.0.0"
+},
+{
+"ee": "12.3.5",
+"si": "12.0.0"
+}
+]
+}
+],
+"CVE-2025-46337": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-8x27-jwjr-8545"
+],
+"p": "adodb/adodb-php",
+"partial": false,
+"r": [
+{
+"ee": "5.22.9"
+}
+]
+}
+],
+"CVE-2026-102343": [
+{
+"e": "npm",
+"g": [
+"GHSA-x439-jhfh-v9x2"
+],
+"p": "chrome-devtools-axi",
+"partial": false,
+"r": [
+{
+"ee": "0.1.27"
+}
+]
+}
+],
+"CVE-2026-102355": [
+{
+"e": "npm",
+"g": [
+"GHSA-2cjj-h43h-m6xj"
+],
+"p": "@phala/dcap-qvl",
+"partial": false,
+"r": [
+{
+"ee": "0.5.3"
+}
+]
+}
+],
+"CVE-2026-102659": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-f25v-x6vr-962g"
+],
+"p": "pheditor/pheditor",
+"partial": false,
+"r": [
+{
+"ee": "2.0.8"
+}
+]
+}
+],
+"CVE-2026-102672": [
+{
+"e": "npm",
+"g": [
+"GHSA-vv43-5jgx-7qv8"
+],
+"p": "electron",
+"partial": false,
+"r": [
+{
+"ee": "39.8.10"
+},
+{
+"ee": "41.10.5",
+"si": "40.0.0-alpha.1"
+},
+{
+"ee": "42.0.0-beta.2",
+"si": "42.0.0-alpha.1"
+}
+]
+}
+],
+"CVE-2026-103035": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-66q9-mxf2-xqw6"
+],
+"p": "nilsteampassnet/teampass",
+"partial": false,
+"r": [
+{
+"ee": "3.2.2.0"
+}
+]
+}
+],
+"CVE-2026-103934": [
+{
+"e": "npm",
+"g": [
+"GHSA-r2vf-x7cg-3g52"
+],
+"p": "@enclave-vm/core",
+"partial": false,
+"r": [
+{
+"ee": "2.15.1"
+}
+]
+}
+],
+"CVE-2026-104199": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-2hjf-7455-w946"
+],
+"p": "amqtt",
+"partial": false,
+"r": [
+{
+"ee": "0.11.4",
+"si": "0.11.0"
+}
+]
+}
+],
+"CVE-2026-104883": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-r9qp-pqx5-8369"
+],
+"p": "contao/core-bundle",
+"partial": false,
+"r": [
+{
+"ee": "5.3.50",
+"si": "5.0.0"
+},
+{
+"ee": "5.7.12",
+"si": "5.4.0-RC1"
+}
+]
+}
+],
+"CVE-2026-108391": [
+{
+"e": "npm",
+"g": [
+"GHSA-7fcv-4hr6-54fw"
+],
+"p": "@mobilenext/mobile-mcp",
+"partial": false,
+"r": [
+{
+"ee": "0.0.51"
+}
+]
+}
+],
+"CVE-2026-110781": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-f5mx-f697-fcp9"
+],
+"p": "esphome",
+"partial": false,
+"r": [
+{
+"ee": "2026.7.3"
+}
+]
+}
+],
+"CVE-2026-110782": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-r7hw-jx6r-756g"
+],
+"p": "simplesamlphp/saml2",
+"partial": false,
+"r": [
+{
+"ee": "6.2.4",
+"si": "6.2.2"
+},
+{
+"ee": "7.0.0-rc2",
+"si": "7.0.0-rc1"
+}
+]
+}
+],
+"CVE-2026-110789": [
+{
+"e": "npm",
+"g": [
+"GHSA-rvfr-cqwq-rc4j"
+],
+"p": "@libp2p/crypto",
+"partial": false,
+"r": [
+{
+"ee": "5.1.22"
+}
+]
+}
+],
+"CVE-2026-111182": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-8w9h-qcf8-jg86",
+"PYSEC-2026-4403"
+],
+"p": "orjson",
+"partial": false,
+"r": [
+{
+"ei": "3.13.0",
+"si": "2.0.10"
+}
+]
+}
+],
+"CVE-2026-111186": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-gxwc-9pfr-x84p",
+"PYSEC-2026-4404"
+],
+"p": "orjson",
+"partial": false,
+"r": [
+{
+"ei": "3.13.0",
+"si": "3.12.0"
+},
+{
+"eq": "3.12.0"
+},
+{
+"eq": "3.13.0"
+}
+]
+}
+],
+"CVE-2026-111497": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-9v8h-qqgm-4m35",
+"PYSEC-2026-4322"
+],
+"p": "brotli",
+"partial": false,
+"r": [
+{
+"ee": "1.2.1",
+"si": "1.0.3"
+},
+{
+"ee": "1.2.1"
+}
+]
+},
+{
+"e": "PyPI",
+"g": [
+"GHSA-9v8h-qqgm-4m35",
+"PYSEC-2026-4323"
+],
+"p": "brotlicffi",
+"partial": false,
+"r": [
+{
+"ee": "1.2.1.0",
+"si": "1.0.3"
+},
+{
+"ee": "1.2.1.0"
+}
+]
+}
+],
+"CVE-2026-11332": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-w8p5-mx5w-cpqj",
+"PYSEC-2026-3458"
+],
+"p": "ansible-core",
+"partial": false,
+"r": [
+{
+"ee": "2.16.19rc1"
+},
+{
+"ee": "2.18.18rc1",
+"si": "2.17.0b1"
+},
+{
+"ee": "2.19.11rc1",
+"si": "2.19.0b1"
+},
+{
+"ee": "2.20.7rc1",
+"si": "2.20.0b1"
+},
+{
+"ee": "2.21.1rc1",
+"si": "2.21.0b1"
+}
+]
+}
+],
+"CVE-2026-113777": [
+{
+"e": "npm",
+"g": [
+"GHSA-h939-v5pf-p5xq"
+],
+"p": "@saulx/utils",
+"partial": false,
+"r": [
+{
+"ee": "6.7.3"
+}
+]
+}
+],
+"CVE-2026-113800": [
+{
+"e": "npm",
+"g": [
+"GHSA-fw47-9c62-h3vw"
+],
+"p": "electron",
+"partial": false,
+"r": [
+{
+"ee": "45.0.0-alpha.5",
+"si": "45.0.0-alpha.1"
+},
+{
+"ee": "44.3.0",
+"si": "44.0.0-alpha.1"
+},
+{
+"ee": "43.7.0",
+"si": "43.0.0-alpha.1"
+},
+{
+"ee": "42.11.3"
+}
+]
+}
+],
+"CVE-2026-114494": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-vpgh-g3jg-ggx9"
+],
+"p": "codebase-memory-mcp",
+"partial": false,
+"r": [
+{
+"ee": "0.9.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-vpgh-g3jg-ggx9"
+],
+"p": "codebase-memory-mcp",
+"partial": false,
+"r": [
+{
+"ee": "0.9.0"
+}
+]
+}
+],
+"CVE-2026-114495": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-8xwq-xv2x-853r"
+],
+"p": "codebase-memory-mcp",
+"partial": false,
+"r": [
+{
+"ee": "0.9.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-8xwq-xv2x-853r"
+],
+"p": "codebase-memory-mcp",
+"partial": false,
+"r": [
+{
+"ee": "0.9.0"
+}
+]
+}
+],
+"CVE-2026-114516": [
+{
+"e": "npm",
+"g": [
+"GHSA-mc8w-wjhw-45x5"
+],
+"p": "ep_etherpad-lite",
+"partial": false,
+"r": [
+{
+"ee": "3.3.3",
+"si": "1.8.14"
+}
+]
+}
+],
+"CVE-2026-115463": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-9657-8vc2-7g2p"
+],
+"p": "poweradmin/poweradmin",
+"partial": false,
+"r": [
+{
+"ee": "4.2.6",
+"si": "4.0.0"
+},
+{
+"ee": "4.3.5",
+"si": "4.3.0"
+},
+{
+"ee": "4.4.1",
+"si": "4.4.0"
+}
+]
+}
+],
+"CVE-2026-115563": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-qx49-fqc8-xw99"
+],
+"p": "mcp",
+"partial": false,
+"r": [
+{
+"ee": "2.2.0",
+"si": "2.0.0a1"
+},
+{
+"ee": "1.30.0",
+"si": "1.9.1"
+}
+]
+}
+],
+"CVE-2026-115586": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-cx6f-vjhg-g3cc",
+"PYSEC-2026-4402"
+],
+"p": "virtualenv",
+"partial": false,
+"r": [
+{
+"ee": "21.14.13",
+"si": "21.14.9"
+}
+]
+}
+],
+"CVE-2026-115875": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-grm3-hcqf-hm28"
+],
+"p": "everos",
+"partial": false,
+"r": [
+{
+"ee": "1.1.4"
+},
+{
+"ee": "1.2.1",
+"si": "1.2.0rc1"
+}
+]
+}
+],
+"CVE-2026-119179": [
+{
+"e": "npm",
+"g": [
+"GHSA-77w5-j825-v4qm"
+],
+"p": "mongodb",
+"partial": false,
+"r": [
+{
+"ee": "6.22.0",
+"si": "6.11.0"
+},
+{
+"ee": "7.8.0",
+"si": "7.0.0"
+}
+]
+}
+],
+"CVE-2026-119327": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-hq85-5cpj-mr62",
+"PYSEC-2026-4321"
+],
+"p": "uv",
+"partial": false,
+"r": [
+{
+"ee": "0.13.4"
+}
+]
+}
+],
+"CVE-2026-119793": [
+{
+"e": "npm",
+"g": [
+"GHSA-x2vm-cf3p-m2w8"
+],
+"p": "@libp2p/gossipsub",
+"partial": false,
+"r": [
+{
+"ee": "17.0.0"
+}
+]
+}
+],
+"CVE-2026-120506": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-x24x-6cph-g679",
+"PYSEC-2026-4406"
+],
+"p": "orjson",
+"partial": false,
+"r": [
+{
+"ei": "3.13.0",
+"si": "3.10.6"
+},
+{
+"ei": "3.8.9",
+"si": "3.8.4"
+}
+]
+}
+],
+"CVE-2026-120778": [
+{
+"e": "npm",
+"g": [
+"GHSA-m63f-xhvm-6mv5"
+],
+"p": "@microsoft/aspire-cli",
+"partial": false,
+"r": [
+{
+"ee": "13.6.5",
+"si": "13.4.2"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-m63f-xhvm-6mv5"
+],
+"p": "@microsoft/aspire-cli-linux-arm64",
+"partial": false,
+"r": [
+{
+"ee": "13.6.5",
+"si": "13.4.2"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-m63f-xhvm-6mv5"
+],
+"p": "@microsoft/aspire-cli-linux-musl-x64",
+"partial": false,
+"r": [
+{
+"ee": "13.6.5",
+"si": "13.4.2"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-m63f-xhvm-6mv5"
+],
+"p": "@microsoft/aspire-cli-linux-x64",
+"partial": false,
+"r": [
+{
+"ee": "13.6.5",
+"si": "13.4.2"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-m63f-xhvm-6mv5"
+],
+"p": "@microsoft/aspire-cli-osx-arm64",
+"partial": false,
+"r": [
+{
+"ee": "13.6.5",
+"si": "13.4.2"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-m63f-xhvm-6mv5"
+],
+"p": "@microsoft/aspire-cli-osx-x64",
+"partial": false,
+"r": [
+{
+"ee": "13.6.5",
+"si": "13.4.2"
+}
+]
+}
+],
+"CVE-2026-121707": [
+{
+"e": "npm",
+"g": [
+"GHSA-7589-6fvf-x4pw"
+],
+"p": "effect",
+"partial": false,
+"r": [
+{
+"ee": "3.22.1"
+}
+]
+}
+],
+"CVE-2026-123817": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-2g87-pp6c-29x5",
+"PYSEC-2026-4389"
+],
+"p": "aiohttp",
+"partial": false,
+"r": [
+{
+"ee": "3.14.4"
+}
+]
+}
+],
+"CVE-2026-124827": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-fh3p-824r-m74q"
+],
+"p": "django",
+"partial": false,
+"r": [
+{
+"ee": "5.2.20",
+"si": "5.2"
+},
+{
+"ee": "6.0.11",
+"si": "6.0"
+},
+{
+"ee": "6.1.4",
+"si": "6.1"
+}
+]
+}
+],
+"CVE-2026-126195": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3pfc-79r8-p8r7"
+],
+"p": "ray",
+"partial": false,
+"r": [
+{
+"ee": "2.57.0"
+}
+]
+}
+],
+"CVE-2026-126837": [
+{
+"e": "npm",
+"g": [
+"GHSA-qmhq-mh7j-xr7c"
+],
+"p": "mongodb",
+"partial": false,
+"r": [
+{
+"ee": "7.8.0",
+"si": "3.3.3"
+}
+]
+}
+],
+"CVE-2026-128089": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-vvf4-9x63-8xvv"
+],
+"p": "dnspython",
+"partial": false,
+"r": [
+{
+"ee": "2.9.2"
+}
+]
+}
+],
+"CVE-2026-128127": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-24c4-3p7v-29cm",
+"PYSEC-2026-4394"
+],
+"p": "aiohttp",
+"partial": false,
+"r": [
+{
+"ee": "3.14.4"
+}
+]
+}
+],
+"CVE-2026-128128": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3rp8-rxj8-mvjw",
+"PYSEC-2026-4395"
+],
+"p": "aiohttp",
+"partial": false,
+"r": [
+{
+"ee": "3.14.4"
+}
+]
+}
+],
+"CVE-2026-128129": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-pw86-h8fm-j323",
+"PYSEC-2026-4397"
+],
+"p": "aiohttp",
+"partial": false,
+"r": [
+{
+"ee": "3.14.4"
+}
+]
+}
+],
+"CVE-2026-128130": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-28qf-cpwq-vmc2",
+"PYSEC-2026-4398"
+],
+"p": "aiohttp",
+"partial": false,
+"r": [
+{
+"ee": "3.14.4"
+}
+]
+}
+],
+"CVE-2026-128131": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-h4cc-hm5h-fmm9",
+"PYSEC-2026-4399"
+],
+"p": "aiohttp",
+"partial": false,
+"r": [
+{
+"ee": "3.14.4"
+}
+]
+}
+],
+"CVE-2026-128132": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-5rmc-48h2-hvcm",
+"PYSEC-2026-4400"
+],
+"p": "aiohttp",
+"partial": false,
+"r": [
+{
+"ee": "3.14.4"
+}
+]
+}
+],
+"CVE-2026-129295": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-r7w7-vpq8-c5vv"
+],
+"p": "mail-parser",
+"partial": false,
+"r": [
+{
+"ee": "4.6.1",
+"si": "4.2.0"
+}
+]
+}
+],
+"CVE-2026-129297": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-72px-j8gh-p79x"
+],
+"p": "mail-parser",
+"partial": false,
+"r": [
+{
+"ee": "4.6.2"
+}
+]
+}
+],
+"CVE-2026-129302": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-r7hm-rjvg-xx7j"
+],
+"p": "guard-core",
+"partial": false,
+"r": [
+{
+"ee": "3.13.0",
+"si": "3.5.0"
+}
+]
+}
+],
+"CVE-2026-129310": [
+{
+"e": "npm",
+"g": [
+"GHSA-j3v4-xfqw-7r96"
+],
+"p": "@enclave-vm/core",
+"partial": false,
+"r": [
+{
+"ee": "2.19.0"
+}
+]
+}
+],
+"CVE-2026-129311": [
+{
+"e": "npm",
+"g": [
+"GHSA-7h2h-f5h3-mjg5"
+],
+"p": "@enclave-vm/core",
+"partial": false,
+"r": [
+{
+"ee": "2.19.0"
+}
+]
+}
+],
+"CVE-2026-129995": [
+{
+"e": "npm",
+"g": [
+"GHSA-qwwm-vrm9-4mw8"
+],
+"p": "mcp-ssh-manager",
+"partial": false,
+"r": [
+{
+"ee": "3.8.5"
+}
+]
+}
+],
+"CVE-2026-130175": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-8hq6-r8cw-gqwh"
+],
+"p": "snipe/snipe-it",
+"partial": false,
+"r": [
+{
+"ee": "8.8.0",
+"si": "8.7.0"
+}
+]
+}
+],
+"CVE-2026-130176": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-wcqj-wx85-c75p"
+],
+"p": "amqtt",
+"partial": false,
+"r": [
+{
+"ee": "0.12.1",
+"si": "0.11.0"
+}
+]
+}
+],
+"CVE-2026-132092": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-c7wh-8726-4mmj"
+],
+"p": "django",
+"partial": false,
+"r": [
+{
+"ee": "5.2.20",
+"si": "5.2"
+},
+{
+"ee": "6.0.11",
+"si": "6.0"
+},
+{
+"ee": "6.1.4",
+"si": "6.1"
+}
+]
+}
+],
+"CVE-2026-132165": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-rxxp-22w8-2353"
+],
+"p": "drupal/core",
+"partial": false,
+"r": [
+{
+"ee": "10.6.22"
+},
+{
+"ee": "11.3.22",
+"si": "11.0.0"
+},
+{
+"ee": "11.4.13",
+"si": "11.4.0"
+}
+]
+}
+],
+"CVE-2026-132275": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-555j-qj3j-c8jv"
+],
+"p": "svglib",
+"partial": false,
+"r": [
+{
+"ee": "2.3.1"
+}
+]
+}
+],
+"CVE-2026-133469": [
+{
+"e": "npm",
+"g": [
+"GHSA-2r3w-c2vx-fv5g"
+],
+"p": "xo-server",
+"partial": false,
+"r": [
+{
+"ei": "5.7.4"
+}
+]
+}
+],
+"CVE-2026-133968": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-qc22-rmgc-vg94",
+"PYSEC-2026-4401"
+],
+"p": "monailabel",
+"partial": false,
+"r": [
+{
+"ee": "0.8.6"
+}
+]
+}
+],
+"CVE-2026-134019": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3r7g-mq96-7hhc"
+],
+"p": "tables",
+"partial": false,
+"r": [
+{
+"ei": "3.11.1"
+}
+]
+}
+],
+"CVE-2026-134021": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-whc7-2g23-hfwj"
+],
+"p": "tastyigniter/ti-ext-payregister",
+"partial": false,
+"r": [
+{
+"ee": "4.3.1"
+}
+]
+}
+],
+"CVE-2026-134023": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-46f8-hgf3-9p6m"
+],
+"p": "tastyigniter/ti-ext-user",
+"partial": false,
+"r": [
+{
+"ee": "4.2.0"
+}
+]
+}
+],
+"CVE-2026-134164": [
+{
+"e": "npm",
+"g": [
+"GHSA-gvwc-5hr5-44p8"
+],
+"p": "probe-image-size",
+"partial": false,
+"r": [
+{
+"ee": "7.5.0"
+}
+]
+}
+],
+"CVE-2026-134459": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-5739-39v2-5754"
+],
+"p": "web-token/jwt-library",
+"partial": false,
+"r": [
+{
+"ee": "3.4.10"
+},
+{
+"ee": "4.0.7",
+"si": "4.0.0"
+},
+{
+"ee": "4.1.7",
+"si": "4.1.0"
+}
+]
+}
+],
+"CVE-2026-134461": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-3prj-6hqw-cm82"
+],
+"p": "web-token/jwt-framework",
+"partial": false,
+"r": [
+{
+"ee": "3.4.10"
+},
+{
+"ee": "4.0.7",
+"si": "4.0.0"
+},
+{
+"ee": "4.1.7",
+"si": "4.1.0"
+}
+]
+},
+{
+"e": "Packagist",
+"g": [
+"GHSA-3prj-6hqw-cm82"
+],
+"p": "web-token/jwt-library",
+"partial": false,
+"r": [
+{
+"ee": "3.4.10"
+},
+{
+"ee": "4.0.7",
+"si": "4.0.0"
+},
+{
+"ee": "4.1.7",
+"si": "4.1.0"
+}
+]
+}
+],
+"CVE-2026-134825": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-4cx6-qfwr-9vfq"
+],
+"p": "gradio",
+"partial": false,
+"r": [
+{
+"ee": "6.32.0",
+"si": "6.27.0"
+}
+]
+}
+],
+"CVE-2026-136453": [
+{
+"e": "npm",
+"g": [
+"GHSA-4vv7-w5fq-6r65"
+],
+"p": "browser-use",
+"partial": false,
+"r": [
+{
+"ee": "1.0.0",
+"si": "0.6.0rc1"
+}
+]
+}
+],
+"CVE-2026-136716": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-qqvx-wc6h-6prm"
+],
+"p": "drupal/core",
+"partial": false,
+"r": [
+{
+"ee": "10.6.23"
+},
+{
+"ee": "11.3.23",
+"si": "11.0.0-alpha1"
+},
+{
+"ee": "11.4.14",
+"si": "11.4.0-beta1"
+},
+{
+"ee": "11.5.0-rc1",
+"si": "11.5.0-beta1"
+},
+{
+"ee": "12.0.0-rc1",
+"si": "12.0.0-alpha1"
+}
+]
+}
+],
+"CVE-2026-137058": [
+{
+"e": "npm",
+"g": [
+"GHSA-r9w7-75q6-r884"
+],
+"p": "cron-parser",
+"partial": false,
+"r": [
+{
+"ee": "5.10.1"
+}
+]
+}
+],
+"CVE-2026-137184": [
+{
+"e": "npm",
+"g": [
+"GHSA-mf4q-589h-8gwx"
+],
+"p": "@imrrd/powershell-mcp",
+"partial": false,
+"r": [
+{
+"ee": "0.5.3"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-mf4q-589h-8gwx"
+],
+"p": "powershell-mcp",
+"partial": false,
+"r": [
+{
+"ei": "0.3.2"
+}
+]
+}
+],
+"CVE-2026-137189": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-f8rf-rcrx-h6r9"
+],
+"p": "jupyter-mcp-server",
+"partial": false,
+"r": [
+{
+"ee": "2.1.3"
+}
+]
+}
+],
+"CVE-2026-137190": [
+{
+"e": "npm",
+"g": [
+"GHSA-p79r-mf8q-r78h"
+],
+"p": "vite-plus",
+"partial": false,
+"r": [
+{
+"ee": "1.5.1",
+"si": "0.3.3"
+}
+]
+}
+],
+"CVE-2026-137191": [
+{
+"e": "npm",
+"g": [
+"GHSA-5qr3-w62x-jmwx"
+],
+"p": "vite-plus",
+"partial": false,
+"r": [
+{
+"ee": "1.5.1"
+}
+]
+}
+],
+"CVE-2026-137197": [
+{
+"e": "npm",
+"g": [
+"GHSA-w3gc-668g-rf8f"
+],
+"p": "cross-spawn",
+"partial": false,
+"r": [
+{
+"ee": "7.1.1",
+"si": "7.0.0"
+},
+{
+"ee": "6.0.8"
+}
+]
+}
+],
+"CVE-2026-137198": [
+{
+"e": "npm",
+"g": [
+"GHSA-m6qr-m48x-3xhh"
+],
+"p": "cross-spawn",
+"partial": false,
+"r": [
+{
+"ee": "7.1.0",
+"si": "7.0.4"
+},
+{
+"ee": "6.0.7",
+"si": "6.0.6"
+}
+]
+}
+],
+"CVE-2026-137199": [
+{
+"e": "npm",
+"g": [
+"GHSA-ghv9-86vm-4v8m"
+],
+"p": "cross-spawn",
+"partial": false,
+"r": [
+{
+"ee": "7.1.0",
+"si": "7.0.0"
+},
+{
+"ee": "6.0.7"
+}
+]
+}
+],
+"CVE-2026-137200": [
+{
+"e": "npm",
+"g": [
+"GHSA-v775-f652-7rv6"
+],
+"p": "engine.io",
+"partial": false,
+"r": [
+{
+"ee": "6.6.12"
+}
+]
+}
+],
+"CVE-2026-137952": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-cmj4-5g24-pp37"
+],
+"p": "svglib",
+"partial": false,
+"r": [
+{
+"ee": "2.5.0"
+}
+]
+}
+],
+"CVE-2026-139876": [
+{
+"e": "npm",
+"g": [
+"GHSA-6746-99mh-37fc"
+],
+"p": "axios",
+"partial": false,
+"r": [
+{
+"ee": "1.21.0",
+"si": "1.7.6"
+}
+]
+}
+],
+"CVE-2026-139877": [
+{
+"e": "npm",
+"g": [
+"GHSA-f763-mv98-7rv9"
+],
+"p": "mysql2",
+"partial": false,
+"r": [
+{
+"ee": "3.25.0"
+}
+]
+}
+],
+"CVE-2026-139995": [
+{
+"e": "npm",
+"g": [
+"GHSA-2rq8-3rm6-2w8f"
+],
+"p": "react-router",
+"partial": false,
+"r": [
+{
+"ee": "7.18.5",
+"si": "7.0.0"
+},
+{
+"ee": "8.5.1",
+"si": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-139996": [
+{
+"e": "npm",
+"g": [
+"GHSA-qhgm-jj2j-75wj"
+],
+"p": "react-router",
+"partial": false,
+"r": [
+{
+"ee": "7.18.5",
+"si": "7.0.0"
+},
+{
+"ee": "8.5.1",
+"si": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-139998": [
+{
+"e": "npm",
+"g": [
+"GHSA-x8j4-g9rr-8j87"
+],
+"p": "react-router",
+"partial": false,
+"r": [
+{
+"ee": "7.18.3",
+"si": "6.0.0"
+},
+{
+"ee": "8.3.1",
+"si": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140000": [
+{
+"e": "npm",
+"g": [
+"GHSA-j7r2-xppq-m353"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.2"
+}
+]
+}
+],
+"CVE-2026-140001": [
+{
+"e": "npm",
+"g": [
+"GHSA-7487-9gcw-9w8w"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.1"
+}
+]
+}
+],
+"CVE-2026-140002": [
+{
+"e": "npm",
+"g": [
+"GHSA-v674-7268-hvqh"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.1"
+}
+]
+}
+],
+"CVE-2026-140003": [
+{
+"e": "npm",
+"g": [
+"GHSA-c4gv-fww2-jp3r"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.0"
+}
+]
+}
+],
+"CVE-2026-140004": [
+{
+"e": "npm",
+"g": [
+"GHSA-v36f-rjg3-3v46"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.0"
+}
+]
+}
+],
+"CVE-2026-140005": [
+{
+"e": "npm",
+"g": [
+"GHSA-9g4r-f5gq-qjrr"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.0"
+}
+]
+}
+],
+"CVE-2026-140008": [
+{
+"e": "npm",
+"g": [
+"GHSA-cf2h-pxjq-68xw"
+],
+"p": "minimatch",
+"partial": false,
+"r": [
+{
+"ee": "11.0.7",
+"si": "11.0.0"
+}
+]
+}
+],
+"CVE-2026-140009": [
+{
+"e": "npm",
+"g": [
+"GHSA-37g9-w4hg-h9qr"
+],
+"p": "ws",
+"partial": false,
+"r": [
+{
+"ee": "5.2.8"
+},
+{
+"ee": "6.2.7",
+"si": "6.0.0"
+},
+{
+"ee": "7.5.14",
+"si": "7.0.0"
+},
+{
+"ee": "8.23.0",
+"si": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140010": [
+{
+"e": "npm",
+"g": [
+"GHSA-9wmg-23wv-h297"
+],
+"p": "html-minifier",
+"partial": false,
+"r": [
+{
+"ee": "5.0.1",
+"si": "3.1.1"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-9wmg-23wv-h297"
+],
+"p": "html-minifier-next",
+"partial": false,
+"r": [
+{
+"ee": "9.1.2"
+}
+]
+}
+],
+"CVE-2026-140095": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3qgw-g8j9-rcg4"
+],
+"p": "semver",
+"partial": false,
+"r": [
+{
+"ee": "3.1.3"
+}
+]
+}
+],
+"CVE-2026-140097": [
+{
+"e": "npm",
+"g": [
+"GHSA-p4f5-76q4-ffq7"
+],
+"p": "vite",
+"partial": false,
+"r": [
+{
+"ee": "8.3.7",
+"si": "8.3.0"
+},
+{
+"ee": "8.2.5",
+"si": "8.2.0"
+},
+{
+"ee": "8.1.7",
+"si": "8.0.0"
+},
+{
+"ee": "7.3.8",
+"si": "7.0.0"
+},
+{
+"ee": "6.4.6",
+"si": "4.0.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-p4f5-76q4-ffq7"
+],
+"p": "vite-plus",
+"partial": false,
+"r": [
+{
+"ee": "1.5.1"
+}
+]
+}
+],
+"CVE-2026-140102": [
+{
+"e": "npm",
+"g": [
+"GHSA-hvp5-3mrg-q5hg"
+],
+"p": "http-proxy-middleware",
+"partial": false,
+"r": [
+{
+"ee": "2.0.12",
+"si": "0.8.0"
+},
+{
+"ee": "3.0.11",
+"si": "3.0.0-beta.0"
+},
+{
+"ee": "4.2.2",
+"si": "4.0.0-beta.0"
+}
+]
+}
+],
+"CVE-2026-140118": [
+{
+"e": "npm",
+"g": [
+"GHSA-343g-5v7x-x325"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140119": [
+{
+"e": "npm",
+"g": [
+"GHSA-5qxq-cgm8-6j7r"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140229": [
+{
+"e": "npm",
+"g": [
+"GHSA-9239-v992-p74f"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140230": [
+{
+"e": "npm",
+"g": [
+"GHSA-xm6h-2993-3ch9"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140231": [
+{
+"e": "npm",
+"g": [
+"GHSA-9hmx-4f52-v64x"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140234": [
+{
+"e": "npm",
+"g": [
+"GHSA-wpwg-r92p-fjjh"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140235": [
+{
+"e": "npm",
+"g": [
+"GHSA-rgjp-p5j7-w36x"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.0"
+}
+]
+}
+],
+"CVE-2026-140236": [
+{
+"e": "npm",
+"g": [
+"GHSA-qv2w-fc3h-pm27"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140238": [
+{
+"e": "npm",
+"g": [
+"GHSA-mpg7-vg3p-wc3m"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140239": [
+{
+"e": "npm",
+"g": [
+"GHSA-ffhw-4r4q-5cwv"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140240": [
+{
+"e": "npm",
+"g": [
+"GHSA-7c32-79xj-j3jp"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.2"
+}
+]
+}
+],
+"CVE-2026-140241": [
+{
+"e": "npm",
+"g": [
+"GHSA-72fp-85cc-g945"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.22"
+}
+]
+}
+],
+"CVE-2026-140242": [
+{
+"e": "npm",
+"g": [
+"GHSA-ph3c-p786-j4rp"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "7.5.24",
+"si": "7.0.0"
+}
+]
+}
+],
+"CVE-2026-140244": [
+{
+"e": "npm",
+"g": [
+"GHSA-mhqm-9wj8-w7r4"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140245": [
+{
+"e": "npm",
+"g": [
+"GHSA-jmj2-9c5q-vw73"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.5"
+}
+]
+}
+],
+"CVE-2026-140246": [
+{
+"e": "npm",
+"g": [
+"GHSA-hqgx-p3r3-2cfg"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140247": [
+{
+"e": "npm",
+"g": [
+"GHSA-gvrf-jx37-rjv5"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-140248": [
+{
+"e": "npm",
+"g": [
+"GHSA-6wwr-g865-f46r"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.22"
+}
+]
+}
+],
+"CVE-2026-140249": [
+{
+"e": "npm",
+"g": [
+"GHSA-4pf9-5fpx-xmr6"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.5"
+}
+]
+}
+],
+"CVE-2026-140250": [
+{
+"e": "npm",
+"g": [
+"GHSA-3wwj-8j6r-q339"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.5"
+}
+]
+}
+],
+"CVE-2026-140251": [
+{
+"e": "npm",
+"g": [
+"GHSA-98v3-7xjr-fg83"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.22"
+}
+]
+}
+],
+"CVE-2026-140252": [
+{
+"e": "npm",
+"g": [
+"GHSA-25mm-r35j-6hgm"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.0.0",
+"si": "7.5.22"
+}
+]
+}
+],
+"CVE-2026-141544": [
+{
+"e": "npm",
+"g": [
+"GHSA-c3rg-jwq9-3233"
+],
+"p": "@convex-dev/auth",
+"partial": false,
+"r": [
+{
+"ee": "0.0.95"
+}
+]
+}
+],
+"CVE-2026-141547": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-fv38-chg5-6pg2"
+],
+"p": "pdm",
+"partial": false,
+"r": [
+{
+"ee": "2.29.8",
+"si": "2.27.0"
+}
+]
+}
+],
+"CVE-2026-141598": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-5fhc-4v76-7q52"
+],
+"p": "wcmatch",
+"partial": false,
+"r": [
+{
+"ee": "13.0.0"
+}
+]
+}
+],
+"CVE-2026-142596": [
+{
+"e": "npm",
+"g": [
+"GHSA-xfcm-rmv3-crmq"
+],
+"p": "mongoose",
+"partial": false,
+"r": [
+{
+"ee": "8.24.10",
+"si": "8.5.0"
+},
+{
+"ee": "9.12.2",
+"si": "9.0.0"
+}
+]
+}
+],
+"CVE-2026-142610": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-c25c-x5r7-2v5m"
+],
+"p": "laravel/framework",
+"partial": false,
+"r": [
+{
+"ee": "12.74.0"
+},
+{
+"ee": "13.44.1",
+"si": "13.0.0"
+}
+]
+}
+],
+"CVE-2026-142612": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-8h64-cpq2-9h2g"
+],
+"p": "laravel/framework",
+"partial": false,
+"r": [
+{
+"ee": "13.38.0",
+"si": "13.0.0"
+},
+{
+"ee": "12.74.0"
+}
+]
+}
+],
+"CVE-2026-142652": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-96p7-33vc-xgf2"
+],
+"p": "agenta",
+"partial": false,
+"r": [
+{
+"ee": "0.122.5"
+}
+]
+}
+],
+"CVE-2026-143945": [
+{
+"e": "npm",
+"g": [
+"GHSA-x786-6gw9-p85p"
+],
+"p": "node",
+"partial": false,
+"r": [
+{
+"ee": "26.15.1",
+"si": "26.0.0"
+}
+]
+}
+],
+"CVE-2026-144292": [
+{
+"e": "npm",
+"g": [
+"GHSA-hrxw-jjj6-2g2j"
+],
+"p": "dompurify",
+"partial": false,
+"r": [
+{
+"ee": "3.5.0"
+}
+]
+}
+],
+"CVE-2026-144302": [
+{
+"e": "npm",
+"g": [
+"GHSA-pgmr-8h6h-x8vv"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.3"
+}
+]
+}
+],
+"CVE-2026-144303": [
+{
+"e": "npm",
+"g": [
+"GHSA-mxfr-rg9v-vp3c"
+],
+"p": "websocket-driver",
+"partial": false,
+"r": [
+{
+"ee": "0.8.3"
+}
+]
+}
+],
+"CVE-2026-144304": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-6q48-6c7w-9gw2",
+"PYSEC-2026-4320"
+],
+"p": "certifi",
+"partial": false,
+"r": [
+{
+"ee": "2026.10.18",
+"si": "2019.03.09"
+}
+]
+}
+],
+"CVE-2026-144306": [
+{
+"e": "npm",
+"g": [
+"GHSA-c8pq-854x-25q2"
+],
+"p": "engine.io",
+"partial": false,
+"r": [
+{
+"ee": "6.6.13"
+}
+]
+}
+],
+"CVE-2026-144407": [
+{
+"e": "npm",
+"g": [
+"GHSA-7356-3q55-jvxm"
+],
+"p": "@intlify/core",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-7356-3q55-jvxm"
+],
+"p": "@intlify/core-base",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-7356-3q55-jvxm"
+],
+"p": "@intlify/shared",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-7356-3q55-jvxm"
+],
+"p": "@intlify/vue-i18n-core",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-7356-3q55-jvxm"
+],
+"p": "petite-vue-i18n",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-7356-3q55-jvxm"
+],
+"p": "vue-i18n",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+}
+],
+"CVE-2026-144408": [
+{
+"e": "npm",
+"g": [
+"GHSA-9qc3-h48f-7h96"
+],
+"p": "@intlify/core",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-9qc3-h48f-7h96"
+],
+"p": "@intlify/core-base",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-9qc3-h48f-7h96"
+],
+"p": "@intlify/shared",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-9qc3-h48f-7h96"
+],
+"p": "@intlify/vue-i18n-core",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-9qc3-h48f-7h96"
+],
+"p": "petite-vue-i18n",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-9qc3-h48f-7h96"
+],
+"p": "vue-i18n",
+"partial": false,
+"r": [
+{
+"eq": "9.14.5"
+},
+{
+"eq": "10.0.8"
+},
+{
+"ee": "11.4.19",
+"si": "11.1.10"
+},
+{
+"ee": "12.0.0-alpha.10",
+"si": "12.0.0-alpha.4"
+}
+]
+}
+],
+"CVE-2026-144409": [
+{
+"e": "npm",
+"g": [
+"GHSA-mp7h-j8pr-w35w"
+],
+"p": "@intlify/vue-i18n-core",
+"partial": false,
+"r": [
+{
+"ee": "11.4.14",
+"si": "9.2.0-alpha.7"
+},
+{
+"ee": "12.0.0-alpha.5",
+"si": "12.0.0-alpha.1"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-mp7h-j8pr-w35w"
+],
+"p": "petite-vue-i18n",
+"partial": false,
+"r": [
+{
+"ee": "11.4.14",
+"si": "9.2.0-alpha.7"
+},
+{
+"ee": "12.0.0-alpha.5",
+"si": "12.0.0-alpha.1"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-mp7h-j8pr-w35w"
+],
+"p": "vue-i18n",
+"partial": false,
+"r": [
+{
+"ee": "11.4.14",
+"si": "7.0.0"
+},
+{
+"ee": "12.0.0-alpha.5",
+"si": "12.0.0-alpha.1"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-mp7h-j8pr-w35w"
+],
+"p": "vue-i18n-bridge",
+"partial": false,
+"r": [
+{
+"ei": "10.0.0-alpha.1"
+}
+]
+}
+],
+"CVE-2026-144411": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-8hwc-9vw4-p6q9"
+],
+"p": "hermes-agent",
+"partial": false,
+"r": [
+{
+"ee": "0.21.1",
+"si": "0.20.1"
+}
+]
+}
+],
+"CVE-2026-144684": [
+{
+"e": "npm",
+"g": [
+"GHSA-67xj-gfww-g738"
+],
+"p": "postcss-selector-parser",
+"partial": false,
+"r": [
+{
+"ee": "6.1.6",
+"si": "4.0.0-rc.0"
+},
+{
+"ee": "7.1.8",
+"si": "7.0.0"
+}
+]
+}
+],
+"CVE-2026-144963": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-c3cf-rq9c-2hg9"
+],
+"p": "docutils",
+"partial": false,
+"r": [
+{
+"ee": "0.23.1"
+}
+]
+}
+],
+"CVE-2026-145164": [
+{
+"e": "npm",
+"g": [
+"GHSA-67qx-9g9r-35qr"
+],
+"p": "domutils",
+"partial": false,
+"r": [
+{
+"ee": "4.1.0",
+"si": "2.8.0"
+}
+]
+}
+],
+"CVE-2026-145165": [
+{
+"e": "npm",
+"g": [
+"GHSA-42h4-gpjh-8xhf"
+],
+"p": "domutils",
+"partial": false,
+"r": [
+{
+"ee": "4.1.0",
+"si": "1.3.0"
+}
+]
+}
+],
+"CVE-2026-145650": [
+{
+"e": "npm",
+"g": [
+"GHSA-jg5c-8mvg-5wph"
+],
+"p": "pnpm",
+"partial": false,
+"r": [
+{
+"ee": "12.10.0",
+"si": "12.0.0"
+}
+]
+}
+],
+"CVE-2026-145673": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-g5ff-637f-6q2m"
+],
+"p": "litellm",
+"partial": false,
+"r": [
+{
+"ee": "1.95.0"
+}
+]
+}
+],
+"CVE-2026-145674": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-hhww-mrg2-969h"
+],
+"p": "litellm",
+"partial": false,
+"r": [
+{
+"ee": "1.85.0",
+"si": "1.65.5"
+}
+]
+}
+],
+"CVE-2026-145676": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-69x8-hrgq-fjj8"
+],
+"p": "litellm",
+"partial": false,
+"r": [
+{
+"ee": "1.83.0"
+}
+]
+}
+],
+"CVE-2026-145808": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-p9cj-vqc4-6qf6"
+],
+"p": "transformers",
+"partial": false,
+"r": [
+{
+"ee": "5.25.0"
+}
+]
+}
+],
+"CVE-2026-145830": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-7jqv-fw35-gmx9",
+"PYSEC-2026-2230"
+],
+"p": "nbconvert",
+"partial": false,
+"r": [
+{
+"ee": "7.17.1",
+"si": "6.5.0"
+}
+]
+}
+],
+"CVE-2026-146405": [
+{
+"e": "PyPI",
+"g": [
+"PYSEC-2026-4010"
+],
+"p": "local-operator",
+"partial": false,
+"r": [
+{
+"ee": "0.47.5"
+}
+]
+}
+],
+"CVE-2026-146635": [
+{
+"e": "PyPI",
+"g": [
+"PYSEC-2026-4407"
+],
+"p": "supertokens-python",
+"partial": false,
+"r": [
+{
+"ee": "0.29.3"
+},
+{
+"ee": "0.30.4",
+"si": "0.30.0"
+},
+{
+"ee": "0.31.4",
+"si": "0.31.0"
+}
+]
+}
+],
+"CVE-2026-149038": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-vwcw-r26r-22cc"
+],
+"p": "django-cms",
+"partial": false,
+"r": [
+{
+"ee": "5.0.10",
+"si": "3.0"
+},
+{
+"ee": "5.1.1",
+"si": "5.1.0"
+}
+]
+}
+],
+"CVE-2026-149205": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-jqc8-qjfv-5m6r"
+],
+"p": "numcodecs",
+"partial": false,
+"r": [
+{
+"ee": "0.17.1",
+"si": "0.17.0"
+},
+{
+"ee": "0.16.6",
+"si": "0.16.0"
+},
+{
+"ee": "0.15.2",
+"si": "0.1.0"
+}
+]
+}
+],
+"CVE-2026-150312": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-vxwm-8m4v-3m2w"
+],
+"p": "pypdf",
+"partial": false,
+"r": [
+{
+"ee": "7.2.0"
+}
+]
+}
+],
+"CVE-2026-150361": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-26xg-pprf-xrpv"
+],
+"p": "zeep",
+"partial": false,
+"r": [
+{
+"ee": "5.0.0",
+"si": "0.26.0"
+}
+]
+}
+],
+"CVE-2026-150441": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-28fh-3wp4-rx6v"
+],
+"p": "mlflow",
+"partial": false,
+"r": [
+{
+"ee": "3.18.0",
+"si": "3.7.0"
+}
+]
+},
+{
+"e": "PyPI",
+"g": [
+"GHSA-28fh-3wp4-rx6v"
+],
+"p": "mlflow-skinny",
+"partial": false,
+"r": [
+{
+"ee": "3.18.0",
+"si": "3.7.0"
+}
+]
+}
+],
+"CVE-2026-150442": [
+{
+"e": "npm",
+"g": [
+"GHSA-2mw9-3rwf-qwcg"
+],
+"p": "tedious",
+"partial": false,
+"r": [
+{
+"ee": "20.4.1"
+}
+]
+}
+],
+"CVE-2026-150447": [
+{
+"e": "npm",
+"g": [
+"GHSA-27g4-8gfp-mm2j"
+],
+"p": "parse-nested-form-data",
+"partial": false,
+"r": [
+{
+"ee": "1.1.0",
+"si": "1.0.0"
+}
+]
+}
+],
+"CVE-2026-150652": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-j8pm-gj4c-rq4x"
+],
+"p": "league/commonmark",
+"partial": false,
+"r": [
+{
+"ee": "2.9.1",
+"si": "0.6.0"
+}
+]
+}
+],
+"CVE-2026-150653": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-j8pm-gj4c-rq4x"
+],
+"p": "league/commonmark",
+"partial": false,
+"r": [
+{
+"ee": "2.9.1",
+"si": "0.6.0"
+}
+]
+}
+],
+"CVE-2026-18948": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-gg2p-37pv-v7fq"
+],
+"p": "feast",
+"partial": false,
+"r": [
+{
+"ee": "0.67.0"
+}
+]
+}
+],
+"CVE-2026-32274": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3936-cmfr-pm3m",
+"PYSEC-2026-2121"
+],
+"p": "black",
+"partial": false,
+"r": [
+{
+"ee": "26.3.1",
+"si": "24.1.1"
+},
+{
+"ee": "26.3.1"
+}
+]
+}
+],
+"CVE-2026-34543": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-vc68-257w-m432",
+"PYSEC-2026-2850"
+],
+"p": "openexr",
+"partial": false,
+"r": [
+{
+"ee": "3.4.8",
+"si": "3.4.0"
+},
+{
+"ee": "3.3.9",
+"si": "3.3.0"
+},
+{
+"ee": "3.2.7",
+"si": "3.2.0"
+},
+{
+"ee": "3.4.8",
+"si": "3.2.0"
+}
+]
+}
+],
+"CVE-2026-34544": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-h762-rhv3-h25v",
+"PYSEC-2026-2847"
+],
+"p": "openexr",
+"partial": false,
+"r": [
+{
+"ee": "3.4.8",
+"si": "3.4.0"
+},
+{
+"ee": "3.3.9",
+"si": "3.3.0"
+},
+{
+"ee": "3.2.7",
+"si": "3.2.0"
+},
+{
+"ee": "3.4.8",
+"si": "3.2.0"
+}
+]
+}
+],
+"CVE-2026-39370": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-cmcr-q4jf-p6q9"
+],
+"p": "wwbn/avideo",
+"partial": false,
+"r": [
+{
+"ei": "26.0"
+}
+]
+}
+],
+"CVE-2026-40217": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-wxxx-gvqv-xp7p",
+"PYSEC-2026-2601"
+],
+"p": "litellm",
+"partial": false,
+"r": [
+{
+"ee": "1.83.10",
+"si": "1.81.8"
+}
+]
+}
+],
+"CVE-2026-45262": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-5qmh-x653-g8qj"
+],
+"p": "facturascripts/facturascripts",
+"partial": false,
+"r": [
+{
+"ee": "2026.2"
+}
+]
+}
+],
+"CVE-2026-45263": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-2p5x-4jr6-x5jg"
+],
+"p": "facturascripts/facturascripts",
+"partial": false,
+"r": [
+{
+"ee": "2026.2"
+}
+]
+}
+],
+"CVE-2026-45693": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-cv65-7cg8-r623"
+],
+"p": "facturascripts/facturascripts",
+"partial": false,
+"r": [
+{
+"ei": "2026.2"
+}
+]
+}
+],
+"CVE-2026-46636": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-529h-vh3j-85hq"
+],
+"p": "twig/twig",
+"partial": false,
+"r": [
+{
+"ee": "3.27.0"
+}
+]
+}
+],
+"CVE-2026-47142": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-mw6p-33vw-46cc"
+],
+"p": "mantisbt/mantisbt",
+"partial": false,
+"r": [
+{
+"ee": "2.28.4"
+}
+]
+}
+],
+"CVE-2026-47677": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-c67f-gmxw-mj93"
+],
+"p": "facturascripts/facturascripts",
+"partial": false,
+"r": [
+{
+"ee": "2026.3"
+}
+]
+}
+],
+"CVE-2026-4810": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-rg7c-g689-fr3x",
+"PYSEC-2026-344"
+],
+"p": "google-adk",
+"partial": false,
+"r": [
+{
+"ee": "1.28.1",
+"si": "1.7.0"
+},
+{
+"ee": "2.0.0a2",
+"si": "2.0.0a1"
+}
+]
+}
+],
+"CVE-2026-48118": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-mxpf-qgg6-v3ff"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-48356": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-p3ch-8535-fp8j"
+],
+"p": "magento/community-edition",
+"partial": false,
+"r": [
+{
+"ei": "2.4.6-p15"
+},
+{
+"eq": "2.4.6"
+},
+{
+"ei": "2.4.7-p10",
+"si": "2.4.7-beta1"
+},
+{
+"eq": "2.4.7"
+},
+{
+"ei": "2.4.8-p5",
+"si": "2.4.8-beta1"
+},
+{
+"eq": "2.4.8"
+},
+{
+"ei": "2.4.9-beta1",
+"si": "2.4.9-alpha1"
+},
+{
+"eq": "2.4.9"
+}
+]
+},
+{
+"e": "Packagist",
+"g": [
+"GHSA-p3ch-8535-fp8j"
+],
+"p": "magento/project-community-edition",
+"partial": false,
+"r": [
+{
+"ei": "2.0.2"
+}
+]
+}
+],
+"CVE-2026-49259": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-w2w5-w2pw-r929"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-49273": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-v84x-qvhg-f36r"
+],
+"p": "mantisbt/mantisbt",
+"partial": false,
+"r": [
+{
+"ee": "2.28.4",
+"si": "1.3.0"
+}
+]
+}
+],
+"CVE-2026-52847": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-77x8-3v3h-hrhv"
+],
+"p": "mantisbt/mantisbt",
+"partial": false,
+"r": [
+{
+"ee": "2.28.4"
+}
+]
+}
+],
+"CVE-2026-52881": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-vcrw-4xvv-jh49"
+],
+"p": "mantisbt/mantisbt",
+"partial": false,
+"r": [
+{
+"ee": "2.28.4"
+}
+]
+}
+],
+"CVE-2026-53998": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-gfv3-m769-5xm3"
+],
+"p": "arize-phoenix",
+"partial": false,
+"r": [
+{
+"ee": "15.7.0",
+"si": "13.0.0"
+}
+]
+}
+],
+"CVE-2026-54064": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-465g-4q99-5x86"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-54065": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-c9xg-64p9-f2jj"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-55372": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-4chg-4752-w88r"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-55560": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-wm65-64rq-rh8r"
+],
+"p": "wsgidav",
+"partial": false,
+"r": [
+{
+"ee": "4.3.5"
+}
+]
+}
+],
+"CVE-2026-59972": [
+{
+"e": "npm",
+"g": [
+"GHSA-2756-j7rr-9464"
+],
+"p": "unzipper",
+"partial": false,
+"r": [
+{
+"ee": "0.12.5"
+}
+]
+}
+],
+"CVE-2026-59988": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-86mf-q4h5-69gp"
+],
+"p": "django-docutils",
+"partial": false,
+"r": [
+{
+"ee": "0.30.0"
+}
+]
+}
+],
+"CVE-2026-61500": [
+{
+"e": "npm",
+"g": [
+"GHSA-xxrm-3f86-v97j"
+],
+"p": "hfs",
+"partial": false,
+"r": [
+{
+"ee": "3.2.1",
+"si": "3.0.0"
+}
+]
+}
+],
+"CVE-2026-61832": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-9xfw-vx6g-wpmm"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-6204": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-pr3g-phhr-h8fh"
+],
+"p": "librenms/librenms",
+"partial": false,
+"r": [
+{
+"ee": "26.3.0",
+"si": "1.48"
+}
+]
+}
+],
+"CVE-2026-62678": [
+{
+"e": "npm",
+"g": [
+"GHSA-33x2-jv8j-4cxv"
+],
+"p": "kanban",
+"partial": false,
+"r": [
+{
+"ee": "0.1.66"
+}
+]
+}
+],
+"CVE-2026-62944": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-h2wf-967x-gxvw"
+],
+"p": "mantisbt/mantisbt",
+"partial": false,
+"r": [
+{
+"ee": "2.28.4"
+}
+]
+}
+],
+"CVE-2026-62970": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-x88r-fhx7-52h6"
+],
+"p": "nextcloud-mcp-server",
+"partial": false,
+"r": [
+{
+"ee": "0.126.4"
+}
+]
+}
+],
+"CVE-2026-62980": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-88pj-cgpg-492r"
+],
+"p": "bracex",
+"partial": false,
+"r": [
+{
+"ee": "2.7"
+}
+]
+}
+],
+"CVE-2026-62981": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-q3p5-v4g2-85hm"
+],
+"p": "bracex",
+"partial": false,
+"r": [
+{
+"ee": "2.7"
+}
+]
+}
+],
+"CVE-2026-63129": [
+{
+"e": "npm",
+"g": [
+"GHSA-2m9m-6cr5-9x25"
+],
+"p": "@connorbritain/mssql-mcp-core",
+"partial": false,
+"r": [
+{
+"ee": "0.6.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-2m9m-6cr5-9x25"
+],
+"p": "@connorbritain/mssql-mcp-reader",
+"partial": false,
+"r": [
+{
+"ee": "0.5.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-2m9m-6cr5-9x25"
+],
+"p": "@connorbritain/mssql-mcp-server",
+"partial": false,
+"r": [
+{
+"ee": "0.6.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-2m9m-6cr5-9x25"
+],
+"p": "@connorbritain/mssql-mcp-writer",
+"partial": false,
+"r": [
+{
+"ee": "0.5.0"
+}
+]
+}
+],
+"CVE-2026-63185": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-f5rx-pv38-28f9"
+],
+"p": "bracex",
+"partial": false,
+"r": [
+{
+"ee": "3.0"
+}
+]
+}
+],
+"CVE-2026-63304": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-j44m-77cc-p3cc"
+],
+"p": "wwbn/avideo",
+"partial": false,
+"r": [
+{
+"ee": "29.1.0"
+}
+]
+}
+],
+"CVE-2026-63305": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-g9x9-q7qj-6mv5"
+],
+"p": "wwbn/avideo",
+"partial": false,
+"r": [
+{
+"ee": "29.1.0"
+}
+]
+}
+],
+"CVE-2026-63347": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-6v4p-4w5x-9fp2"
+],
+"p": "suricata-update",
+"partial": false,
+"r": [
+{
+"ee": "1.3.8"
+}
+]
+}
+],
+"CVE-2026-63411": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-xwcw-j52r-34x4"
+],
+"p": "jane-php/open-api-3",
+"partial": false,
+"r": [
+{
+"ee": "7.12.0"
+}
+]
+}
+],
+"CVE-2026-63412": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-q8v2-3j4h-xg2p"
+],
+"p": "jane-php/open-api-3",
+"partial": false,
+"r": [
+{
+"ee": "7.12.0"
+}
+]
+}
+],
+"CVE-2026-63413": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-x9xr-53qx-9qcf"
+],
+"p": "jane-php/open-api-3",
+"partial": false,
+"r": [
+{
+"ee": "7.12.0"
+}
+]
+}
+],
+"CVE-2026-63415": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-c3cj-3p6p-j822"
+],
+"p": "jane-php/open-api-3",
+"partial": false,
+"r": [
+{
+"ee": "7.12.0"
+}
+]
+}
+],
+"CVE-2026-64849": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-7gwp-5pfp-969j",
+"PYSEC-2026-3687"
+],
+"p": "mlflow",
+"partial": false,
+"r": [
+{
+"ee": "3.15.0",
+"si": "3.10.0"
+},
+{
+"ee": "3.15.0"
+}
+]
+}
+],
+"CVE-2026-67532": [
+{
+"e": "npm",
+"g": [
+"GHSA-hvvp-67p3-j379"
+],
+"p": "@frontmcp/auth",
+"partial": false,
+"r": [
+{
+"ee": "1.5.4"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-hvvp-67p3-j379"
+],
+"p": "@frontmcp/sdk",
+"partial": false,
+"r": [
+{
+"ee": "1.5.4"
+}
+]
+}
+],
+"CVE-2026-67534": [
+{
+"e": "npm",
+"g": [
+"GHSA-h8wf-g76c-wjwg"
+],
+"p": "frontmcp",
+"partial": false,
+"r": [
+{
+"ee": "1.5.7"
+}
+]
+}
+],
+"CVE-2026-68934": [
+{
+"e": "npm",
+"g": [
+"GHSA-jq3q-62jc-fqq9"
+],
+"p": "code-review-mcp-server",
+"partial": false,
+"r": [
+{
+"ee": "1.5.3"
+}
+]
+}
+],
+"CVE-2026-69154": [
+{
+"e": "npm",
+"g": [
+"GHSA-9q2g-22gh-hmgg"
+],
+"p": "coder.coder-remote",
+"partial": false,
+"r": [
+{
+"ee": "1.14.6",
+"si": "0.1.20"
+}
+]
+}
+],
+"CVE-2026-69178": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-743w-g9pf-8p94"
+],
+"p": "tastyigniter/tastyigniter",
+"partial": false,
+"r": [
+{
+"ee": "4.3.1"
+}
+]
+}
+],
+"CVE-2026-69179": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-7wwv-x6mc-pxqx"
+],
+"p": "tastyigniter/tastyigniter",
+"partial": false,
+"r": [
+{
+"ee": "4.3.1"
+}
+]
+}
+],
+"CVE-2026-69180": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-v7c9-gjc9-fv7g"
+],
+"p": "tastyigniter/ti-ext-payregister",
+"partial": false,
+"r": [
+{
+"ee": "4.1.2",
+"si": "4.0.0"
+}
+]
+}
+],
+"CVE-2026-69181": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-rj59-9f77-mvg5"
+],
+"p": "tastyigniter/tastyigniter",
+"partial": false,
+"r": [
+{
+"ee": "4.3.1"
+}
+]
+}
+],
+"CVE-2026-71481": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-82w8-65qw-gch6"
+],
+"p": "altcha-org/altcha",
+"partial": false,
+"r": [
+{
+"ee": "2.0.3",
+"si": "2.0.0"
+}
+]
+}
+],
+"CVE-2026-71484": [
+{
+"e": "npm",
+"g": [
+"GHSA-q786-2x7v-hqmc"
+],
+"p": "@contract-case/case-connector",
+"partial": false,
+"r": [
+{
+"ee": "0.30.0",
+"si": "0.16.0"
+}
+]
+}
+],
+"CVE-2026-71496": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-rm67-g9ch-vxff"
+],
+"p": "poweradmin/poweradmin",
+"partial": false,
+"r": [
+{
+"ee": "3.9.11",
+"si": "3.0.0"
+},
+{
+"ee": "4.2.5",
+"si": "4.0.0"
+},
+{
+"ee": "4.3.4",
+"si": "4.3.0"
+}
+]
+}
+],
+"CVE-2026-73864": [
+{
+"e": "npm",
+"g": [
+"GHSA-88q3-gch3-5396"
+],
+"p": "install-artifact-from-github",
+"partial": false,
+"r": [
+{
+"ee": "1.7.0"
+}
+]
+}
+],
+"CVE-2026-75522": [
+{
+"e": "npm",
+"g": [
+"GHSA-4c2f-96cf-f5fc"
+],
+"p": "@openeudi/openid4vp",
+"partial": false,
+"r": [
+{
+"ee": "0.8.1"
+}
+]
+}
+],
+"CVE-2026-76807": [
+{
+"e": "npm",
+"g": [
+"GHSA-833v-v58w-294h"
+],
+"p": "@doist/todoist-mcp",
+"partial": false,
+"r": [
+{
+"ee": "10.3.3"
+}
+]
+}
+],
+"CVE-2026-76818": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-r7wg-f7r2-8wf7"
+],
+"p": "axon-mcp",
+"partial": false,
+"r": [
+{
+"ei": "0.1.0"
+}
+]
+}
+],
+"CVE-2026-76844": [
+{
+"e": "npm",
+"g": [
+"GHSA-g84c-rxfj-3j2c"
+],
+"p": "webpack-dev-middleware",
+"partial": false,
+"r": [
+{
+"ee": "8.3.0",
+"si": "8.0.0"
+},
+{
+"ee": "7.4.6"
+}
+]
+}
+],
+"CVE-2026-76913": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-qv4m-m73m-8hj7"
+],
+"p": "notrinos/notrinos-erp",
+"partial": false,
+"r": [
+{
+"ee": "1.1.0"
+}
+]
+}
+],
+"CVE-2026-77283": [
+{
+"e": "npm",
+"g": [
+"GHSA-mx6p-3fg7-v6pj"
+],
+"p": "obsidian-sync-mcp",
+"partial": false,
+"r": [
+{
+"ee": "0.5.7"
+}
+]
+}
+],
+"CVE-2026-77284": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-c57w-9q2x-54pc"
+],
+"p": "morgan",
+"partial": false,
+"r": [
+{
+"ee": "0.15.0"
+}
+]
+}
+],
+"CVE-2026-77309": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-jrjx-9jjw-747m"
+],
+"p": "ait-gui",
+"partial": false,
+"r": [
+{
+"ee": "2.5.1",
+"si": "1.0.0"
+}
+]
+}
+],
+"CVE-2026-77312": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-p34x-fmph-9fjx"
+],
+"p": "flyto-core",
+"partial": false,
+"r": [
+{
+"ee": "2.26.8"
+}
+]
+}
+],
+"CVE-2026-77313": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-pfg2-w999-497v"
+],
+"p": "flyto-core",
+"partial": false,
+"r": [
+{
+"ee": "2.26.8"
+}
+]
+}
+],
+"CVE-2026-77315": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-2mr3-rxrq-238c"
+],
+"p": "flyto-core",
+"partial": false,
+"r": [
+{
+"ee": "2.26.8"
+}
+]
+}
+],
+"CVE-2026-77316": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-6pm8-6f34-9v3g"
+],
+"p": "flyto-core",
+"partial": false,
+"r": [
+{
+"ee": "2.26.8"
+}
+]
+}
+],
+"CVE-2026-77318": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-24pw-rf5p-mgp7"
+],
+"p": "jupyter-mcp-server",
+"partial": false,
+"r": [
+{
+"ee": "1.0.3"
+}
+]
+}
+],
+"CVE-2026-77319": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-cmwh-g2h8-c222"
+],
+"p": "poweradmin/poweradmin",
+"partial": false,
+"r": [
+{
+"ee": "4.2.5",
+"si": "4.1.0"
+},
+{
+"ee": "4.3.4",
+"si": "4.3.0"
+}
+]
+}
+],
+"CVE-2026-77359": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-9x8x-crjq-g64h"
+],
+"p": "jupyter-mcp-server",
+"partial": false,
+"r": [
+{
+"ee": "1.0.3"
+}
+]
+}
+],
+"CVE-2026-77383": [
+{
+"e": "npm",
+"g": [
+"GHSA-4jx9-2fwj-pg4j"
+],
+"p": "mcp-ssh-manager",
+"partial": false,
+"r": [
+{
+"ee": "3.6.7"
+}
+]
+}
+],
+"CVE-2026-77402": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-c84m-p8px-4wpx"
+],
+"p": "spiral/framework",
+"partial": false,
+"r": [
+{
+"ee": "3.13.1"
+},
+{
+"ee": "3.17.1",
+"si": "3.14.0"
+}
+]
+},
+{
+"e": "Packagist",
+"g": [
+"GHSA-c84m-p8px-4wpx"
+],
+"p": "spiral/session",
+"partial": false,
+"r": [
+{
+"ee": "3.13.1"
+},
+{
+"ee": "3.17.1",
+"si": "3.14.0"
+}
+]
+}
+],
+"CVE-2026-77479": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-ccv3-xq4j-5gw7"
+],
+"p": "fittrackee",
+"partial": false,
+"r": [
+{
+"ee": "1.3.3"
+}
+]
+}
+],
+"CVE-2026-77526": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-hgjx-r89m-m7v4"
+],
+"p": "facturascripts/facturascripts",
+"partial": false,
+"r": [
+{
+"ee": "2026.3",
+"si": "2025"
+}
+]
+}
+],
+"CVE-2026-77576": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-6x95-wq6m-qwpf"
+],
+"p": "pygeoapi",
+"partial": false,
+"r": [
+{
+"ee": "0.23.5",
+"si": "0.23.0"
+}
+]
+}
+],
+"CVE-2026-80205": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-rrv8-h7p8-rx55",
+"PYSEC-2026-3750"
+],
+"p": "nltk",
+"partial": false,
+"r": [
+{
+"ee": "3.10.0"
+}
+]
+}
+],
+"CVE-2026-81874": [
+{
+"e": "npm",
+"g": [
+"GHSA-f3h5-h6ch-chp2"
+],
+"p": "keyguard-express",
+"partial": false,
+"r": [
+{
+"ee": "0.4.0"
+}
+]
+}
+],
+"CVE-2026-82400": [
+{
+"e": "npm",
+"g": [
+"GHSA-m735-6r63-9h7q"
+],
+"p": "@opena2a/aim-sdk",
+"partial": false,
+"r": [
+{
+"ee": "1.0.3",
+"si": "1.0.0"
+}
+]
+}
+],
+"CVE-2026-83816": [
+{
+"e": "npm",
+"g": [
+"GHSA-3mgh-93r5-r7jf"
+],
+"p": "codewhale",
+"partial": false,
+"r": [
+{
+"ee": "0.9.0"
+}
+]
+}
+],
+"CVE-2026-83817": [
+{
+"e": "npm",
+"g": [
+"GHSA-8hp3-xxrg-v9c8"
+],
+"p": "codewhale",
+"partial": false,
+"r": [
+{
+"ee": "0.9.0"
+}
+]
+}
+],
+"CVE-2026-84991": [
+{
+"e": "npm",
+"g": [
+"GHSA-647v-fx48-f595"
+],
+"p": "whatsapp-api-js",
+"partial": false,
+"r": [
+{
+"ee": "6.2.2"
+}
+]
+}
+],
+"CVE-2026-85273": [
+{
+"e": "npm",
+"g": [
+"GHSA-h8xp-g5cq-35xw"
+],
+"p": "braintrust",
+"partial": false,
+"r": [
+{
+"ee": "3.23.1",
+"si": "0.4.0"
+}
+]
+}
+],
+"CVE-2026-85276": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-xwg7-7579-vg67"
+],
+"p": "braintrust",
+"partial": false,
+"r": [
+{
+"ee": "0.28.0",
+"si": "0.2.0"
+}
+]
+}
+],
+"CVE-2026-85281": [
+{
+"e": "npm",
+"g": [
+"GHSA-5r4m-2pw8-7gvw"
+],
+"p": "express-restify-mongoose",
+"partial": false,
+"r": [
+{
+"ee": "9.0.13"
+}
+]
+}
+],
+"CVE-2026-85282": [
+{
+"e": "npm",
+"g": [
+"GHSA-grmc-r8vw-226r"
+],
+"p": "enclave-vm",
+"partial": false,
+"r": [
+{
+"ee": "2.15.0"
+}
+]
+}
+],
+"CVE-2026-85283": [
+{
+"e": "npm",
+"g": [
+"GHSA-6mpw-63xj-mghh"
+],
+"p": "enclave-vm",
+"partial": false,
+"r": [
+{
+"ee": "2.15.0"
+}
+]
+}
+],
+"CVE-2026-85710": [
+{
+"e": "npm",
+"g": [
+"GHSA-qh3v-q696-68m4"
+],
+"p": "middleware-if-unless",
+"partial": false,
+"r": [
+{
+"ee": "1.6.1",
+"si": "1.6.0"
+}
+]
+}
+],
+"CVE-2026-85735": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-56qh-7rgp-wfgr"
+],
+"p": "mcp-shell-server",
+"partial": false,
+"r": [
+{
+"ee": "1.1.2"
+}
+]
+}
+],
+"CVE-2026-86046": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-259w-wmqg-fp76"
+],
+"p": "termux-sync",
+"partial": false,
+"r": [
+{
+"ee": "1.2.4"
+}
+]
+}
+],
+"CVE-2026-86430": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-j8pm-gj4c-rq4x"
+],
+"p": "league/commonmark",
+"partial": false,
+"r": [
+{
+"ee": "2.9.1",
+"si": "0.6.0"
+}
+]
+}
+],
+"CVE-2026-88990": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-32cf-mp5x-gv7j"
+],
+"p": "symbiote/silverstripe-advancedworkflow",
+"partial": false,
+"r": [
+{
+"ee": "6.4.6"
+},
+{
+"ee": "7.2.4",
+"si": "7.0.0-alpha1"
+}
+]
+}
+],
+"CVE-2026-88991": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-8f3c-h6mw-83ch"
+],
+"p": "silverstripe/userforms",
+"partial": false,
+"r": [
+{
+"ee": "6.4.10"
+},
+{
+"ee": "7.1.4",
+"si": "7.0.0-alpha1"
+},
+{
+"eq": "8.x-dev"
+}
+]
+}
+],
+"CVE-2026-91115": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-c94f-87xg-65wf"
+],
+"p": "silverstripe/framework",
+"partial": false,
+"r": [
+{
+"ee": "6.2.13",
+"si": "6.0.0"
+}
+]
+}
+],
+"CVE-2026-94561": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-8xch-674f-grqr"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.01",
+"si": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-94562": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-hjxg-4v29-j33c"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.01"
+}
+]
+}
+],
+"CVE-2026-94564": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-7pv3-g7fw-7xhq"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.01"
+}
+]
+}
+],
+"CVE-2026-94565": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-662q-v5rm-78gm"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.6.01",
+"si": "3.0.0"
+}
+]
+}
+],
+"CVE-2026-94567": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-cp55-wmv6-wxpp"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.5.12"
+},
+{
+"si": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-94597": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-2cvj-x8hg-6wcq"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.5.12"
+},
+{
+"si": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-94598": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-p7cw-whjw-crcm"
+],
+"p": "nukeviet/nukeviet",
+"partial": false,
+"r": [
+{
+"ee": "4.5.12",
+"si": "4.5.08"
+},
+{
+"si": "4.6.00"
+}
+]
+}
+],
+"CVE-2026-95855": [
+{
+"e": "npm",
+"g": [
+"GHSA-jwj7-74jh-p5c4"
+],
+"p": "@circleci/mcp-server-circleci",
+"partial": false,
+"r": [
+{
+"ee": "0.17.0"
+}
+]
+}
+],
+"CVE-2026-95856": [
+{
+"e": "npm",
+"g": [
+"GHSA-m9x7-h9px-p447"
+],
+"p": "@circleci/mcp-server-circleci",
+"partial": false,
+"r": [
+{
+"ee": "0.16.1"
+}
+]
+}
+],
+"CVE-2026-95857": [
+{
+"e": "npm",
+"g": [
+"GHSA-4pxc-9x5p-39fc"
+],
+"p": "@circleci/mcp-server-circleci",
+"partial": false,
+"r": [
+{
+"ee": "0.19.1"
+}
+]
+}
+],
+"CVE-2026-95858": [
+{
+"e": "npm",
+"g": [
+"GHSA-xv5j-cwgj-22r4"
+],
+"p": "@circleci/mcp-server-circleci",
+"partial": false,
+"r": [
+{
+"ee": "0.19.2",
+"si": "0.16.1"
+}
+]
+}
+],
+"CVE-2026-96630": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-q5mp-gfjf-cf2j"
+],
+"p": "adminneo-org/adminneo",
+"partial": false,
+"r": [
+{
+"ee": "5.5.1"
+}
+]
+}
+],
+"CVE-2026-96631": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-79wv-8rh2-9vp2"
+],
+"p": "adminneo-org/adminneo",
+"partial": false,
+"r": [
+{
+"ee": "5.5.1",
+"si": "4.6.0"
+}
+]
+}
+],
+"CVE-2026-96632": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-rx7m-wxwq-vxr9"
+],
+"p": "adminneo-org/adminneo",
+"partial": false,
+"r": [
+{
+"ee": "5.5.1"
+}
+]
+}
+],
+"CVE-2026-96633": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-6vfx-w7q3-42gq"
+],
+"p": "adminneo-org/adminneo",
+"partial": false,
+"r": [
+{
+"ee": "5.5.1"
+}
+]
+}
+],
+"CVE-2026-96749": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-v4x9-3549-crwv",
+"PYSEC-2026-4296"
+],
+"p": "pymongo",
+"partial": false,
+"r": [
+{
+"ee": "4.18.2"
+}
+]
+}
+],
+"CVE-2026-97386": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-cj6c-8r52-wgg4"
+],
+"p": "abstractintegratedmodule",
+"partial": false,
+"r": [
+{
+"si": "0.1.0"
+}
+]
+}
+],
+"CVE-2026-97388": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-68x5-h4fj-7x4j"
+],
+"p": "sylius/paypal-plugin",
+"partial": false,
+"r": [
+{
+"ee": "1.7.9"
+},
+{
+"ee": "2.0.11",
+"si": "2.0.0"
+}
+]
+}
+],
+"CVE-2026-97391": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-g3hq-hphg-8fhh"
+],
+"p": "pheditor/pheditor",
+"partial": false,
+"r": [
+{
+"ee": "2.0.7"
+}
+]
+}
+]
+},
+"ecosystems": [
+"npm",
+"PyPI",
+"Packagist"
+],
+"fetched": "2026-12-24T08:16:45Z",
+"source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
+}
