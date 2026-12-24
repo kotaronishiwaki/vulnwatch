@@ -905,6 +905,22 @@
 ]
 }
 ],
+"CVE-2025-71325": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-9gvj-pp9x-gcfr",
+"PYSEC-2026-1788"
+],
+"p": "picklescan",
+"partial": false,
+"r": [
+{
+"ee": "0.0.27"
+}
+]
+}
+],
 "CVE-2026-102343": [
 {
 "e": "npm",
@@ -5902,6 +5918,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-24T08:16:45Z",
+"fetched": "2026-12-24T15:12:50Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
