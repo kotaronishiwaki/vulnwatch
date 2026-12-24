@@ -1,24 +1,14 @@
 {
- "at": "2026-12-24T20:12:38Z",
+ "at": "2026-12-24T21:11:34Z",
  "events": [
   {
-   "cve": "CVE-2026-142657",
-   "kind": "update",
-   "changes": [
-    "CVSSスコアが 8.8 から 7.8（重要）に変更されました。"
-   ],
+   "cve": "CVE-2026-124757",
+   "kind": "new",
+   "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-159548",
-   "kind": "update",
-   "changes": [
-    "参考情報が 2 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-159599",
+   "cve": "CVE-2026-159594",
    "kind": "new",
    "changes": [],
    "major": false
