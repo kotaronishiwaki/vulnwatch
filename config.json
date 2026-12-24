@@ -64,7 +64,7 @@
   "x402": {
     "enabled": true,
     "pay_to": "0x0AC54421740927bFE6d0722c1fa1b703E5dfDfB4",
-    "price": "0.01",
+    "price": "0.02",
     "network": "eip155:8453",
     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     "asset_name": "USD Coin",
