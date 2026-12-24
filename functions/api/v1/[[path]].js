@@ -314,9 +314,8 @@ const ABOUT = {
     'Suited to periodic monitoring. ' + SCOPE + ' Returns 200 without charge when nothing changed.',
   // facilitator（CDP）は、説明が長い支払いを受け付けない（686文字で 400、400文字なら通った。2026-12-24）。438文字の check は通っている。どの説明も 440文字より短くする
   deps: 'Check installed dependencies (npm, PyPI, Packagist) for vulnerable versions. Send name@version pairs, or POST a lockfile ' +
-    '(package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt, poetry.lock, uv.lock, composer.lock). Returns only the affected dependencies, ' +
-    'with CVE, CVSS, exploitation status and the fixed version. Covers CVEs with CVSS 7.0+ or in CISA KEV; ranges from GitHub Advisory Database via OSV. ' +
-    'Free when no dependency is listed.',
+    '(package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt, poetry.lock, uv.lock, composer.lock). Returns only the affected ones, ' +
+    'with CVE, CVSS, exploitation status and the fixed version. Covers CVEs with CVSS 7.0+ or in CISA KEV. Free when no dependency is listed.',
 };
 const PATHS = { search: '/api/v1/search', check: '/api/v1/check', changes: '/api/v1/changes', deps: '/api/v1/deps' };
 const DEPS_FILES = 'package-lock.json, npm-shrinkwrap.json, pnpm-lock.yaml, yarn.lock, requirements.txt (== pins only), Pipfile.lock, poetry.lock, uv.lock, composer.lock';
