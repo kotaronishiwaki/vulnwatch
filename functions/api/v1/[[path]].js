@@ -312,10 +312,11 @@ const ABOUT = {
     SCOPE + ' Unknown products return 404 without charge.',
   changes: 'List vulnerabilities that were added or changed after a given time: new CVEs, newly confirmed exploitation (CISA KEV), score changes. ' +
     'Suited to periodic monitoring. ' + SCOPE + ' Returns 200 without charge when nothing changed.',
-  deps: 'Check a project\'s installed dependencies (npm, PyPI, Packagist) for vulnerable versions. POST a lockfile (package-lock.json, pnpm-lock.yaml, yarn.lock, ' +
-    'requirements.txt, Pipfile.lock, poetry.lock, uv.lock, composer.lock) or send name@version pairs; returns only the dependencies whose version is in an affected range, ' +
-    'with the CVE, CVSS, exploitation status, the matched range and the version to upgrade to. Ranges come from the GitHub Advisory Database and the PyPI Advisory Database (via OSV). ' +
-    SCOPE + ' Returns 200 without charge when no dependency has a listed advisory.',
+  // facilitator（CDP）は、説明が長い支払いを受け付けない（686文字で 400、400文字なら通った。2026-12-24）。438文字の check は通っている。どの説明も 440文字より短くする
+  deps: 'Check installed dependencies (npm, PyPI, Packagist) for vulnerable versions. Send name@version pairs, or POST a lockfile ' +
+    '(package-lock.json, pnpm-lock.yaml, yarn.lock, requirements.txt, poetry.lock, uv.lock, composer.lock). Returns only the affected dependencies, ' +
+    'with CVE, CVSS, exploitation status and the fixed version. Covers CVEs with CVSS 7.0+ or in CISA KEV; ranges from GitHub Advisory Database via OSV. ' +
+    'Free when no dependency is listed.',
 };
 const PATHS = { search: '/api/v1/search', check: '/api/v1/check', changes: '/api/v1/changes', deps: '/api/v1/deps' };
 const DEPS_FILES = 'package-lock.json, npm-shrinkwrap.json, pnpm-lock.yaml, yarn.lock, requirements.txt (== pins only), Pipfile.lock, poetry.lock, uv.lock, composer.lock';

@@ -134,6 +134,7 @@ test('paid /api/v1/deps: asks for payment and reveals nothing before it', async 
   const body = await res.json();
   assert.equal(body.resource.url, 'https://example.com/api/v1/deps');
   assert.equal(body.accepts[0].payTo, '0xPayTo');
+  assert.ok(body.resource.description.length <= 440, 'facilitator rejects long descriptions');
   assert.equal(body.extensions.bazaar.info.input.method, 'GET');
   assert.ok(body.extensions.bazaar.info.input.queryParams.pkg);
   assert.equal(body.affected, undefined);  // 照合の結果は、支払いの前には出さない（見本は extensions の中だけ）
