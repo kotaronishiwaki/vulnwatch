@@ -80,9 +80,16 @@ def _paid_note(cfg, base):
     from . import paidapi  # ここで読む（paidapi がこのファイルの record を使うため）
     if not paidapi.enabled(cfg):
         return ""
+    from . import osv
     t = paidapi.terms(cfg)
+    deps = (f"  - 依存ファイルの照合: `curl --data-binary @package-lock.json \"{base}/api/v1/deps?file=package-lock.json\"`（POST）。"
+            "ロックファイル（package-lock.json、pnpm-lock.yaml、yarn.lock、Pipfile.lock、poetry.lock、uv.lock、composer.lock）か、== で固定した requirements.txt を送ると、"
+            "インストールされている版が影響範囲に入る依存だけを返す（`affected`。当たった範囲と修正版つき）。範囲から判断できない件は `needs_review`。"
+            f"「名前@版」の並びなら `{base}/api/v1/deps?ecosystem=npm&pkg=vite@7.3.6,lodash@4.17.20`。"
+            "範囲は GitHub Advisory Database と PyPI Advisory Database（OSV 経由）。対象は npm、PyPI、Packagist。どの依存にも掲載中の件が無ければ無料。送ったファイルは保存されない\n"
+            if osv.enabled(cfg) else "")
     return (f"- 有料API（x402、1回 {t['price']} {t['currency']}、{t['chain']}）: x402 で支払える場合だけ使う。支払えないときは上の無料のファイルを使う。"
-            f"使い方と支払いの条件は {base}/api/v1 （無料）\n"
+            f"使い方と支払いの条件は {base}/api/v1 （無料）\n" + deps +
             f"  - バージョン照合: `{base}/api/v1/check?pkg=nginx@1.24.0,openssl@3.0.1` 。製品名（CPEの識別子の形）と版を渡すと、"
             "NVD の「影響するバージョンの範囲」と照合して、該当（affected）、非該当（not_affected）、判定できない（undetermined）を返す。"
             "該当した範囲と修正された版も付く。無料のファイルには、この範囲は入っていない\n"

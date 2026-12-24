@@ -80,5 +80,10 @@
     "address": "",
     "phone": "",
     "email": "globe.labo@gmail.com"
+  },
+  "deps": {
+    "enabled": true,
+    "ecosystems": ["npm", "PyPI", "Packagist"],
+    "refresh_hours": 6
   }
 }

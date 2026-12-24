@@ -7,7 +7,7 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
-from . import aifeed, insights, names, paidapi, sharebar, thumb
+from . import aifeed, insights, names, osv, paidapi, sharebar, thumb
 from .store import kev_at, public_url, sev_ja
 
 JST = timezone(timedelta(hours=9))
@@ -246,16 +246,20 @@ def privacy_page(cfg):
         t = paidapi.terms(cfg)
         host = t["facilitator"].split("//")[-1].split("/")[0]
         who = "Coinbase Developer Platform" if host.endswith("cdp.coinbase.com") else host
-        kept = ("支払いが確定した呼び出しについて、日時、呼ばれた窓口、指定の内容（製品名とバージョン、検索の名前、CVE番号など）、"
+        deps_on = osv.enabled(cfg)
+        kept = ("支払いが確定した呼び出しについて、日時、呼ばれた窓口、指定の内容（製品名とバージョン、検索の名前、CVE番号など"
+                + ("。依存ファイルの照合では、ファイルの種類と調べた依存の数だけで、ファイルの中身は記録しません" if deps_on else "") + "）、"
                 "支払いに使われたウォレットのアドレス、取引の番号、クライアントが名乗る名前（User-Agent）を記録します。"
                 "どの窓口がどう使われているかを知り、サービスを直すためだけに使い、1年で消します。IPアドレスは記録しません。"
                 "支払いに至らなかった要求は記録しません。" if cfg["x402"].get("log_calls")
                 else "検索の内容や支払いの情報を、サイトの側で保存しません。")
+        deps_item = ("\n<li>依存ファイルの照合（/api/v1/deps）に送られた依存ファイル（package-lock.json など）や「名前@版」の並びは、照合の結果を返すためだけにその場で読み、保存しません。"
+                     "照合に使う範囲のデータ（GitHub Advisory Database など）はサイトの側に置いてあり、送られたファイルを外部へ送ることもありません。</li>" if deps_on else "")
         parts.append(f'''<h2>エージェント向けの有料API（/api/v1）</h2>
 <ul class="bullets">
 <li>支払いは {E(t["chain"])} 上の {E(t["currency"])} で行われます。支払いに使われたウォレットのアドレスと取引の内容は、ブロックチェーンの性質上、誰でも見られる形で記録されます。</li>
 <li>支払いの検証と確定は、外部の事業者（{E(who)}）に任せています。そのために、支払いの署名と条件を同社へ送ります。</li>
-<li>運営者は、利用者の秘密鍵を受け取りません。{kept}</li>
+<li>運営者は、利用者の秘密鍵を受け取りません。{kept}</li>{deps_item}
 </ul>''')
     if alerts_on(cfg):
         parts.append('''<h2>メール通知</h2>
@@ -551,22 +555,38 @@ def slides(cfg, out, ordered):
 </section>'''
 
 
+def deps_credit(cfg):
+    """編集方針のページに入れる、依存ファイルの照合の出典（CC-BY 4.0 の表記）。無効なら空。"""
+    if not osv.enabled(cfg):
+        return ""
+    return ('<p>有料APIの依存ファイルの照合（<a href="ai.html#deps">AIで使う</a>）で使うパッケージごとの影響範囲は、'
+            '<a href="https://github.com/github/advisory-database" rel="noopener">GitHub Advisory Database</a> と '
+            '<a href="https://github.com/pypa/advisory-database" rel="noopener">PyPI Advisory Database</a>（どちらも CC-BY 4.0）を、'
+            '<a href="https://osv.dev/" rel="noopener">OSV</a> の一括データから取り込んでいます。照合の対象は、上の情報源で掲載した件だけです。</p>')
+
+
 def ai_page(base, cfg):
     """「AIで使う」ページ。利用者がAIに渡す依頼文と、データの場所を案内する。"""
     paid = ""
     if paidapi.enabled(cfg):  # 有料API（x402）を出しているときだけ案内する
         t = paidapi.terms(cfg)
+        deps_li = deps_fine = ""
+        if osv.enabled(cfg):  # 依存ファイルの照合（/api/v1/deps）
+            deps_li = f'''
+<li id="deps"><b>依存ファイルの照合</b> <code>curl --data-binary @package-lock.json "{base}/api/v1/deps?file=package-lock.json"</code> … ロックファイルを送ると、インストールされている版が影響範囲に入る依存だけを、CVE番号、CVSS、悪用確認の有無、当たった範囲、修正された版つきで返します。範囲から判断できない件は「要確認」として分けます。読めるのは package-lock.json、pnpm-lock.yaml、yarn.lock、requirements.txt（<code>==</code> で固定した行）、Pipfile.lock、poetry.lock、uv.lock、composer.lock。「名前@版」の並び（<code>?ecosystem=npm&amp;pkg=vite@7.3.6</code>）でも調べられます。どの依存にも掲載中の件が無ければ無料です。送られたファイルは保存しません</li>'''
+            deps_fine = '''
+<p class="fine">依存ファイルの照合に使う影響範囲は、GitHub Advisory Database と PyPI Advisory Database（どちらも CC-BY 4.0、<a href="https://osv.dev/" rel="noopener">OSV</a> 経由）から取り、数時間ごとに更新します。対象は npm、PyPI、Packagist のパッケージのうち、このサイトに載せている件だけなので、「該当なし」は「安全」を意味しません。npm audit、pip-audit、composer audit などと併用してください。</p>'''
         paid = f'''
 <h2>エージェント向けのAPI（有料、x402）</h2>
 <p>AIエージェントが、登録もAPIキーも無しに、1回ごとに支払って使えるAPIです。支払いは <a href="https://www.x402.org/" rel="noopener">x402</a>（HTTP 402 を使う、AIエージェント向けの支払いの仕組み）で、1回の取得につき {E(t["price"])} {E(t["currency"])}（{E(t["chain"])}）。上の無料のデータは、これまでどおり使えます。</p>
-<ul class="bullets">
+<ul class="bullets">{deps_li}
 <li><b>バージョン照合</b> <code>{base}/api/v1/check?pkg=nginx@1.24.0,openssl@3.0.1</code> … 製品名と版を渡すと、NVD の「影響するバージョンの範囲」と照合して、該当・非該当・判定できない、のどれかを返します。該当した範囲と、修正された版も付きます。1回で20組まで。この範囲は、無料のデータには入っていません</li>
 <li><b>変化の取得</b> <code>{base}/api/v1/changes?since=日時</code> … その日時より後に追加・変更された件（新着、悪用の確認、スコアの変更）を返します。変化が無ければ無料です</li>
 <li><b>検索</b> <code>{base}/api/v1/search?q=nginx,postgresql</code> … 名前のどれかに関係しそうな件。<code>&amp;min=9</code>、<code>&amp;only=kev</code>、<code>&amp;limit=10</code> で絞れます</li>
 <li><b>1件の記録</b> <code>{base}/api/v1/cve/CVE番号</code></li>
 <li><code>{base}/api/v1</code> … 使い方と支払いの条件（無料）</li>
 </ul>
-<p class="fine">バージョン照合の対象は、このサイトに載せている件（CVSS 7.0以上、または悪用確認済み）だけです。「非該当」は「安全」を意味しません。NVD の分析が済んでいない件は「判定できない」と返します。</p>
+<p class="fine">バージョン照合の対象は、このサイトに載せている件（CVSS 7.0以上、または悪用確認済み）だけです。「非該当」は「安全」を意味しません。NVD の分析が済んでいない件は「判定できない」と返します。</p>{deps_fine}
 <p class="fine">支払いが確定したときだけデータを返します。掲載していない番号や製品、誤った指定には、支払いを求めずにエラーを返します。提供後の返金はできません（<a href="tokushoho.html">特定商取引法に基づく表記</a>）。</p>'''
     mcp = ""
     if paidapi.enabled(cfg):  # MCP サーバー（functions/mcp.js）は有料APIと同じ索引を読むので、それがあるときだけ案内する
@@ -970,7 +990,7 @@ def build(root, out, cfg, items, now):
                            "利用者の情報の扱い。閲覧の記録、ブラウザに保存するもの、AI向けの窓口（MCP）で受け取るもの。", "privacy.html"))
     w("about.html", page(cfg, "", "編集方針と出典", '''<h1>編集方針と出典</h1>
 <h2>情報の出どころ</h2><p>記事は、次の公開情報だけをもとに作っています。他のニュースサイトの記事は材料にしていません。</p>
-<ul class="bullets"><li>NVD（米国立標準技術研究所の脆弱性データベース）</li><li>CISA KEV（米サイバーセキュリティ庁による、悪用が確認された脆弱性の一覧）</li><li>JVN iPedia（IPAとJPCERT/CCが運営する脆弱性対策情報データベース）</li><li>FIRST EPSS（悪用される確率の推定値）</li></ul>
+<ul class="bullets"><li>NVD（米国立標準技術研究所の脆弱性データベース）</li><li>CISA KEV（米サイバーセキュリティ庁による、悪用が確認された脆弱性の一覧）</li><li>JVN iPedia（IPAとJPCERT/CCが運営する脆弱性対策情報データベース）</li><li>FIRST EPSS（悪用される確率の推定値）</li></ul>''' + deps_credit(cfg) + '''
 <p class="fine">This product uses the NVD API but is not endorsed or certified by the NVD.</p>
 <h2>掲載の基準</h2><p>CVSSスコアが7.0以上のもの、または攻撃での悪用が確認されたもの（CISA KEVに載ったもの）を載せています。</p>
 <h2>AIの使い方</h2><p>要約文はAIが書いています。AIには出典の内容だけを渡し、書かれた数値や番号が出典にあるかを機械的に照合して、合わない要約は掲載しません。更新履歴の文は、数値の差分から機械的に作っています。</p>
@@ -985,6 +1005,9 @@ def build(root, out, cfg, items, now):
     n_paid = paidapi.write(out, cfg, ordered, now)
     if n_paid:
         print(f"[info] 有料API（x402）: {n_paid}件を索引に入れました（{cfg['x402'].get('network')}）")
+    n_deps = osv.write(out, cfg, items, root, now)
+    if n_deps:
+        print(f"[info] 依存ファイルの照合: {n_deps}行の索引を作りました（有料APIの /api/v1/deps）")
     w("search.json", search_index(ordered, cfg))
     with open(os.path.join(out, "feed-index.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(feed_index(ordered, cfg))  # 改行を \n に固定する（functions/feed.js が行の区切りに使う）

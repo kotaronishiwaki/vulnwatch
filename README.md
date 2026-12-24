@@ -24,8 +24,11 @@
 | `functions/feed.js` | 自分専用のRSS（`/feed?watch=製品名,…`）。Cloudflare Pages Functions で動き、`feed-index.txt` を読んで絞り込む |
 | `pipeline/affected.py` | 保存済みの件に、影響するバージョンの範囲（NVD）を少しずつ足す |
 | `pipeline/paidapi.py` | AIエージェント向けの有料API（x402）が読むデータ（`api/v1/meta.json`、`index.txt`、`affected.txt`、`d/番号.jsonl`） |
-| `functions/api/v1/[[path]].js` | 有料API（バージョン照合、変化の取得、検索、1件の記録）。x402 v2 で支払いを受けてからJSONを返す |
+| `functions/api/v1/[[path]].js` | 有料API（依存ファイルの照合、バージョン照合、変化の取得、検索、1件の記録）。x402 v2 で支払いを受けてからJSONを返す |
 | `functions/mcp.js` | MCP サーバー（`POST /mcp`、Streamable HTTP、無料・認証なし）。道具は `search_vulnerabilities` と `get_vulnerability`。有料APIと同じ索引を読み、バージョンの範囲は外して返す |
+| `pipeline/osv.py` | 有料APIの依存ファイルの照合に使う、パッケージごとの影響範囲。OSV の一括データ（GitHub Advisory Database、PyPI Advisory Database）から、掲載中の CVE の分だけを `data/osv.json` に取り込み、`api/v1/pkgs.txt` と `deps.json` を作る |
+| `functions/api/deps.js` | 依存ファイルの照合の部品（ロックファイルの読み取りと照合）。有料APIの `/api/v1/deps` が使う。ここ自体は窓口を持たない（`/api/deps` は 404） |
+| `tests/deps.test.mjs` | 依存ファイルの照合と、有料の道筋（`/api/v1/deps`）の試験（`node --test tests/deps.test.mjs`、ネットワーク不要。支払いは模擬） |
 | `config.json` | サイト名、掲載基準、広告、紹介リンク、決済リンク |
 | `.github/workflows/update.yml` | 毎時の自動実行と公開 |
 
@@ -86,6 +89,7 @@ AIエージェントが、登録もAPIキーも無しに、1回ごとに USDC �
 | URL | 内容 |
 |---|---|
 | `/api/v1` | 使い方と支払いの条件（無料） |
+| `/api/v1/deps`（POST、本文に依存ファイル。`?file=package-lock.json`） | 依存ファイルの照合。影響のある依存だけを修正版つきで返す。`?ecosystem=npm&pkg=名前@版,…`（GET）でもよい。どの依存にも掲載中の件が無ければ無料。下の「依存ファイルの照合」を参照 |
 | `/api/v1/check?pkg=nginx@1.24.0,openssl@3.0.1` | バージョン照合。その版が影響を受けるかを判定する。1回で20組まで |
 | `/api/v1/changes?since=日時` | その日時より後に追加・変更された件。`&only=kev`、`&limit`（最大50）、`&offset`。変化が無ければ無料 |
 | `/api/v1/search?q=nginx,redis` | 名前のどれかに関係しそうな件。`&min=9`、`&only=kev`、`&limit=10`（最大25）。`q` を省くと新しい順 |
@@ -155,6 +159,33 @@ USDC 以外、0.1 USDC を超える金額、案内（`/api/v1`）と違う受け
 
 手元で試す: `npx wrangler@4 pages dev public`（リポジトリ直下で実行）で `/api/v1` が動きます。
 試したあとは、できた `.wrangler/` を消してください。
+
+## 依存ファイルの照合（有料APIの /api/v1/deps）
+
+ロックファイルを受け取り、インストールされている版が、このサイトに掲載中の脆弱性の影響範囲に入る依存だけを返します。
+有料API（x402）の道筋の1つで、料金と支払いの流れは他の道筋と同じです（支払いの無い要求には 402）。
+
+    curl --data-binary @package-lock.json "https://zeijaku.com/api/v1/deps?file=package-lock.json"
+    curl -H "Content-Type: application/json" -d '{"ecosystem":"npm","packages":["vite@7.3.6"]}' https://zeijaku.com/api/v1/deps
+    curl "https://zeijaku.com/api/v1/deps?ecosystem=npm&pkg=vite@7.3.6,lodash@4.17.20"
+
+- 読めるファイル: package-lock.json / npm-shrinkwrap.json（v1〜v3）、pnpm-lock.yaml（v5〜v9）、yarn.lock（v1 と Berry）、requirements.txt（`==` で固定した行だけ）、Pipfile.lock、poetry.lock、uv.lock、composer.lock。package.json は固定した版だけを見る
+- 返すもの: `packages`（パッケージと版ごとのまとめ。当たった CVE、悪用確認、最大の CVSS、上げる先 `upgrade_to`）、`affected`（1件ずつ。当たった範囲 `matched_range` と修正版 `fixed_in`、記事のURL）、`needs_review`（範囲から判断できない件）、`skipped`（固定されていない、git から入れたなど、調べなかったもの）
+- 料金を取るとき: 送られた依存のうち1つでも、名前が掲載中の件に出てくるとき（`summary.listed_packages` が1以上）。版が当たらず `affected` が空でも有料。402 か 200 かで版の当たり外れが分かると、支払わずに照合できてしまうため
+- 無料で答えるとき: どの依存の名前も掲載中の件に出てこない（200、`"charged": false`）、ファイルが読めない・指定が誤り（400）、大きすぎる（413）
+- 範囲の出どころ: OSV（https://osv.dev）の一括データ `https://osv-vulnerabilities.storage.googleapis.com/<エコシステム>/all.zip` のうち、GitHub Advisory Database（`GHSA-`）と PyPI Advisory Database（`PYSEC-`）の記録だけ（どちらも CC-BY 4.0 で、商用でも使える。出典は編集方針のページと「AIで使う」ページ、応答の `source` に出す）。悪性パッケージの `MAL-` などは使わない
+- 範囲は NVD の範囲（`facts.affected`、CPE の製品名。`/api/v1/check` が使う）とは別に持つ。npm や PyPI のパッケージ名は CPE の製品名と合わないことが多いため
+- 取り込むのは、掲載中の CVE に当たる記録だけ（2026-12-20 時点で 266件の CVE、160パッケージ、294行）。`data/osv.json` に保存し、`deps.refresh_hours`（既定6時間）ごとに取り直す。npm の all.zip は 200MB を超えるので、毎時は取らない。取れなかったエコシステムは前回の結果を使い続ける
+- 止めるときは `config.json` の `deps.enabled` を false にする。索引を作らなくなり、`/api/v1/deps` は 404 になり、案内（`/api/v1`）からも消える。有料API全体（`x402.enabled`）を止めたときも動かない
+- 呼び出しの記録（`x402.log_calls`）に残すのは、ファイルの種類、エコシステム、調べた依存の数だけ（GET のときは `pkg` の指定も）。POST された依存ファイルの中身は保存も記録もしない
+- x402 の一覧（Bazaar）には、GET の形（`ecosystem` と `pkg`）で載せる。見本は `api/v1/deps.json` の `example`（実際に該当する組み合わせを `osv.write()` が選ぶ）
+- 照合の対象はこのサイトの掲載基準（CVSS 7.0以上、または悪用確認済み）のままで、掲載を始めた 2026年11月より前の件はほとんど入っていない。「該当なし」は「安全」ではない。応答の `coverage` にもそう書いてある
+- 無料枠は1回の処理時間が短い。手元の計測では 360KB の package-lock.json で数ミリ秒（初回は 15ms 前後）。数MB の大きなファイルは時間切れになるおそれがある（上限は 5MB、依存 2万個）
+
+手元で試す:
+
+    node --test tests/deps.test.mjs
+    npx wrangler@4 pages dev public    # リポジトリ直下で。run.py で public/ を作ってから
 
 ## メール通知を試す
 

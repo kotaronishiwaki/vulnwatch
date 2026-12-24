@@ -77,5 +77,10 @@
     "address": "",
     "phone": "",
     "email": "contact@example.com"
+  },
+  "deps": {
+    "enabled": true,
+    "ecosystems": ["npm", "PyPI", "Packagist"],
+    "refresh_hours": 6
   }
 }

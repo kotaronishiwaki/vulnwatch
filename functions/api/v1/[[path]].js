@@ -10,6 +10,12 @@
 //                                    その版が影響を受けるかの判定（有料）。NVD の範囲と照合する。20組まで
 //   GET /api/v1/changes?since=2026-12-01T00:00:00Z
 //                                    その時刻より後に変わった件（有料。変化が無ければ無料）。&only=kev、&limit、&offset
+//   POST /api/v1/deps?file=package-lock.json
+//                                    依存ファイルの照合（有料）。本文に依存ファイルをそのまま入れる（curl --data-binary @package-lock.json）。
+//                                    本文が JSON の {"ecosystem":"npm","packages":["vite@7.3.6", …]} でもよい。
+//                                    GET /api/v1/deps?ecosystem=npm&pkg=vite@7.3.6,… でも同じ照合ができる。
+//                                    範囲は OSV（GitHub Advisory Database、PyPI Advisory Database）。掲載中の件にどの依存の名前も出てこなければ無料。
+//                                    config.json の deps.enabled が false なら 404（処理は ../deps.js）
 //
 // 支払いの流れ（x402 v2）:
 //   1. PAYMENT-SIGNATURE ヘッダーの無い要求には 402 と PAYMENT-REQUIRED ヘッダー（条件のJSONをbase64にしたもの）を返す
@@ -22,6 +28,7 @@
 // 無料枠は1回の処理時間が短いので、索引は文字列の検索だけで照合し、JSONに直すのは返す件だけにする。
 
 import { parseWords } from '../../feed.js';
+import { run as runDeps, MAX_BODY, MAX_DEPS } from '../deps.js';
 
 const MAX_LIMIT = 25;    // 1回の応答に付ける記録の数
 const MAX_CHANGES = 50;  // 変化の取得で、1回に返す件数
@@ -29,6 +36,7 @@ const MAX_PKGS = 20;     // バージョン照合で、1回に調べる「名前
 const ALNUM = /[a-z0-9]/;
 const CORS = {
   'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'PAYMENT-SIGNATURE, Content-Type',
   'Access-Control-Expose-Headers': 'PAYMENT-REQUIRED, PAYMENT-RESPONSE',
 };
@@ -304,8 +312,31 @@ const ABOUT = {
     SCOPE + ' Unknown products return 404 without charge.',
   changes: 'List vulnerabilities that were added or changed after a given time: new CVEs, newly confirmed exploitation (CISA KEV), score changes. ' +
     'Suited to periodic monitoring. ' + SCOPE + ' Returns 200 without charge when nothing changed.',
+  deps: 'Check a project\'s installed dependencies (npm, PyPI, Packagist) for vulnerable versions. POST a lockfile (package-lock.json, pnpm-lock.yaml, yarn.lock, ' +
+    'requirements.txt, Pipfile.lock, poetry.lock, uv.lock, composer.lock) or send name@version pairs; returns only the dependencies whose version is in an affected range, ' +
+    'with the CVE, CVSS, exploitation status, the matched range and the version to upgrade to. Ranges come from the GitHub Advisory Database and the PyPI Advisory Database (via OSV). ' +
+    SCOPE + ' Returns 200 without charge when no dependency has a listed advisory.',
 };
-const PATHS = { search: '/api/v1/search', check: '/api/v1/check', changes: '/api/v1/changes' };
+const PATHS = { search: '/api/v1/search', check: '/api/v1/check', changes: '/api/v1/changes', deps: '/api/v1/deps' };
+const DEPS_FILES = 'package-lock.json, npm-shrinkwrap.json, pnpm-lock.yaml, yarn.lock, requirements.txt (== pins only), Pipfile.lock, poetry.lock, uv.lock, composer.lock';
+
+// 依存ファイルの照合の見本。dmeta は api/v1/deps.json（pipeline/osv.py が、実際に該当する組み合わせを1つ入れる）
+function depsExample(meta, dmeta, origin) {
+  const c = (dmeta && dmeta.example) || { ecosystem: 'npm', package: 'vite', version: '7.3.6', fixed_in: '7.3.8', id: 'CVE-2026-0001', cvss: 9.1, exploited: false };
+  const hit = {
+    package: c.package, version: c.version, cve: c.id, cvss: c.cvss === undefined ? null : c.cvss, exploited: !!c.exploited,
+    url: origin + '/v/' + c.id, matched_range: '>= ' + c.version + ', < ' + c.fixed_in, fixed_in: c.fixed_in,
+  };
+  return {
+    ecosystem: c.ecosystem, pkg: c.package + '@' + c.version,
+    output: {
+      generated: meta.generated, file: 'list', ecosystem: c.ecosystem, checked: 1,
+      summary: { listed_packages: 1, affected_packages: 1, affected: 1, needs_review: 0, skipped: 0 },
+      packages: [{ package: c.package, version: c.version, cves: [c.id], exploited: !!c.exploited, max_cvss: hit.cvss, upgrade_to: c.fixed_in }],
+      affected: [hit], needs_review: [], skipped: [],
+    },
+  };
+}
 
 function checkExample(meta, origin) {
   const c = meta.example_check || { package: 'nginx', version: '1.24.0', vendor: 'f5', id: 'CVE-2026-0001' };
@@ -320,7 +351,7 @@ function checkExample(meta, origin) {
   };
 }
 
-export function bazaar(meta, route, cveId, origin) {
+export function bazaar(meta, route, cveId, origin, dmeta) {
   const ex = meta.example || null;
   const str = { type: 'string' };
   const input = { type: 'http', method: 'GET' };
@@ -338,6 +369,14 @@ export function bazaar(meta, route, cveId, origin) {
     const c = checkExample(meta, origin);
     qp({ pkg: c.pkg }, { pkg: { ...str, description: 'Comma-separated name@version pairs, up to ' + MAX_PKGS + '. The name is a product name (CPE style, e.g. nginx, log4j, http_server) or vendor:product (e.g. apache:http_server).' } }, ['pkg']);
     out = c.output;
+  } else if (route === 'deps') {
+    // 一覧には GET の形（名前@版の並び）で載せる。依存ファイルを POST する形は、案内（/api/v1）と説明に書く
+    const d = depsExample(meta, dmeta, origin);
+    qp({ ecosystem: d.ecosystem, pkg: d.pkg }, {
+      ecosystem: { ...str, enum: ['npm', 'PyPI', 'Packagist'], description: 'Package ecosystem of the names in pkg.' },
+      pkg: { ...str, description: 'Comma-separated installed versions as name@version, e.g. vite@7.3.6,@babel/core@7.24.0. To check a whole lockfile, POST it to this URL instead (see ' + origin + '/api/v1).' },
+    }, ['ecosystem', 'pkg']);
+    out = d.output;
   } else if (route === 'changes') {
     qp({ since: '2026-12-01T00:00:00Z', only: 'kev' }, {
       since: { ...str, description: 'ISO 8601 time. Items updated after this are returned. Defaults to 24 hours ago.' },
@@ -371,7 +410,7 @@ export function bazaar(meta, route, cveId, origin) {
   return ext;
 }
 
-function describe(meta, origin) {
+function describe(meta, origin, dmeta) {
   const r = meta.requirements;
   const c = checkExample(meta, origin);
   return {
@@ -386,6 +425,19 @@ function describe(meta, origin) {
       note: 'Request without PAYMENT-SIGNATURE returns 402 with the PAYMENT-REQUIRED header. You are charged only for 200 responses that carry PAYMENT-RESPONSE.',
     },
     endpoints: [
+      ...(dmeta ? [{
+        method: 'POST', path: '/api/v1/deps', paid: true,
+        summary: 'Which of my dependencies are vulnerable? Send a lockfile; get back only the dependencies whose installed version is affected, with the version to upgrade to.',
+        body: 'The dependency file as-is (pass its name in ?file=), or JSON {"ecosystem":"npm","packages":["name@version", ...]}. GET with ?ecosystem=npm&pkg=name@version,... also works for short lists.',
+        files: DEPS_FILES,
+        ecosystems: dmeta.ecosystems || [],
+        limits: { max_bytes: MAX_BODY, max_dependencies: MAX_DEPS },
+        usage: 'curl --data-binary @package-lock.json "' + origin + '/api/v1/deps?file=package-lock.json"  (returns 402; resend the same request with PAYMENT-SIGNATURE)',
+        example: origin + '/api/v1/deps?ecosystem=' + depsExample(meta, dmeta, origin).ecosystem + '&pkg=' + encodeURIComponent(depsExample(meta, dmeta, origin).pkg),
+        note: 'Ranges come from package advisories (' + (dmeta.source || 'GitHub Advisory Database and PyPI Advisory Database, via OSV') + ') for ' + dmeta.cves + ' listed CVEs in ' + dmeta.packages + ' packages. ' +
+          'Returns 200 without charge ("charged": false) when none of the dependencies has a listed advisory. Otherwise the request is charged, even if no installed version turns out to be affected. ' +
+          'Unreadable files return 400 without charge. Files are not stored. An empty "affected" list does not mean the project has no vulnerabilities.',
+      }] : []),
       {
         method: 'GET', path: '/api/v1/check', paid: true,
         summary: 'Is this version affected? Matches name@version pairs against NVD affected-version ranges.',
@@ -469,11 +521,13 @@ async function facilitator(meta, env, path, payload, requirements) {
 // 残すのは日時、道筋、指定、支払ったウォレットのアドレス、取引の番号、クライアントの名乗り（User-Agent）だけ。
 // IPアドレスは残さない。ここを変えるときは、プライバシーポリシー（build.privacy_page()）も直す。
 const LOG_TTL = 365 * 86400;  // 1年で自動的に消える
-const LOG_PARAMS = ['pkg', 'q', 'min', 'only', 'limit', 'since', 'offset'];
+const LOG_PARAMS = ['pkg', 'ecosystem', 'q', 'min', 'only', 'limit', 'since', 'offset'];
 
-export function callRecord(now, route, cveId, params, settled, userAgent, count) {
+// extra は、URL に出ない指定のうち残すもの（依存ファイルの照合では、ファイルの種類と調べた数だけ。ファイルの中身は残さない）
+export function callRecord(now, route, cveId, params, settled, userAgent, count, extra) {
   const query = {};
   for (const k of LOG_PARAMS) if (params.has(k)) query[k] = String(params.get(k)).slice(0, 400);
+  Object.assign(query, extra || {});
   const tx = String(settled.transaction || '');
   return {
     key: 'pay:' + now.toISOString() + ':' + (tx.replace(/^0x/, '').slice(0, 8) || 'notx'),
@@ -488,7 +542,9 @@ export function callRecord(now, route, cveId, params, settled, userAgent, count)
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  if (request.method !== 'GET') return json(405, { error: 'method not allowed' }, { Allow: 'GET, OPTIONS' });
+  const path = url.pathname.replace(/^\/api\/v1\/?/, '').replace(/\/+$/, '');
+  // POST を受けるのは、依存ファイルの照合だけ
+  if (request.method !== 'GET' && !(request.method === 'POST' && path === 'deps')) return json(405, { error: 'method not allowed' }, { Allow: path === 'deps' ? 'GET, POST, OPTIONS' : 'GET, OPTIONS' });
 
   const read = async (name) => {
     const res = await env.ASSETS.fetch(new URL('/api/v1/' + name, url));
@@ -498,8 +554,9 @@ export async function onRequest({ request, env }) {
   try { meta = JSON.parse(await read('meta.json')); } catch (e) { meta = null; }
   if (!meta || !meta.requirements) return json(404, { error: 'this API is not available' });
 
-  const path = url.pathname.replace(/^\/api\/v1\/?/, '').replace(/\/+$/, '');
-  if (path === '') return json(200, describe(meta, url.origin), { 'Cache-Control': 'public, max-age=900' });
+  let dmeta = null;  // 依存ファイルの照合の索引の説明。無ければ、その道筋は出していない（config.json の deps.enabled）
+  if (path === '' || path === 'deps') { try { dmeta = JSON.parse(await read('deps.json')); } catch (e) { dmeta = null; } }
+  if (path === '') return json(200, describe(meta, url.origin, dmeta), { 'Cache-Control': 'public, max-age=900' });
 
   // 何を返すかを先に決める（誤った要求や、無い番号・無い製品には、支払いを求めずに答える）
   const cve = /^cve\/(CVE-\d{4}-\d{4,})$/i.exec(path);
@@ -510,6 +567,7 @@ export async function onRequest({ request, env }) {
   const unavailable = () => json(503, { error: 'data is unavailable' }, { 'Retry-After': '600' });
 
   let build;         // 支払いの検証のあとで呼び、返す本体を作る。作れなければ null
+  let logExtra = null;
   let advertise = false;  // 指定が足りない要求にも、支払いの無いあいだは 402 で条件を見せる（一覧の検査が何も付けずに呼ぶため）
   if (route === 'check') {
     if (!p.get('pkg')) {
@@ -541,6 +599,39 @@ export async function onRequest({ request, env }) {
           })),
         };
       };
+    }
+  } else if (route === 'deps') {
+    if (!dmeta) return json(404, { error: 'not found', see: url.origin + '/api/v1' });
+    const how = 'POST the dependency file as the body with ?file=<name> (' + DEPS_FILES + '), or send JSON {"ecosystem":"npm","packages":["name@version"]}, or GET ?ecosystem=npm&pkg=name@version,...';
+    let input = null;
+    if (request.method === 'POST') {
+      const tooLarge = () => json(413, { error: 'the file is too large (limit ' + MAX_BODY + ' bytes). Send the name@version pairs as JSON instead.' });
+      if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY) return tooLarge();
+      const text = await request.text();
+      if (text.length > MAX_BODY) return tooLarge();
+      if (text.trim()) {
+        input = { filename: p.get('file') || '', content: text };
+        if (!input.filename && (request.headers.get('Content-Type') || '').includes('application/json')) {
+          try {
+            const j = JSON.parse(text);
+            if (j && Array.isArray(j.packages) && j.ecosystem) input = { ecosystem: j.ecosystem, packages: j.packages };
+            else if (j && typeof j.content === 'string' && typeof j.filename === 'string') input = { filename: j.filename, content: j.content };
+          } catch (e) { /* 依存ファイルとして読む */ }
+        }
+      }
+    } else if (p.get('pkg')) {
+      input = { ecosystem: p.get('ecosystem'), packages: p.get('pkg').split(',').map((x) => x.trim()).filter(Boolean) };
+    }
+    if (!input) {
+      if (sig) return json(400, { error: 'nothing to check. ' + how });
+      advertise = true;
+    } else {
+      const out = await runDeps(read, url.origin, input);
+      if (out.error) return json(out.unavailable ? 503 : 400, out.unavailable ? out : { ...out, usage: how }, out.unavailable ? { 'Retry-After': '600' } : undefined);
+      // どの依存の名前も掲載中の件に出てこなければ、無料で答える（版が当たるかどうかは、支払いの前には教えない）
+      if (!out.summary.listed_packages) return json(200, { ...out, charged: false });
+      logExtra = { file: out.file, ecosystem: out.ecosystem, checked: out.checked };
+      build = async () => out;
     }
   } else {
     const index = await read('index.txt');
@@ -594,7 +685,7 @@ export async function onRequest({ request, env }) {
         ...SERVICE, iconUrl: url.origin + '/static/icon-192.png',
       },
       accepts: [requirements],
-      extensions: { bazaar: bazaar(meta, route, cve ? cve[1].toUpperCase() : null, url.origin) },
+      extensions: { bazaar: bazaar(meta, route, cve ? cve[1].toUpperCase() : null, url.origin, dmeta) },
     };
     return json(402, body, { 'PAYMENT-REQUIRED': b64(body), ...extra });
   };
@@ -624,8 +715,8 @@ export async function onRequest({ request, env }) {
   if (meta.log && env.PAID_LOG) {
     // 記録に失敗しても、支払い済みの応答は必ず返す
     try {
-      const n = Array.isArray(body.items) ? body.items.length : Array.isArray(body.results) ? body.results.length : 1;
-      const rec = callRecord(new Date(), route, cve ? cve[1].toUpperCase() : null, p, s, request.headers.get('User-Agent'), n);
+      const n = Array.isArray(body.items) ? body.items.length : Array.isArray(body.results) ? body.results.length : Array.isArray(body.affected) ? body.affected.length : 1;
+      const rec = callRecord(new Date(), route, cve ? cve[1].toUpperCase() : null, p, s, request.headers.get('User-Agent'), n, logExtra);
       await env.PAID_LOG.put(rec.key, JSON.stringify(rec.value), { expirationTtl: LOG_TTL });
     } catch (e) { console.log('x402 log failed', String(e)); }
   }
