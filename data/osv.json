@@ -3995,6 +3995,37 @@
 ]
 }
 ],
+"CVE-2026-159417": [
+{
+"e": "npm",
+"g": [
+"GHSA-v5f6-vr9p-5pr6"
+],
+"p": "@convex-dev/auth",
+"partial": false,
+"r": [
+{
+"ee": "0.0.99"
+}
+]
+}
+],
+"CVE-2026-159421": [
+{
+"e": "npm",
+"g": [
+"GHSA-hmvv-g278-4x95"
+],
+"p": "@convex-dev/auth",
+"partial": false,
+"r": [
+{
+"ee": "0.0.98",
+"si": "0.0.25"
+}
+]
+}
+],
 "CVE-2026-18948": [
 {
 "e": "PyPI",
@@ -5918,6 +5949,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-24T15:12:50Z",
+"fetched": "2026-12-24T22:11:48Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
