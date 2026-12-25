@@ -4134,6 +4134,21 @@
 ]
 }
 ],
+"CVE-2026-40035": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-vg9h-jx4v-cwx2"
+],
+"p": "dfir-unfurl",
+"partial": false,
+"r": [
+{
+"ee": "20260405"
+}
+]
+}
+],
 "CVE-2026-40217": [
 {
 "e": "PyPI",
@@ -5949,6 +5964,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-25T11:11:44Z",
+"fetched": "2026-12-25T18:14:57Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
