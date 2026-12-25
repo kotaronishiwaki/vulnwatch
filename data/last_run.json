@@ -1,54 +1,12 @@
 {
- "at": "2026-12-25T08:16:30Z",
+ "at": "2026-12-25T09:13:54Z",
  "events": [
   {
-   "cve": "CVE-2026-143802",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-157056",
+   "cve": "CVE-2026-159651",
    "kind": "update",
    "changes": [
-    "JVNが日本語の情報を公開しました（JVNDB-2026-000210）。"
+    "参考情報が 1 件追加されました。"
    ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-158620",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-158621",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-158622",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-158623",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-159363",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-159364",
-   "kind": "new",
-   "changes": [],
    "major": false
   }
  ]
