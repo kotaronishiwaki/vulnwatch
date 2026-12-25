@@ -1,4 +1,21 @@
 {
- "at": "2026-12-25T01:13:55Z",
- "events": []
+ "at": "2026-12-25T02:17:52Z",
+ "events": [
+  {
+   "cve": "CVE-2026-156479",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 6.7（警告）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-159651",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  }
+ ]
 }
