@@ -1,4 +1,32 @@
 {
- "at": "2026-12-24T23:11:47Z",
- "events": []
+ "at": "2026-12-25T00:31:05Z",
+ "events": [
+  {
+   "cve": "CVE-2026-134923",
+   "kind": "update",
+   "changes": [
+    "公式の説明文が更新されました。",
+    "参考情報が 15 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-159296",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-159612",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-159651",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  }
+ ]
 }
