@@ -1,19 +1,4 @@
 {
- "at": "2026-12-25T19:11:07Z",
- "events": [
-  {
-   "cve": "CVE-2026-159651",
-   "kind": "update",
-   "changes": [
-    "参考情報が 3 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-160039",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  }
- ]
+ "at": "2026-12-25T20:12:31Z",
+ "events": []
 }
