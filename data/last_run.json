@@ -1,23 +1,32 @@
 {
- "at": "2026-12-26T04:14:34Z",
+ "at": "2026-12-26T05:12:20Z",
  "events": [
   {
-   "cve": "CVE-2026-145737",
-   "kind": "update",
-   "changes": [
-    "CVSSスコアが 9.9 から 9.3（緊急）に変更されました。",
-    "公式の説明文が更新されました。"
-   ],
+   "cve": "CVE-2026-131919",
+   "kind": "new",
+   "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-146900",
+   "cve": "CVE-2026-160127",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-160128",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-160131",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-152000",
+   "cve": "CVE-2026-160132",
    "kind": "new",
    "changes": [],
    "major": false
