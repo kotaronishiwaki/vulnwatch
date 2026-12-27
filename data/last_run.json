@@ -1,29 +1,4 @@
 {
- "at": "2026-12-27T06:19:15Z",
- "events": [
-  {
-   "cve": "CVE-2026-55801",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-55802",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-55813",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-55818",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  }
- ]
+ "at": "2026-12-27T07:12:38Z",
+ "events": []
 }
