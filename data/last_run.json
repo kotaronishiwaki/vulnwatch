@@ -1,25 +1,17 @@
 {
- "at": "2026-12-27T22:11:30Z",
+ "at": "2026-12-27T23:11:23Z",
  "events": [
   {
-   "cve": "CVE-2026-160309",
+   "cve": "CVE-2026-160317",
    "kind": "new",
    "changes": [],
-   "major": false
+   "major": true
   },
   {
-   "cve": "CVE-2026-160310",
+   "cve": "CVE-2026-160320",
    "kind": "new",
    "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-79062",
-   "kind": "update",
-   "changes": [
-    "参考情報が 1 件追加されました。"
-   ],
-   "major": false
+   "major": true
   }
  ]
 }
