@@ -1,40 +1,26 @@
 {
- "at": "2026-12-27T05:12:45Z",
+ "at": "2026-12-27T06:19:15Z",
  "events": [
   {
-   "cve": "CVE-2026-157312",
-   "kind": "update",
-   "changes": [
-    "参考情報が 1 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-159221",
+   "cve": "CVE-2026-55801",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-160445",
+   "cve": "CVE-2026-55802",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-160446",
+   "cve": "CVE-2026-55813",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-160449",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-160452",
+   "cve": "CVE-2026-55818",
    "kind": "new",
    "changes": [],
    "major": false
