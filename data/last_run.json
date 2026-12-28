@@ -1,41 +1,111 @@
 {
- "at": "2026-12-28T05:15:26Z",
+ "at": "2026-12-28T06:29:27Z",
  "events": [
   {
-   "cve": "CVE-2026-158844",
+   "cve": "CVE-2026-137692",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 8.7（重要）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-137693",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 8.7（重要）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-137694",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 5.3（警告）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-137695",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 5.3（警告）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-137696",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 5.3（警告）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-137697",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 5.3（警告）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-137698",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 5.3（警告）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-137699",
+   "kind": "update",
+   "changes": [
+    "CVSSスコア 5.3（警告）が付与されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-157204",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-160687",
+   "cve": "CVE-2026-157205",
    "kind": "new",
    "changes": [],
    "major": false
   },
   {
-   "cve": "CVE-2026-160690",
+   "cve": "CVE-2026-157206",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-160691",
+   "cve": "CVE-2026-160694",
    "kind": "new",
    "changes": [],
    "major": true
   },
   {
-   "cve": "CVE-2026-160692",
-   "kind": "new",
-   "changes": [],
-   "major": true
-  },
-  {
-   "cve": "CVE-2026-86559",
+   "cve": "CVE-2026-160695",
    "kind": "new",
    "changes": [],
    "major": false
+  },
+  {
+   "cve": "CVE-2026-160696",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-160697",
+   "kind": "new",
+   "changes": [],
+   "major": true
   }
  ]
 }
