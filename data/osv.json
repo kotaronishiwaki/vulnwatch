@@ -4026,6 +4026,92 @@
 ]
 }
 ],
+"CVE-2026-160880": [
+{
+"e": "npm",
+"g": [
+"GHSA-f897-62hf-6gxq"
+],
+"p": "@modelcontextprotocol/hono",
+"partial": false,
+"r": [
+{
+"ee": "2.0.1",
+"si": "2.0.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-f897-62hf-6gxq"
+],
+"p": "@modelcontextprotocol/node",
+"partial": false,
+"r": [
+{
+"ee": "2.1.0",
+"si": "2.0.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-f897-62hf-6gxq"
+],
+"p": "@modelcontextprotocol/sdk",
+"partial": false,
+"r": [
+{
+"ee": "1.30.1",
+"si": "1.10.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-f897-62hf-6gxq"
+],
+"p": "@modelcontextprotocol/server",
+"partial": false,
+"r": [
+{
+"ee": "2.1.0",
+"si": "2.0.0"
+}
+]
+}
+],
+"CVE-2026-161176": [
+{
+"e": "npm",
+"g": [
+"GHSA-3rhv-q43w-vpjg"
+],
+"p": "@tapflowio/relay",
+"partial": false,
+"r": [
+{
+"ee": "0.33.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-3rhv-q43w-vpjg"
+],
+"p": "tapflow",
+"partial": false,
+"r": [
+{
+"ee": "0.33.0"
+}
+]
+}
+],
 "CVE-2026-18948": [
 {
 "e": "PyPI",
@@ -5964,6 +6050,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-28T12:19:23Z",
+"fetched": "2026-12-28T19:11:00Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
