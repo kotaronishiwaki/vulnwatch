@@ -1,4 +1,26 @@
 {
- "at": "2026-12-28T09:17:49Z",
- "events": []
+ "at": "2026-12-28T10:13:34Z",
+ "events": [
+  {
+   "cve": "CVE-2025-39473",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-152831",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-160603",
+   "kind": "update",
+   "changes": [
+    "公式の説明文が更新されました。",
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  }
+ ]
 }
