@@ -538,6 +538,21 @@
 ]
 }
 ],
+"CVE-2022-25890": [
+{
+"e": "npm",
+"g": [
+"GHSA-xj9v-6q2f-vqhx"
+],
+"p": "wifey",
+"partial": false,
+"r": [
+{
+"ei": "2.0.7"
+}
+]
+}
+],
 "CVE-2022-27949": [
 {
 "e": "PyPI",
@@ -703,6 +718,21 @@
 },
 {
 "ee": "2.4.2rc1"
+}
+]
+}
+],
+"CVE-2023-26114": [
+{
+"e": "npm",
+"g": [
+"GHSA-frjg-g767-7363"
+],
+"p": "code-server",
+"partial": false,
+"r": [
+{
+"ee": "4.10.1"
 }
 ]
 }
@@ -4311,6 +4341,155 @@
 ]
 }
 ],
+"CVE-2026-161194": [
+{
+"e": "npm",
+"g": [
+"GHSA-hfjj-rfm5-6x53"
+],
+"p": "@cubejs-backend/athena-driver",
+"partial": false,
+"r": [
+{
+"ee": "1.4.4"
+},
+{
+"ee": "1.6.70",
+"si": "1.5.0"
+},
+{
+"ee": "1.7.12",
+"si": "1.7.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-hfjj-rfm5-6x53"
+],
+"p": "@cubejs-backend/dremio-driver",
+"partial": false,
+"r": [
+{
+"ee": "1.4.4"
+},
+{
+"ee": "1.6.70",
+"si": "1.5.0"
+},
+{
+"ee": "1.7.12",
+"si": "1.7.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-hfjj-rfm5-6x53"
+],
+"p": "@cubejs-backend/jdbc-driver",
+"partial": false,
+"r": [
+{
+"ee": "1.4.4"
+},
+{
+"ee": "1.6.70",
+"si": "1.5.0"
+},
+{
+"ee": "1.7.12",
+"si": "1.7.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-hfjj-rfm5-6x53"
+],
+"p": "@cubejs-backend/pinot-driver",
+"partial": false,
+"r": [
+{
+"ee": "1.4.4"
+},
+{
+"ee": "1.6.70",
+"si": "1.5.0"
+},
+{
+"ee": "1.7.12",
+"si": "1.7.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-hfjj-rfm5-6x53"
+],
+"p": "@cubejs-backend/prestodb-driver",
+"partial": false,
+"r": [
+{
+"ee": "1.4.4"
+},
+{
+"ee": "1.6.70",
+"si": "1.5.0"
+},
+{
+"ee": "1.7.12",
+"si": "1.7.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-hfjj-rfm5-6x53"
+],
+"p": "@cubejs-backend/shared",
+"partial": false,
+"r": [
+{
+"ee": "1.4.4"
+},
+{
+"ee": "1.6.70",
+"si": "1.5.0"
+},
+{
+"ee": "1.7.12",
+"si": "1.7.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-hfjj-rfm5-6x53"
+],
+"p": "@cubejs-backend/trino-driver",
+"partial": false,
+"r": [
+{
+"ee": "1.4.4"
+},
+{
+"ee": "1.6.70",
+"si": "1.5.0"
+},
+{
+"ee": "1.7.12",
+"si": "1.7.0"
+}
+]
+}
+],
 "CVE-2026-161211": [
 {
 "e": "npm",
@@ -4326,6 +4505,100 @@
 ]
 }
 ],
+"CVE-2026-161318": [
+{
+"e": "npm",
+"g": [
+"GHSA-3749-gxg9-4qm7"
+],
+"p": "node-forge",
+"partial": false,
+"r": [
+{
+"ee": "1.4.5",
+"si": "1.4.3"
+}
+]
+}
+],
+"CVE-2026-161319": [
+{
+"e": "npm",
+"g": [
+"GHSA-m29p-c7xq-xwj3"
+],
+"p": "node-forge",
+"partial": false,
+"r": [
+{
+"ee": "1.4.5",
+"si": "1.4.3"
+}
+]
+}
+],
+"CVE-2026-161320": [
+{
+"e": "npm",
+"g": [
+"GHSA-4f2g-8g52-xpr2"
+],
+"p": "node-forge",
+"partial": false,
+"r": [
+{
+"ee": "1.4.5"
+}
+]
+}
+],
+"CVE-2026-161965": [
+{
+"e": "npm",
+"g": [
+"GHSA-g8j9-wcpg-fwqf"
+],
+"p": "rnrun",
+"partial": false,
+"r": [
+{
+"ee": "0.4.0"
+}
+]
+}
+],
+"CVE-2026-162048": [
+{
+"e": "npm",
+"g": [
+"GHSA-qxp6-2fh7-hvwj"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.1.5",
+"si": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-162092": [
+{
+"e": "npm",
+"g": [
+"GHSA-q6pp-gp3x-fc7h"
+],
+"p": "tar",
+"partial": false,
+"r": [
+{
+"ee": "8.1.4",
+"si": "8.0.0"
+}
+]
+}
+],
 "CVE-2026-18948": [
 {
 "e": "PyPI",
@@ -4337,6 +4610,55 @@
 "r": [
 {
 "ee": "0.67.0"
+}
+]
+}
+],
+"CVE-2026-30877": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-m9g7-rgfc-jcm7"
+],
+"p": "baserproject/basercms",
+"partial": false,
+"r": [
+{
+"ee": "5.2.3"
+}
+]
+}
+],
+"CVE-2026-30880": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-6hpg-8rx3-cwgv"
+],
+"p": "baserproject/basercms",
+"partial": false,
+"r": [
+{
+"ee": "5.2.3"
+}
+]
+}
+],
+"CVE-2026-30965": [
+{
+"e": "npm",
+"g": [
+"GHSA-6r2j-cxgf-495f"
+],
+"p": "parse-server",
+"partial": false,
+"r": [
+{
+"ee": "9.5.2-alpha.8",
+"si": "9.0.0-alpha.1"
+},
+{
+"ee": "8.6.21"
 }
 ]
 }
@@ -6264,6 +6586,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-29T15:14:11Z",
+"fetched": "2026-12-29T22:11:15Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
