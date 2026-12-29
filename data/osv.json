@@ -554,6 +554,22 @@
 ]
 }
 ],
+"CVE-2022-37454": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-6w4m-2xhg-2658",
+"PYSEC-2026-504"
+],
+"p": "pysha3",
+"partial": false,
+"r": [
+{
+"ei": "1.0.2"
+}
+]
+}
+],
 "CVE-2022-38054": [
 {
 "e": "PyPI",
@@ -687,6 +703,36 @@
 },
 {
 "ee": "2.4.2rc1"
+}
+]
+}
+],
+"CVE-2023-29483": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-3rq5-2g8h-59hc",
+"PYSEC-2026-1307"
+],
+"p": "dnspython",
+"partial": false,
+"r": [
+{
+"ee": "2.6.1"
+}
+]
+},
+{
+"e": "PyPI",
+"g": [
+"GHSA-3rq5-2g8h-59hc",
+"PYSEC-2026-2472"
+],
+"p": "eventlet",
+"partial": false,
+"r": [
+{
+"ee": "0.35.2"
 }
 ]
 }
@@ -1051,6 +1097,38 @@
 {
 "ee": "5.7.12",
 "si": "5.4.0-RC1"
+}
+]
+}
+],
+"CVE-2026-105642": [
+{
+"e": "npm",
+"g": [
+"GHSA-788w-68h3-cvxp"
+],
+"p": "ghost",
+"partial": false,
+"r": [
+{
+"ee": "6.67.0",
+"si": "6.56.0"
+}
+]
+}
+],
+"CVE-2026-105643": [
+{
+"e": "npm",
+"g": [
+"GHSA-69qc-f5m6-889c"
+],
+"p": "ghost",
+"partial": false,
+"r": [
+{
+"ee": "6.67.0",
+"si": "6.34.0"
 }
 ]
 }
@@ -1633,6 +1711,38 @@
 {
 "ee": "6.1.4",
 "si": "6.1"
+}
+]
+}
+],
+"CVE-2026-125160": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-98gj-8653-gqjx"
+],
+"p": "typo3/cms-form",
+"partial": false,
+"r": [
+{
+"ee": "14.3.12",
+"si": "14.0.0"
+},
+{
+"ee": "13.4.40",
+"si": "13.0.0"
+},
+{
+"ee": "12.4.52",
+"si": "12.0.0"
+},
+{
+"ee": "11.5.57",
+"si": "11.0.0"
+},
+{
+"ee": "10.4.63",
+"si": "10.0.0"
 }
 ]
 }
@@ -3995,6 +4105,22 @@
 ]
 }
 ],
+"CVE-2026-159117": [
+{
+"e": "npm",
+"g": [
+"GHSA-9qhm-wq3j-j774"
+],
+"p": "node-forge",
+"partial": false,
+"r": [
+{
+"ee": "1.5.0",
+"si": "1.4.3"
+}
+]
+}
+],
 "CVE-2026-159417": [
 {
 "e": "npm",
@@ -4084,6 +4210,51 @@
 ]
 }
 ],
+"CVE-2026-161164": [
+{
+"e": "npm",
+"g": [
+"GHSA-q5xr-2c22-5qfr"
+],
+"p": "node-forge",
+"partial": false,
+"r": [
+{
+"ee": "1.4.6"
+}
+]
+}
+],
+"CVE-2026-161167": [
+{
+"e": "Packagist",
+"g": [
+"GHSA-jpf2-wjmq-x6cf"
+],
+"p": "mantisbt/mantisbt",
+"partial": false,
+"r": [
+{
+"ee": "2.29.0"
+}
+]
+}
+],
+"CVE-2026-161175": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-x376-cmxx-85c7"
+],
+"p": "python-arango-async",
+"partial": false,
+"r": [
+{
+"ee": "1.2.4"
+}
+]
+}
+],
 "CVE-2026-161176": [
 {
 "e": "npm",
@@ -4108,6 +4279,49 @@
 "r": [
 {
 "ee": "0.33.0"
+}
+]
+}
+],
+"CVE-2026-161183": [
+{
+"e": "npm",
+"g": [
+"GHSA-9q7f-p82q-6r7x"
+],
+"p": "@tapflowio/relay",
+"partial": false,
+"r": [
+{
+"ee": "0.27.1"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-9q7f-p82q-6r7x"
+],
+"p": "tapflow",
+"partial": false,
+"r": [
+{
+"ee": "0.27.1"
+}
+]
+}
+],
+"CVE-2026-161211": [
+{
+"e": "npm",
+"g": [
+"GHSA-h42g-x9f9-rgvr"
+],
+"p": "vnu-jar",
+"partial": false,
+"r": [
+{
+"ee": "26.12.22"
 }
 ]
 }
@@ -6050,6 +6264,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-28T19:11:00Z",
+"fetched": "2026-12-29T01:18:25Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
