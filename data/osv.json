@@ -5719,6 +5719,39 @@
 ]
 }
 ],
+"CVE-2026-54609": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-85rg-p3fr-xc2f",
+"PYSEC-2026-3615"
+],
+"p": "qti-neon",
+"partial": false,
+"r": [
+{
+"ee": "1.1.0",
+"si": "1.0.0"
+},
+{
+"eq": "1.0.0"
+}
+]
+},
+{
+"e": "npm",
+"g": [
+"GHSA-85rg-p3fr-xc2f"
+],
+"p": "qti-neon",
+"partial": false,
+"r": [
+{
+"eq": "1.0.0"
+}
+]
+}
+],
 "CVE-2026-55372": [
 {
 "e": "Packagist",
@@ -7391,6 +7424,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-30T11:11:52Z",
+"fetched": "2026-12-30T18:15:47Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
