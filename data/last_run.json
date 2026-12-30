@@ -1,4 +1,19 @@
 {
- "at": "2026-12-30T01:14:12Z",
- "events": []
+ "at": "2026-12-30T02:17:14Z",
+ "events": [
+  {
+   "cve": "CVE-2026-136270",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-162303",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  }
+ ]
 }
