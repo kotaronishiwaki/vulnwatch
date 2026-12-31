@@ -1,19 +1,31 @@
 {
- "at": "2026-12-31T17:12:47Z",
+ "at": "2026-12-31T18:15:04Z",
  "events": [
   {
-   "cve": "CVE-2026-160777",
+   "cve": "CVE-2026-146619",
    "kind": "update",
    "changes": [
-    "CISAが実際の攻撃での悪用を確認しました（2026-12-31 にKEVへ追加）。米政府機関の対応期限は 2027-01-03 です。"
+    "参考情報が 4 件追加されました。"
    ],
-   "major": true
+   "major": false
   },
   {
-   "cve": "CVE-2026-160909",
+   "cve": "CVE-2026-160904",
    "kind": "new",
    "changes": [],
-   "major": true
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-160905",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-162937",
+   "kind": "new",
+   "changes": [],
+   "major": false
   }
  ]
 }
