@@ -5069,6 +5069,81 @@
 ]
 }
 ],
+"CVE-2026-162252": [
+{
+"e": "npm",
+"g": [
+"GHSA-w7p6-25gg-jppr"
+],
+"p": "ws",
+"partial": false,
+"r": [
+{
+"ee": "5.2.9",
+"si": "5.0.0"
+},
+{
+"ee": "6.2.8",
+"si": "6.0.0"
+},
+{
+"ee": "7.5.15",
+"si": "7.0.0"
+},
+{
+"ee": "8.23.2",
+"si": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-162253": [
+{
+"e": "npm",
+"g": [
+"GHSA-rx28-c24h-x234"
+],
+"p": "ws",
+"partial": false,
+"r": [
+{
+"ee": "5.2.9"
+},
+{
+"ee": "6.2.8",
+"si": "6.0.0"
+},
+{
+"ee": "7.5.15",
+"si": "7.0.0"
+},
+{
+"ee": "8.23.2",
+"si": "8.0.0"
+}
+]
+}
+],
+"CVE-2026-162278": [
+{
+"e": "npm",
+"g": [
+"GHSA-2xrw-5p2q-h55j"
+],
+"p": "js-yaml",
+"partial": false,
+"r": [
+{
+"ee": "3.15.3",
+"si": "3.0.0"
+},
+{
+"ee": "4.3.3",
+"si": "4.0.0"
+}
+]
+}
+],
 "CVE-2026-18948": [
 {
 "e": "PyPI",
@@ -6186,7 +6261,35 @@
 ]
 }
 ],
+"CVE-2026-63720": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-7x49-hhjc-29rg"
+],
+"p": "datamodel-code-generator",
+"partial": false,
+"r": [
+{
+"ee": "0.70.0"
+}
+]
+}
+],
 "CVE-2026-64824": [
+{
+"e": "PyPI",
+"g": [
+"GHSA-cwh8-w64c-4j5h"
+],
+"p": "homeassistant",
+"partial": false,
+"r": [
+{
+"ee": "2026.7.0"
+}
+]
+},
 {
 "e": "PyPI",
 "g": [
@@ -7424,6 +7527,6 @@
 "PyPI",
 "Packagist"
 ],
-"fetched": "2026-12-30T18:15:47Z",
+"fetched": "2026-12-31T00:30:02Z",
 "source": "GitHub Advisory Database (CC-BY 4.0, https://github.com/github/advisory-database) and PyPI Advisory Database (CC-BY 4.0, https://github.com/pypa/advisory-database), via OSV (https://osv.dev)"
 }
