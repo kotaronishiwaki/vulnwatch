@@ -1,11 +1,11 @@
 {
- "at": "2027-01-01T13:12:18Z",
+ "at": "2027-01-01T14:13:34Z",
  "events": [
   {
-   "cve": "CVE-2026-149358",
+   "cve": "CVE-2027-26722",
    "kind": "new",
    "changes": [],
-   "major": true
+   "major": false
   }
  ]
 }
