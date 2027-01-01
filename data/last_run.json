@@ -1,8 +1,20 @@
 {
- "at": "2027-01-01T20:12:32Z",
+ "at": "2027-01-01T21:11:45Z",
  "events": [
   {
-   "cve": "CVE-2026-162599",
+   "cve": "CVE-2026-156503",
+   "kind": "new",
+   "changes": [],
+   "major": true
+  },
+  {
+   "cve": "CVE-2026-162597",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-163990",
    "kind": "new",
    "changes": [],
    "major": false
