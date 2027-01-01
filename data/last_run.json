@@ -1,4 +1,17 @@
 {
- "at": "2027-01-01T10:13:18Z",
- "events": []
+ "at": "2027-01-01T11:11:59Z",
+ "events": [
+  {
+   "cve": "CVE-2027-1979",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2027-1980",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  }
+ ]
 }
