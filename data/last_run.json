@@ -1,4 +1,19 @@
 {
- "at": "2027-01-02T01:13:27Z",
- "events": []
+ "at": "2027-01-02T02:15:55Z",
+ "events": [
+  {
+   "cve": "CVE-2026-151236",
+   "kind": "update",
+   "changes": [
+    "参考情報が 1 件追加されました。"
+   ],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-52057",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  }
+ ]
 }
