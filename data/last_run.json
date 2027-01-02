@@ -1,39 +1,4 @@
 {
- "at": "2027-01-02T00:28:52Z",
- "events": [
-  {
-   "cve": "CVE-2025-70290",
-   "kind": "update",
-   "changes": [
-    "参考情報が 2 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2025-70291",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2025-70293",
-   "kind": "update",
-   "changes": [
-    "参考情報が 2 件追加されました。"
-   ],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-43923",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  },
-  {
-   "cve": "CVE-2026-97727",
-   "kind": "new",
-   "changes": [],
-   "major": false
-  }
- ]
+ "at": "2027-01-02T01:13:27Z",
+ "events": []
 }
