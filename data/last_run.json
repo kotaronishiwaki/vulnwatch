@@ -1,4 +1,17 @@
 {
- "at": "2027-01-02T03:14:05Z",
- "events": []
+ "at": "2027-01-02T04:14:29Z",
+ "events": [
+  {
+   "cve": "CVE-2026-52074",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  },
+  {
+   "cve": "CVE-2026-52076",
+   "kind": "new",
+   "changes": [],
+   "major": false
+  }
+ ]
 }
